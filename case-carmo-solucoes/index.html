@@ -195,7 +195,7 @@ nav .btn{padding:.72rem 1.15rem;font-size:.86rem}
 .feature .kicker{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
 .feature h2{font-size:clamp(1.7rem,3.2vw,2.4rem);margin:1rem 0 1.1rem;color:var(--ink)}
 .feature .story p{color:var(--ink-2);font-size:1rem;margin-top:.8rem}
-/* carrossel dos cases: um card por vez, troca a cada 2 s, entra pela esquerda e sai pela direita */
+/* carrossel dos cases: um card por vez, troca a cada 5 s, números 01-03 para escolher, entra pela esquerda e sai pela direita */
 .case-slider{position:relative}
 .case-stage{display:grid;overflow:hidden;padding:6px 6px 34px;margin:-6px -6px 0}
 .case-slide{grid-area:1/1;transform:translateX(-108%);opacity:0;transition:transform .8s cubic-bezier(.65,0,.35,1),opacity .8s ease;visibility:hidden}
@@ -203,9 +203,13 @@ nav .btn{padding:.72rem 1.15rem;font-size:.86rem}
 .case-slide.is-leaving{transform:translateX(108%);opacity:0;visibility:visible}
 .case-slide.no-anim{transition:none}
 .case-slide>.feature{height:100%}
-.case-dots{display:flex;justify-content:center;gap:.6rem;margin-top:.2rem}
-.case-dots button{width:11px;height:11px;border-radius:99px;border:0;padding:0;background:var(--line);cursor:pointer;transition:width .35s ease,background .35s ease}
-.case-dots button.on{width:30px;background:var(--gold-ink)}
+.case-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem}
+.case-tabs button{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:99px;padding:.5rem 1.05rem .5rem .55rem;font:600 .88rem/1 var(--sans,Montserrat,system-ui,sans-serif);cursor:pointer;transition:background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.case-tabs button b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--paper-2);color:var(--navy);font-family:var(--display);font-weight:400;font-size:1rem}
+.case-tabs button:hover{border-color:var(--gold-ink)}
+.case-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:var(--shadow)}
+.case-tabs button.on b{background:var(--gold-lit,#E2C075);color:var(--navy)}
+@media(max-width:560px){.case-tabs button span{display:none}.case-tabs button{padding:.45rem}}
 @media(prefers-reduced-motion:reduce){.case-slide{transition:none}}
 .filo-mark{display:flex;align-items:center;gap:.7rem;margin-top:1.1rem}
 .filo-mark svg{width:64px;height:auto;flex:none}
