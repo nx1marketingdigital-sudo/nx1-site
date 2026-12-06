@@ -102,9 +102,9 @@ nav .btn{padding:.72rem 1.15rem;font-size:.86rem}
 .dd.open .dd-m{opacity:1;visibility:visible;transform:none}
 .dd.shut .dd-m{opacity:0!important;visibility:hidden!important}
 .dd-m::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
-nav .dd-m a{display:block!important;white-space:normal;padding:.75rem .9rem;border-radius:11px;color:#fff;font-size:.92rem;font-weight:600}
+nav .dd-m a{display:block!important;position:relative;white-space:normal;padding:.75rem .9rem .75rem 3.1rem;border-radius:11px;color:#fff;font-size:.92rem;font-weight:600}
 nav .dd-m a:hover{background:rgba(255,255,255,.07)}
-.dd-m small{display:block;margin-top:.15rem;font-size:.78rem;font-weight:400;color:#9FB0CC}
+.dd-m .ic{position:absolute;left:.95rem;top:.85rem;width:1.35rem;height:1.35rem}.dd-m small{display:block;margin-top:.15rem;font-size:.78rem;font-weight:400;color:#9FB0CC}
 @media(max-width:560px){.dd-m{position:fixed;left:.75rem;right:.75rem;top:76px;min-width:0}}
 
 @media(max-width:860px){nav a:not(.btn){display:none}header .wrap{height:72px}.brand img{height:46px}}
@@ -376,9 +376,9 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
     <nav>
       <div class="dd"><button class="dd-b" type="button" aria-haspopup="true" aria-expanded="false">Soluções <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-m">
-        <a href="marketing-para-clinicas/">Clínica médica<small>Marketing que você consegue auditar</small></a>
-        <a href="cerebro-operacional/">Cérebro Operacional<small>Implantação de IA na rotina da sua empresa</small></a>
-        <a href="atendimento-ia/">Atendimento por IA<small>Atendente de IA no seu WhatsApp</small></a>
+        <a href="marketing-para-clinicas/"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="38" height="38" rx="11" fill="none" stroke="#C9A24A" stroke-width="3.4"/><path d="M24 14v20M14 24h20" stroke="#C9A24A" stroke-width="5" stroke-linecap="round"/></svg>Clínica médica<small>Marketing que você consegue auditar</small></a>
+        <a href="cerebro-operacional/"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#C9A24A" stroke-width="4.4" stroke-dasharray="22.3 5.98" transform="rotate(-79 24 24)"/><circle cx="24" cy="24" r="8.4" fill="#C9A24A"/></svg>Cérebro Operacional<small>Implantação de IA na rotina da sua empresa</small></a>
+        <a href="atendimento-ia/"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 11a5 5 0 015-5h22a5 5 0 015 5v15a5 5 0 01-5 5H21l-8 7v-7a5 5 0 01-5-5z" fill="#2BB3A3"/><path d="M24 11l2.2 5.3 5.3 2.2-5.3 2.2L24 26l-2.2-5.3-5.3-2.2 5.3-2.2z" fill="#0C1A30"/></svg>Atendimento por IA<small>Atendente de IA no seu WhatsApp</small></a>
       </div></div>
       <a href="#para-quem">Para quem é</a>
       <a href="#como">Como começar</a>
@@ -624,7 +624,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
     <div class="rv">
       <span class="eyebrow">Quem atende</span>
       <h2 style="margin-top:.8rem">Você fala comigo, do começo ao fim.</h2>
-      <p class="lede" style="margin-top:1rem">Sou Alexandre Oliveira, fundador da NX1, e a primeira conversa é comigo. Depois, cada parte do trabalho tem o seu cuidado: os textos, a revisão, os prazos e o acompanhamento de todo mês. Eu respondo por todas.</p>
+      <p class="lede" style="margin-top:1rem">Sou Alexandre Oliveira, fundador da NX1. No WhatsApp, o primeiro atendimento é de uma assistente de IA da NX1; a conversa sobre o seu caso é comigo. Depois, cada parte do trabalho tem o seu cuidado: os textos, a revisão, os prazos e o acompanhamento de todo mês. Eu respondo por todas.</p>
       <div class="cta-row"><a class="btn btn-navy" data-wa="Olá, Alexandre! Vim pelo site e quero a primeira conversa." href="#">Quero minha conversa gratuita <svg><use href="#i-arrow"/></svg></a></div>
     </div>
   </div>
