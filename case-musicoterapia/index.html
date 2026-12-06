@@ -287,6 +287,17 @@ form.card .mini{grid-column:1/-1;text-align:center}
 
 /* faq */
 .faq{max-width:860px;margin:2.4rem auto 0;display:grid;gap:.8rem}
+.tabs{display:none;justify-content:center;flex-wrap:wrap;gap:.6rem;margin:2rem auto 0}
+.js .tabs{display:flex}
+.tab{font:inherit;font-size:.92rem;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:.65rem 1.2rem;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:var(--gold)}
+.tab.on{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tab-intro{color:var(--ink-2);font-size:.95rem;text-align:center;margin-bottom:.4rem}
+.tab-intro a{color:var(--navy-900);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px;white-space:nowrap}
+.js .faq[data-off]{display:none}
+.faq+.faq{margin-top:2.4rem}
+.js .faq+.faq{margin-top:2.4rem}
 details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.4rem}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;font-weight:600;font-size:1rem}
 summary::-webkit-details-marker{display:none}
@@ -414,7 +425,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
         <a href="../marketing-para-clinicas/">Clínica médica<small>Marketing que você consegue auditar</small></a>
         <a href="../cerebro-operacional/">Cérebro Operacional<small>Implantação de IA na rotina da sua empresa</small></a>
         <a class="soon" data-wa="Olá, Alexandre! Quero ser avisado quando o atendimento por voz da NX1 estiver disponível." href="#">Atendimento por voz<i>Em breve</i><small>Em estudo, sem data. Toque para pedir aviso.</small></a>
-      </div></div><a href="../#para-quem">Para quem é</a><a href="../#como">Como começar</a><a href="../#pacotes">Pacotes</a><a href="../#quem">Quem atende</a><a href="../#duvidas">Dúvidas</a><a class="btn btn-gold" href="../#conversa">Primeira conversa</a></nav>
+      </div></div><a href="../#para-quem">Para quem é</a><a href="../#como">Como começar</a><a href="../#quem">Quem atende</a><a href="../#duvidas">Dúvidas</a><a class="btn btn-gold" href="../#conversa">Primeira conversa</a></nav>
 </div></header>
 <main>
 <section class="case-hero mt-hero mt">

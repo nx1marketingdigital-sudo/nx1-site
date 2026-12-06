@@ -126,6 +126,10 @@
   .grid-4{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
   @media(max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr);}}
   @media(max-width:560px){.grid-4{grid-template-columns:1fr;}}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media(max-width:860px){.grid-3{grid-template-columns:1fr;}}
+  .grid-3 .card p b{color:var(--text); font-weight:600;}
+  .packs-note{margin-top:28px; color:var(--text-2); font-size:15px; font-family:var(--body-font);}
   .card{
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
     padding:26px; transition:transform .25s ease, border-color .25s ease;
@@ -370,6 +374,37 @@
     <div class="hero-ctas" style="margin-top:40px;">
       <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="btn-primary">Reconheceu sua empresa em algum? Agende uma conversa →</a>
     </div>
+  </div>
+</section>
+
+<section id="pacotes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="overline">Pacotes</span>
+      <h2>O Cérebro é o mesmo. O que muda é quanta ajuda você recebe.</h2>
+      <p>Todo pacote traz o Cérebro inteiro e horas de acompanhamento todo mês. Quem tem mais gente, mais áreas ou mais mudança precisa de mais horas.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="num">PACOTE</span>
+        <h3>Acompanhado</h3>
+        <p><b>Para quem:</b> de quem trabalha sozinho a 7 pessoas.</p>
+        <p><b>Acompanhamento por mês:</b> 5 horas, marcadas quando você precisar.</p>
+      </div>
+      <div class="card">
+        <span class="num">PACOTE</span>
+        <h3>Intensivo</h3>
+        <p><b>Para quem:</b> 8 a 15 pessoas, várias áreas.</p>
+        <p><b>Acompanhamento por mês:</b> 7 horas e meia, com encontro fixo toda semana.</p>
+      </div>
+      <div class="card">
+        <span class="num">PACOTE</span>
+        <h3>Dedicado</h3>
+        <p><b>Para quem:</b> equipe grande, serviço novo ou filial.</p>
+        <p><b>Acompanhamento por mês:</b> 10 horas, com encontro fixo toda semana.</p>
+      </div>
+    </div>
+    <p class="packs-note">Na conversa, cinco perguntas mostram qual é o seu. Valores de acordo com a necessidade.</p>
   </div>
 </section>
 
