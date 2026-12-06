@@ -6,6 +6,12 @@
 <title>Cérebro Operacional™ NX1 — Implantação de IA para empresas</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://nx1digital.com.br/cerebro-operacional/">
+<meta name="description" content="Assistente de IA que aprende o jeito da sua empresa e deixa pronto o trabalho que se repete. Você só aprova. Eu instalo e acompanho todo mês. A primeira conversa é gratuita.">
+<link rel="canonical" href="https://nx1digital.com.br/cerebro-operacional/">
+<meta property="og:title" content="Cérebro Operacional™ — implantação de IA para a sua empresa">
+<meta property="og:description" content="Assistente de IA que deixa pronto o trabalho que se repete. Você só aprova. A primeira conversa é gratuita.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nx1digital.com.br/cerebro-operacional/">
 <style>
   :root{
     --bg:#071612; --surface:#0D231C; --surface-2:#143026;
@@ -56,6 +62,14 @@
   .brand .mark{width:32px; height:32px; flex:none;}
   .brand .wm{font-family:var(--display); font-weight:700; font-size:1.05rem; letter-spacing:-.01em; line-height:1.15; color:var(--text);}
   .brand .wm small{display:block; font-family:var(--mono); font-size:.6rem; font-weight:400; letter-spacing:.14em; text-transform:uppercase; color:var(--text-3); margin-top:2px;}
+  /* marca no mesmo porte da logo NX1 Marketing da página inicial */
+  header .wrap{height:88px;}
+  .brand{gap:16px;}
+  .brand .mark{width:56px; height:56px;}
+  .brand .wm{font-size:1.55rem;}
+  .brand .wm small{font-size:.72rem; margin-top:4px;}
+  @media(max-width:860px){header .wrap{height:72px;} .brand .mark{width:44px; height:44px;} .brand .wm{font-size:1.2rem; white-space:nowrap;} .brand .wm small{font-size:.62rem;}}
+  footer .brand{gap:12px;} footer .brand .mark{width:32px; height:32px;} footer .brand .wm small{font-size:.6rem; margin-top:2px;}
   nav{display:flex; align-items:center; gap:28px;}
   nav a.nav-link{font-size:14px; color:var(--text-2); font-weight:500;}
   nav a.nav-link:hover{color:var(--brass);}
@@ -64,7 +78,7 @@
     background:var(--brass); color:#1A0E07;
     font-weight:600; font-size:14px;
     transition:background .2s ease;
-    display:inline-block;
+    display:inline-block; white-space:nowrap;
   }
   .nav-cta:hover{background:var(--brass-lit);}
   @media(max-width:860px){nav{display:none;}}
@@ -191,12 +205,15 @@
   footer .f-links a:hover{color:var(--text);}
   footer .f-copy{display:flex; align-items:center; gap:12px; font-family:var(--mono); font-size:11.5px; letter-spacing:.02em; color:var(--text-3);}
   footer .f-copy img{height:20px; opacity:.85;}
+  @media(max-width:700px){footer .f-copy{flex-wrap:wrap; row-gap:8px; column-gap:12px;} footer .f-copy span{flex:1 1 100%;} footer .f-copy a{display:inline-block; padding:8px 0;} footer{padding:32px 0 88px;}}
   .voltar{font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--text-3); margin-right:18px; text-decoration:none; transition:color .15s;}
   .voltar:hover{color:var(--brass-lit);}
   .nav-cta .sh{display:none;}
+  @media(max-width:700px){.nav-cta{white-space:nowrap;} .nav-cta .lg{display:none;} .nav-cta .sh{display:inline;}}
   header nav{display:flex; align-items:center;}
   .voltar{white-space:nowrap;}
-  @media(max-width:520px){.voltar{margin-right:10px; font-size:11px;} .voltar .lg{display:none;}}
+  @media(max-width:640px){.voltar{margin-right:10px;} .voltar .lg{display:none;} header nav{gap:10px;}}
+  @media(max-width:520px){.voltar{font-size:11px;}}
   @media(max-width:560px){
     header .wrap{gap:10px;}
     .brand{gap:9px; min-width:0;}
@@ -218,7 +235,6 @@
   @media(max-width:360px){
     header .wrap{gap:6px;}
     .brand{gap:6px;}
-    .brand .wm{font-size:.74rem;}
     .nav-cta{padding:8px 10px; font-size:12px;}
     .voltar{font-size:10.5px;}
   }
@@ -228,8 +244,13 @@
   }
   @media(max-width:400px){
     .voltar .vt{display:none;}
-    .voltar{font-size:16px; padding:13px 8px;}
+    .voltar{font-size:16px; padding:13px 12px; color:var(--text-2);}
     .brand .wm{font-size:.68rem;}
+  }
+  @media(max-width:340px){
+    .voltar{padding:13px 6px;}
+    .brand .wm{font-size:.64rem;}
+    .brand .mark{width:24px; height:24px;}
   }
   a:focus-visible,button:focus-visible{outline:2px solid var(--brass); outline-offset:3px;}
 </style>
@@ -244,7 +265,7 @@
     </a>
     <nav>
       <a href="/" class="voltar" aria-label="Voltar ao site">← <span class="vt">Voltar</span><span class="lg"> ao site</span></a>
-      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="nav-cta"><span class="lg">Agendar uma conversa</span><span class="sh">Conversar</span></a>
+      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="nav-cta"><span class="lg">Conversa gratuita</span><span class="sh">Conversar</span></a>
     </nav>
   </div>
 </header>
@@ -258,16 +279,16 @@
       Você decide e assina.
     </p>
     <div class="hero-ctas fade-up d3">
-      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="btn-primary">Agendar uma conversa →</a>
+      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="btn-primary">Quero minha conversa gratuita →</a>
     </div>
     <div class="hero-foot fade-up d4">A conversa inicial é o primeiro passo. O diagnóstico escrito é uma etapa paga, abatida do valor da implantação se você fechar em até 30 dias depois de receber o diagnóstico. As condições são combinadas na conversa.</div>
-    <div class="hero-foot hero-ill">Imagem ilustrativa, gerada por inteligência artificial. Não é um cliente nem a equipe da NX1.</div>
+    <div class="hero-foot hero-ill">Imagem ilustrativa, gerada por inteligência artificial. Não é um cliente.</div>
   </div>
 </section>
 
 <div class="proof">
   <div class="wrap">
-    <div class="proof-item"><b>Já roda na NX1</b><span>a NX1 usa este método na própria operação. Ainda não temos cliente pagante do Cérebro</span></div>
+    <div class="proof-item"><b>Já roda na NX1</b><span>a NX1 usa este método na própria operação</span></div>
     <div class="proof-item"><b>O cérebro entregue é seu, com licença vitalícia</b><span>regras, processos e roteiros da sua empresa, no CNPJ da sua empresa</span></div>
     <div class="proof-item"><b>Resultado a cada 3 meses</b><span>você vê o que foi feito e decide se continua</span></div>
   </div>
@@ -359,7 +380,7 @@
         <div class="step-num">03</div>
         <div class="step-body">
           <h3>Implantação assistida</h3>
-          <p>Nos meses 1 e 2, você nomeia um operador do seu time, e a NX1 o treina e acompanha a operação de perto. É aqui que o cérebro aprende a falar a sua língua.</p>
+          <p>Nos meses 1 e 2, você nomeia um operador do seu time, e eu o treino e acompanho a operação de perto. É aqui que o cérebro aprende a falar a sua língua.</p>
           <span class="step-tag">Período mais intenso</span>
         </div>
       </div>
@@ -367,7 +388,7 @@
         <div class="step-num">04</div>
         <div class="step-body">
           <h3>Operação monitorada</h3>
-          <p>O seu time já opera com o cérebro no dia a dia. A NX1 acompanha de perto, ajusta as regras que não couberam na operação real e corrige o que o dia a dia revelar.</p>
+          <p>O seu time já opera com o cérebro no dia a dia. Eu acompanho de perto, ajusto as regras que não couberam na operação real e corrijo o que o dia a dia revelar.</p>
           <span class="step-tag">Acompanhamento durante o contrato</span>
         </div>
       </div>
@@ -409,7 +430,7 @@
       </div>
     </div>
     <div class="hero-ctas" style="margin-top:40px;">
-      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="btn-primary">Reconheceu sua empresa em algum? Agende uma conversa →</a>
+      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="btn-primary">Reconheceu sua empresa em algum? Quero minha conversa gratuita →</a>
     </div>
   </div>
 </section>
@@ -458,7 +479,7 @@
       </div>
       <div class="faq-item">
         <h3>De quem é o conhecimento da minha empresa?</h3>
-        <p>O conhecimento da sua empresa (regras, processos e roteiros) fica com você: licença vitalícia, intransferível, sobre o cérebro entregue, no CNPJ da sua empresa. A parte que o seu time usa roda na sua conta de IA, e a assinatura fica com você. O atendimento automático, quando contratado, roda na estrutura da NX1, com sigilo e LGPD previstos em contrato.</p>
+        <p>O conhecimento da sua empresa (regras, processos e roteiros) fica com você: licença vitalícia, intransferível, sobre o cérebro entregue, no CNPJ da sua empresa. A parte que o seu time usa roda na sua conta de IA, e a assinatura do programa de IA é mensal, fica no nome da sua empresa e é paga por você direto ao fornecedor, com cartão internacional. Eu digo o valor na conversa gratuita.</p>
       </div>
       <div class="faq-item">
         <h3>Funciona sozinho pra sempre, depois de implantado?</h3>
@@ -466,11 +487,11 @@
       </div>
       <div class="faq-item">
         <h3>E se eu quiser sair depois de um tempo?</h3>
-        <p>Você sai quando quiser, com aviso prévio e o mês seguinte. A cada três meses a NX1 mostra o resultado, e a decisão de continuar depende do que já foi provado.</p>
+        <p>Você sai quando quiser, com aviso prévio e o mês seguinte. A cada três meses eu mostro o resultado, e a decisão de continuar depende do que já foi provado.</p>
       </div>
       <div class="faq-item">
-        <h3>Por que a NX1, e não uma consultoria ou o ChatGPT direto?</h3>
-        <p>Porque a NX1 já usa o método todos os dias na operação da própria agência. Não é promessa de apresentação: é o mesmo método que você vai receber, aplicado ao seu departamento. Ainda não temos cliente pagante do Cérebro, e dizemos isso de frente.</p>
+        <h3>Por que comigo, e não com uma consultoria ou o ChatGPT direto?</h3>
+        <p>Porque eu já uso o método todos os dias na operação da minha agência. Não é promessa de apresentação: é o mesmo método que você vai receber, aplicado ao seu departamento.</p>
       </div>
     </div>
   </div>
@@ -482,7 +503,7 @@
     <p>Comece pela conversa. Se fizer sentido, o diagnóstico mostra onde esse risco mora.</p>
     <div class="hero-ctas">
       <!-- CTA único: WhatsApp oficial da NX1 (11 96633-1116, D-2026-12-06b), mensagem pré-preenchida. Todo botão da página leva para o mesmo lugar. -->
-      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="btn-primary">Agendar uma conversa →</a>
+      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="btn-primary">Quero minha conversa gratuita →</a>
     </div>
   </div>
 </section>
