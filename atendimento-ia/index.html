@@ -335,16 +335,17 @@ btn.addEventListener('click',async function(){
   var mod=await import('/vendor/elevenlabs-client-1.39.1.js');
   if(fim||my!==tok)return;
   var c=await mod.Conversation.startSession({agentId:AGENT,connectionType:'webrtc',
-   onConnect:function(){if(fim||my!==tok)return;clearTimeout(timer);estado='ao-vivo';btn.classList.add('on');txt.textContent='Encerrar conversa';msg.innerHTML='Ao vivo. Pode falar. O áudio é processado pela ElevenLabs. <a href="/privacidade/">Privacidade</a>';msg.setAttribute('aria-live','off');},
-   onDisconnect:function(){if(estado!=='parado'&&!fim)reset();},
-   onError:function(){if(estado!=='parado'){encerrar();reset('Não consegui continuar a conversa. Tente de novo.');}},
+   onConnect:function(){if(fim||my!==tok)return;clearTimeout(timer);estado='ao-vivo';btn.classList.add('on');txt.textContent='Encerrar conversa';msg.innerHTML='Ao vivo. Pode falar. O áudio é processado pela ElevenLabs. <a href="/privacidade/">Privacidade</a>';setTimeout(function(){if(estado==='ao-vivo')msg.setAttribute('aria-live','off');},1800);},
+   onDisconnect:function(){if(my!==tok)return;if(estado!=='parado'&&!fim)reset();},
+   onError:function(){if(my!==tok)return;if(estado!=='parado'){encerrar();reset('Não consegui continuar a conversa. Tente de novo.');}},
    onModeChange:function(m){if(estado==='ao-vivo')btn.title=m.mode==='speaking'?'A assistente está falando':'Ouvindo você';}
   });
   if(fim||my!==tok){try{await c.endSession();}catch(e){}return;}
   conv=c;
  }catch(e){if(fim||my!==tok)return;var n=e&&e.name;reset((n==='NotAllowedError'||n==='PermissionDeniedError')?'O microfone foi bloqueado. Libere nas configurações do navegador para testar.':'Não foi possível iniciar o teste agora. Tente de novo em instantes.');}
 });
-window.addEventListener('pagehide',function(){fim=true;encerrar();});
+window.addEventListener('pagehide',function(){fim=true;tok++;encerrar();});
+window.addEventListener('pageshow',function(e){if(e.persisted){fim=false;reset();}});
 })();
 </script>
 </body>
