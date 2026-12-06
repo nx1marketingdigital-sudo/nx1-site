@@ -341,7 +341,11 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
   // Endereço do Apps Script ligado à planilha "NX1 · Leads do formulário (link da bio)" (Drive NX1 → [14] DADOS & DASHBOARD).
   // Vazio = modo prévia: nada é enviado, só simula o envio.
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbw1oNxKnAXXq1R3KlbAd4nwFDRYbNKq7cSrk8L30NBuc0i1C1iryS3yVjT1CGUsc_cGVA/exec';
+  // ?solucao=marketing (botão da página A Empresa): a pergunta 7 já vem respondida e some do fluxo.
+  var pre=new URLSearchParams(location.search).get('solucao')==='marketing';
+  if(pre){var q7=document.querySelector('.q[data-name=solucao]');if(q7)q7.parentNode.removeChild(q7);}
   var form=document.getElementById('diag'),qs=[].slice.call(form.querySelectorAll('.q')),cur=0,busy=false,data={gargalos:[]},sent=false;
+  if(pre)data.solucao='Marketing (Google e Instagram)';
   var LETRAS='ABCDEFGHIJ';
   var perguntas=qs.filter(function(q){var k=q.dataset.kind;return k!=='intro'&&k!=='end';});
   perguntas.forEach(function(q,i){var n=q.querySelector('[data-n]');if(n)n.textContent=i+1;});

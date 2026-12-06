@@ -356,6 +356,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 .emp-hero{background:linear-gradient(180deg,var(--navy-900),var(--navy));color:#fff;padding-block:clamp(56px,8vw,104px);position:relative;isolation:isolate;overflow:hidden}
 .emp-hero .wm{width:620px;height:420px;right:-160px;bottom:-140px;opacity:.06}
+.h1row{display:flex;align-items:center;justify-content:space-between;gap:36px}
+.h1row h1{flex:1 1 auto;min-width:0}
+.cta-mk{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:16px;padding:18px 24px 18px 26px;border-radius:999px;background:linear-gradient(135deg,#F3E7C8 0%,#E2C075 38%,#C9A24A 100%);color:#0C1A30;box-shadow:0 18px 44px -14px rgba(201,162,74,.75),inset 0 1px 0 rgba(255,255,255,.7);overflow:hidden;isolation:isolate;transition:transform .25s,box-shadow .25s;animation:ctaPulse 2.8s ease-in-out infinite}
+.cta-mk:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 24px 54px -14px rgba(226,192,117,.95),inset 0 1px 0 rgba(255,255,255,.8)}
+.cta-mk .cta-glow{position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-120%);animation:ctaShine 3.4s ease-in-out infinite}
+.cta-mk .cta-t{display:flex;flex-direction:column;line-height:1.2}
+.cta-mk b{font-size:1.05rem;font-weight:700;letter-spacing:.01em}
+.cta-mk small{font-size:.76rem;font-weight:500;opacity:.78;margin-top:3px}
+.cta-mk svg{flex:0 0 auto;width:26px;height:26px;padding:5px;border-radius:50%;background:#0C1A30;color:#E2C075;animation:ctaNudge 1.6s ease-in-out infinite}
+@keyframes ctaShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes ctaPulse{0%,100%{box-shadow:0 18px 44px -14px rgba(201,162,74,.75),0 0 0 0 rgba(226,192,117,.45),inset 0 1px 0 rgba(255,255,255,.7)}50%{box-shadow:0 18px 44px -14px rgba(201,162,74,.75),0 0 0 14px rgba(226,192,117,0),inset 0 1px 0 rgba(255,255,255,.7)}}
+@keyframes ctaNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media(max-width:860px){.h1row{flex-direction:column;align-items:flex-start;gap:22px}.cta-mk{width:100%;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.cta-mk,.cta-mk .cta-glow,.cta-mk svg{animation:none}}
 .emp-hero .lede{color:#C3CEE2;margin-top:1.2rem;max-width:64ch}
 .back{display:flex;width:max-content;gap:.4rem;align-items:center;color:#AEBBD3;text-decoration:none;font-size:.86rem;margin-bottom:1.4rem}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:2.2rem;max-width:880px}
@@ -469,7 +483,8 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
 <div class="wrap">
   <a class="back" href="../">← Voltar ao início</a>
   <span class="eyebrow">A Empresa</span>
-  <h1 style="margin-top:.9rem;max-width:17ch">Onze departamentos. Um responsável.</h1>
+  <div class="h1row"><h1 style="margin-top:.9rem;max-width:17ch">Onze departamentos. Um responsável.</h1>
+    <a class="cta-mk" href="../diagnostico/?solucao=marketing&amp;utm_source=site&amp;utm_medium=empresa&amp;utm_campaign=botao-marketing"><span class="cta-glow" aria-hidden="true"></span><span class="cta-t"><b>Quero meu raio-x de marketing</b><small>Grátis · 2 minutos · resposta em 1 dia útil</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   <p class="lede">A NX1 tem 11 departamentos, mais de 40 funções especializadas e um caminho fixo para cada trabalho, do primeiro contato ao relatório do mês. Cada função é ocupada por um assistente de inteligência artificial com regras escritas, sob a direção do fundador. Nada sai sem revisão e sem o seu ok. Rotinas que a NX1 e você acertarem podem seguir sozinhas, e você pode pedir que parem a qualquer momento.</p>
   <div class="kpis">
     <div><b>11</b><span>departamentos</span></div>
