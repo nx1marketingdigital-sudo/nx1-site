@@ -128,10 +128,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-con
 .h1row{display:flex;align-items:flex-start;justify-content:space-between;gap:36px}
 .h1row h1{flex:1 1 auto;min-width:0}
 .voz{flex:0 0 auto;margin-top:.5rem;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:230px}
-.voz a{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:999px;border:1.5px solid var(--gold-lit);background:rgba(43,179,163,.14);color:#fff;font-weight:700;font-size:15px;line-height:1.25;text-align:left;transition:background .2s,transform .2s;box-shadow:0 12px 30px -16px rgba(43,179,163,.8)}
-.voz a:hover{background:rgba(43,179,163,.3);transform:translateY(-2px)}
+.voz button{cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:999px;border:1.5px solid var(--gold-lit);background:rgba(43,179,163,.14);color:#fff;font-weight:700;font-size:15px;line-height:1.25;text-align:left;transition:background .2s,transform .2s;box-shadow:0 12px 30px -16px rgba(43,179,163,.8)}
+.voz button:hover{background:rgba(43,179,163,.3);transform:translateY(-2px)}
 .voz svg{width:22px;height:22px;flex:0 0 auto}
-.voz small{font-size:12px;color:var(--t2);line-height:1.4}
+.voz small{font-size:12px;color:var(--t2);line-height:1.4}.voz small a{text-decoration:underline}.voz button.on{background:rgba(220,70,70,.22);border-color:#ff8f8f}
 @media(max-width:860px){.h1row{flex-direction:column;gap:20px}.voz{align-items:flex-start;text-align:left;max-width:none}}
 </style>
 </head>
@@ -154,7 +154,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-con
     <div class="badge up"><i></i> Nina · atendimento por IA no WhatsApp</div>
     <div class="h1row up d1">
     <h1>O seu WhatsApp responde na hora, <em>mesmo quando você não pode.</em></h1>
-    <div class="voz"><a href="https://elevenlabs.io/app/talk-to?agent_id=agent_9701m964hfq0fb8snmg2wzky1mse" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span>Ligue seu microfone e teste agora</span></a><small>Fale com a assistente de voz. Abre em uma nova aba.</small></div>
+    <div class="voz"><button type="button" id="vozBtn" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span id="vozTxt">Ligue seu microfone e teste agora</span></button><small id="vozMsg">Converse por voz com a assistente, aqui mesmo. Ao ligar, o áudio do seu microfone é processado pela ElevenLabs. <a href="/privacidade/">Privacidade</a></small></div>
     </div>
     <p class="sub up d2">Eu implanto a Nina, uma assistente de IA, no WhatsApp da sua empresa. Ela responde no tom da sua empresa, tira as dúvidas de sempre e chama você só quando o assunto é seu.</p>
     <div class="ctas up d3">
@@ -312,5 +312,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-con
   </div>
 </footer>
 <a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20atendimento%20por%20IA%20no%20WhatsApp%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="float">Quero minha conversa gratuita</a>
+<script>
+(function(){
+var AGENT='agent_9701m964hfq0fb8snmg2wzky1mse',btn=document.getElementById('vozBtn'),txt=document.getElementById('vozTxt'),msg=document.getElementById('vozMsg');
+if(!btn)return;var conv=null,busy=false,orig=txt.textContent,origMsg=msg.innerHTML;
+function reset(){conv=null;busy=false;btn.classList.remove('on');txt.textContent=orig;}
+function aviso(t){msg.textContent=t;}
+btn.addEventListener('click',async function(){
+ if(busy)return;
+ if(conv){busy=true;try{await conv.endSession();}catch(e){}reset();msg.innerHTML=origMsg;return;}
+ busy=true;txt.textContent='Conectando…';aviso('Permita o microfone quando o navegador pedir.');
+ try{
+  var st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(function(t){t.stop();});
+  var mod=await import('https://esm.sh/@elevenlabs/client@1.39.1');
+  conv=await mod.Conversation.startSession({agentId:AGENT,connectionType:'webrtc',
+   onConnect:function(){btn.classList.add('on');txt.textContent='Encerrar conversa';aviso('Ao vivo. Pode falar.');busy=false;},
+   onDisconnect:function(){reset();msg.innerHTML=origMsg;},
+   onError:function(){aviso('Não consegui continuar a conversa. Tente de novo.');},
+   onModeChange:function(m){if(conv)aviso(m.mode==='speaking'?'A assistente está falando…':'Ouvindo você…');}
+  });
+ }catch(e){reset();aviso((e&&e.name==='NotAllowedError')?'O microfone foi bloqueado. Libere nas configurações do navegador para testar.':'Não foi possível iniciar o teste agora. Tente de novo em instantes.');}
+});
+})();
+</script>
 </body>
 </html>
