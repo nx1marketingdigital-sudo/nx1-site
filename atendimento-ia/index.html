@@ -52,6 +52,11 @@ h1 em{font-style:italic;color:var(--gold-lit)}
 .link2:hover{color:#fff;border-color:var(--gold)}
 .foot{margin-top:18px;font-family:var(--mono);font-size:.76rem;color:#A9B6CC}
 .ill{margin-top:6px;font-size:.7rem;opacity:.8}
+.videosec{padding:clamp(28px,5vw,56px) 0 clamp(8px,2vw,20px);background:var(--bg)}
+.videobox{max-width:960px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -34px rgba(0,0,0,.8);background:#000;aspect-ratio:16/9}
+.videobox video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.videotxt{max-width:960px;margin:10px auto 0;font-size:14px;color:var(--t2)}.videotxt summary{cursor:pointer;color:var(--t3);font-size:13px;text-align:center}.videotxt p{margin-top:8px;line-height:1.5}
+.videocap{max-width:960px;margin:12px auto 0;font-size:13px;color:var(--t3);text-align:center}
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--s1)}
 .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 .strip div{padding:26px 22px;border-left:1px solid var(--line)}
@@ -164,6 +169,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-con
     </div>
     <div class="foot up d3">A primeira conversa é gratuita. Quem responde primeiro no WhatsApp é a assistente de IA da NX1, que passa o recado ao responsável quando precisa.</div>
     <div class="foot ill">Imagem ilustrativa, gerada por inteligência artificial.</div>
+  </div>
+</section>
+
+<section class="videosec" aria-label="Vídeo: como funciona o atendimento por IA no WhatsApp">
+  <div class="wrap">
+    <div class="videobox">
+      <video controls preload="none" playsinline poster="/media/atendimento-ia-capa.jpg" aria-label="Vídeo de 1 minuto e 29 segundos mostrando como o atendimento por IA no WhatsApp funciona">
+        <source src="/media/atendimento-ia.mp4" type="video/mp4">
+        Seu navegador não toca vídeo. <a href="/media/atendimento-ia.mp4">Baixe o vídeo.</a>
+      </video>
+    </div>
+    <p class="videocap">Veja em 1 min 29 s como funciona. Telas e números são de exemplo, não são resultados.</p>
+    <details class="videotxt"><summary>Ler o resumo do vídeo</summary>
+      <p><b>A dor:</b> o lead que pergunta o preço fora do horário e fica sem resposta.</p>
+      <p><b>O que faz:</b> atende na hora, qualifica o contato e passa a conversa para a equipe quando é o momento.</p>
+      <p><b>Onde se destaca:</b> preenche o CRM enquanto conversa e responde áudio com áudio.</p>
+      <p><small>As telas mostradas são de exemplo, recriadas a partir do aplicativo.</small></p>
+    </details>
   </div>
 </section>
 
