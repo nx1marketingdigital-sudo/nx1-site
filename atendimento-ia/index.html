@@ -315,24 +315,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-con
 <script>
 (function(){
 var AGENT='agent_9701m964hfq0fb8snmg2wzky1mse',btn=document.getElementById('vozBtn'),txt=document.getElementById('vozTxt'),msg=document.getElementById('vozMsg');
-if(!btn)return;var conv=null,busy=false,orig=txt.textContent,origMsg=msg.innerHTML;
-function reset(){conv=null;busy=false;btn.classList.remove('on');txt.textContent=orig;}
-function aviso(t){msg.textContent=t;}
+if(!btn)return;
+var conv=null,estado='parado',orig=txt.textContent,origMsg=msg.innerHTML,timer=null,fim=false;
+msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');btn.setAttribute('aria-pressed','false');
+function reset(m){estado='parado';conv=null;clearTimeout(timer);btn.classList.remove('on');btn.setAttribute('aria-pressed','false');txt.textContent=orig;if(m){msg.textContent=m;}else{msg.innerHTML=origMsg;}}
+async function encerrar(){var c=conv;conv=null;try{if(c)await c.endSession();}catch(e){}}
 btn.addEventListener('click',async function(){
- if(busy)return;
- if(conv){busy=true;try{await conv.endSession();}catch(e){}reset();msg.innerHTML=origMsg;return;}
- busy=true;txt.textContent='Conectando…';aviso('Permita o microfone quando o navegador pedir.');
+ if(estado==='conectando'){fim=true;await encerrar();reset();return;}
+ if(estado==='ao-vivo'){await encerrar();reset();return;}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='Este navegador não libera o microfone aqui. Abra esta página no Safari ou no Chrome para testar por voz.';return;}
+ estado='conectando';fim=false;txt.textContent='Conectando… (toque para cancelar)';msg.textContent='Permita o microfone quando o navegador pedir.';
+ timer=setTimeout(function(){fim=true;encerrar();reset('Demorou demais para conectar. Tente de novo.');},20000);
  try{
-  var st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(function(t){t.stop();});
-  var mod=await import('https://esm.sh/@elevenlabs/client@1.39.1');
-  conv=await mod.Conversation.startSession({agentId:AGENT,connectionType:'webrtc',
-   onConnect:function(){btn.classList.add('on');txt.textContent='Encerrar conversa';aviso('Ao vivo. Pode falar.');busy=false;},
-   onDisconnect:function(){reset();msg.innerHTML=origMsg;},
-   onError:function(){aviso('Não consegui continuar a conversa. Tente de novo.');},
-   onModeChange:function(m){if(conv)aviso(m.mode==='speaking'?'A assistente está falando…':'Ouvindo você…');}
+  var mod=await import('/vendor/elevenlabs-client-1.39.1.js');
+  if(fim)return;
+  var c=await mod.Conversation.startSession({agentId:AGENT,connectionType:'webrtc',
+   onConnect:function(){if(fim)return;clearTimeout(timer);estado='ao-vivo';btn.classList.add('on');btn.setAttribute('aria-pressed','true');txt.textContent='Encerrar conversa';msg.textContent='Ao vivo. Pode falar.';},
+   onDisconnect:function(){if(estado!=='parado'&&!fim)reset();},
+   onError:function(){if(estado!=='parado'){encerrar();reset('Não consegui continuar a conversa. Tente de novo.');}},
+   onModeChange:function(m){if(estado==='ao-vivo')msg.textContent=m.mode==='speaking'?'A assistente está falando…':'Ouvindo você…';}
   });
- }catch(e){reset();aviso((e&&e.name==='NotAllowedError')?'O microfone foi bloqueado. Libere nas configurações do navegador para testar.':'Não foi possível iniciar o teste agora. Tente de novo em instantes.');}
+  if(fim){try{await c.endSession();}catch(e){}return;}
+  conv=c;
+ }catch(e){if(fim)return;var n=e&&e.name;reset((n==='NotAllowedError'||n==='PermissionDeniedError')?'O microfone foi bloqueado. Libere nas configurações do navegador para testar.':'Não foi possível iniciar o teste agora. Tente de novo em instantes.');}
 });
+window.addEventListener('pagehide',function(){fim=true;encerrar();});
 })();
 </script>
 </body>
