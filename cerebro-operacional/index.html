@@ -210,6 +210,15 @@
     .step{grid-template-columns:1fr; gap:6px; padding:24px 0;}
     .step-num{font-size:20px;}
     .hero{padding-top:84px;}
+    .nav-cta{min-height:44px; display:inline-flex; align-items:center;}
+    .voltar{padding:13px 0;}
+  }
+  @media(max-width:360px){
+    header .wrap{gap:6px;}
+    .brand{gap:6px;}
+    .brand .wm{font-size:.74rem;}
+    .nav-cta{padding:8px 10px; font-size:12px;}
+    .voltar{font-size:10.5px;}
   }
   a:focus-visible,button:focus-visible{outline:2px solid var(--brass); outline-offset:3px;}
 </style>
@@ -224,7 +233,7 @@
     </a>
     <nav>
       <a href="/" class="voltar">← Voltar<span class="lg"> ao site</span></a>
-      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="nav-cta"><span class="lg">Agendar uma conversa</span><span class="sh">Conversar</span></a>
+      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="nav-cta" aria-label="Agendar uma conversa"><span class="lg">Agendar uma conversa</span><span class="sh">Conversar</span></a>
     </nav>
   </div>
 </header>
