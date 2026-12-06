@@ -264,6 +264,11 @@ form.card .mini{grid-column:1/-1;text-align:center}
 @media(max-width:520px){form.card{grid-template-columns:1fr}}
 
 /* marketing */
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.line{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:flex;flex-direction:column;gap:.8rem}
+.line b{font-family:var(--display);font-weight:400;font-size:1.35rem;color:var(--navy)}
+.line p{font-size:.92rem;color:var(--ink-2);flex:1}
+@media(max-width:860px){.lines{grid-template-columns:1fr}}
 .mkt{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(24px,4vw,56px);align-items:center}
 @media(max-width:920px){.mkt{grid-template-columns:1fr}}
 .pillars{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
@@ -381,7 +386,6 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
       <div class="dd-m">
         <a href="marketing-para-clinicas/">Clínica médica<small>Marketing que você consegue auditar</small></a>
         <a href="cerebro-operacional/">Cérebro Operacional<small>Implantação de IA na rotina da sua empresa</small></a>
-        <a class="soon" data-wa="Olá, Alexandre! Quero ser avisado quando o atendimento por voz da NX1 estiver disponível." href="#">Atendimento por voz<i>Em breve</i><small>Em estudo, sem data. Toque para pedir aviso.</small></a>
       </div></div>
       <a href="#para-quem">Para quem é</a>
       <a href="#como">Como começar</a>
@@ -664,33 +668,14 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
   </div>
 </section>
 
-<!-- 1.11 SOB MEDIDA -->
-<section class="dark" id="sob-medida">
-  <div class="wm"></div>
+<!-- 1.11 OUTRAS LINHAS (chamadas curtas; Sob Medida e Marketing ainda sem página própria) -->
+<section id="outras" style="background:var(--paper-2)">
   <div class="wrap">
-    <div class="rv" style="max-width:780px">
-      <span class="eyebrow">Para empresa maior</span>
-      <h2 style="margin-top:.8rem">Cérebro Sob Medida.</h2>
-      <p class="lede" style="margin-top:1rem">Se a sua empresa é maior e o processo é mais complexo, o caminho é outro. O Sob Medida é montado por área da empresa (pré-atendimento, administrativo, operacional e gestão), e uma pessoa do seu time é treinada para operar. O Sob Medida começa por um diagnóstico próprio, o Raio-X da Folha, que é pago e é descontado da primeira mensalidade se você fechar em até 30 dias. Na primeira conversa eu digo qual dos dois é o seu caso.</p>
-      <div class="cta-row"><a class="btn btn-ghost" data-wa="Olá, Alexandre! Vim pelo site e quero falar sobre o Cérebro Sob Medida." href="#">Falar sobre o Sob Medida <svg><use href="#i-arrow"/></svg></a></div>
-    </div>
-  </div>
-</section>
-
-<!-- 1.12 MARKETING (linha 2) -->
-<section id="marketing" style="background:var(--paper-2)">
-  <div class="wrap mkt">
-    <div class="rv">
-      <span class="eyebrow">E quando o problema é trazer cliente</span>
-      <h2 style="margin-top:.8rem">NX1 Marketing Digital®</h2>
-      <p class="lede" style="margin-top:1rem">A outra linha da casa. Aqui, quem opera sou eu: Google, Instagram, anúncio, página e atendimento comercial, com cada tarefa rastreada para você conferir.</p>
-      <div class="cta-row"><a class="btn btn-line" data-wa="Olá, Alexandre! Vim pelo site e quero conversar sobre marketing." href="#">Conversar sobre marketing <svg><use href="#i-arrow"/></svg></a></div>
-    </div>
-    <div class="pillars">
-      <div class="pillar rv"><b>Posicionamento</b><span>Ficha do Google, Instagram e lista de contatos arrumados para quem procura achar você primeiro.</span></div>
-      <div class="pillar rv"><b>Produção</b><span>Foto e vídeo no nível que o seu preço já cobra.</span></div>
-      <div class="pillar rv"><b>Conversão</b><span>Página, anúncio pago e o caminho até a compra, para a visita virar cliente.</span></div>
-      <div class="pillar rv"><b>Consultoria</b><span>Leitura do seu atendimento e treino de quem responde, porque campanha boa morre em atendimento ruim.</span></div>
+    <div class="center rv"><span class="eyebrow">Outras linhas</span><h2 style="margin-top:.8rem">Se o seu caso é outro.</h2></div>
+    <div class="lines">
+      <div class="line rv" id="sob-medida"><b>Cérebro Sob Medida</b><p>Para empresa maior: montado por área, com uma pessoa do seu time treinada. Começa por um diagnóstico próprio, o Raio-X da Folha, pago e descontado da primeira mensalidade se você fechar em até 30 dias.</p><a class="btn btn-line" data-wa="Olá, Alexandre! Vim pelo site e quero falar sobre o Cérebro Sob Medida." href="#">Falar sobre o Sob Medida <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="line rv" id="marketing"><b>NX1 Marketing Digital®</b><p>Quando o problema é trazer cliente: Google, Instagram, anúncio, página e atendimento comercial, com cada tarefa rastreada para você conferir.</p><a class="btn btn-line" data-wa="Olá, Alexandre! Vim pelo site e quero conversar sobre marketing." href="#">Conversar sobre marketing <svg><use href="#i-arrow"/></svg></a></div>
+      <div class="line rv"><b>Marketing para clínica médica</b><p>Plano de 12 meses, feito para seguir a Resolução CFM 2.336/2023, com resultado mostrado a cada 3 meses.</p><a class="btn btn-line" href="marketing-para-clinicas/">Ver a página <svg><use href="#i-arrow"/></svg></a></div>
     </div>
   </div>
 </section>
