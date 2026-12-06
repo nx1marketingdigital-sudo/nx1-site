@@ -95,11 +95,13 @@ nav .btn{padding:.72rem 1.15rem;font-size:.86rem}
 .dd:hover .dd-b svg,.dd:focus-within .dd-b svg{transform:rotate(180deg)}
 .dd-m{position:absolute;left:-1rem;top:100%;min-width:310px;padding:.55rem;background:var(--navy-900);border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 24px 48px -16px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s}
 .dd:hover .dd-m,.dd:focus-within .dd-m{opacity:1;visibility:visible;transform:none}
+.dd.shut .dd-m{opacity:0!important;visibility:hidden!important}
+.dd-m .soon{cursor:pointer}
 .dd-m::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
 nav .dd-m a,.dd-m .soon{display:block!important;white-space:normal;padding:.75rem .9rem;border-radius:11px;color:#fff;font-size:.92rem;font-weight:600}
 nav .dd-m a:hover{background:rgba(255,255,255,.07)}
 .dd-m small{display:block;margin-top:.15rem;font-size:.78rem;font-weight:400;color:#9FB0CC}
-.dd-m .soon{color:#9FB0CC;cursor:default}
+.dd-m .soon{color:#9FB0CC}
 .dd-m .soon i{font-style:normal;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lit);border:1px solid rgba(226,192,117,.5);border-radius:99px;padding:.12rem .5rem;margin-left:.45rem;vertical-align:1px}
 @media(max-width:560px){.dd-m{position:fixed;left:.75rem;right:.75rem;top:76px;min-width:0}}
 
@@ -384,7 +386,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
       <div class="dd-m">
         <a href="../marketing-para-clinicas/">Clínica médica<small>Marketing que você consegue auditar</small></a>
         <a href="../#topo">Cérebro Operacional<small>Assistentes de IA para a rotina da sua empresa</small></a>
-        <span class="soon">Atendimento por voz<i>Em breve</i><small>Atender ligações e chamadas por voz</small></span>
+        <a class="soon" data-wa="Olá, Alexandre! Quero ser avisado quando o atendimento por voz da NX1 estiver disponível." href="#">Atendimento por voz<i>Em breve</i><small>Atender ligações e chamadas por voz. Toque para ser avisado.</small></a>
       </div></div><a href="../#para-quem">Para quem é</a><a href="../#como">Como começa</a><a href="../#pacotes">Pacotes</a><a href="../#quem">Quem atende</a><a href="../#duvidas">Dúvidas</a><a class="btn btn-gold" href="../#conversa">Primeira conversa</a></nav>
 </div></header>
 <main>
@@ -500,6 +502,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
 (function(){
   var WA = "https://wa.me/5511966331116?text=";
   document.documentElement.classList.add('js');
+  document.querySelectorAll('.dd').forEach(function(d){d.querySelectorAll('.dd-m a').forEach(function(l){l.addEventListener('click',function(){d.classList.add('shut');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();});});d.addEventListener('mouseleave',function(){d.classList.remove('shut');});});
   document.querySelectorAll('[data-wa]').forEach(function(a){ a.href = WA + encodeURIComponent(a.getAttribute('data-wa')); a.target = "_blank"; a.rel = "noopener"; });
   var prog = document.getElementById('progress');
   window.addEventListener('scroll', function(){ var h = document.documentElement; prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%'; }, {passive:true});
