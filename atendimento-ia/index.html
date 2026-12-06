@@ -171,24 +171,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-con
   </div>
 </section>
 
-<section class="videosec" aria-label="Vídeo: como funciona o atendimento por IA no WhatsApp">
-  <div class="wrap">
-    <div class="videobox">
-      <video controls preload="none" playsinline poster="/media/atendimento-ia-capa.jpg" aria-label="Vídeo de 1 minuto e 29 segundos mostrando como o atendimento por IA no WhatsApp funciona">
-        <source src="/media/atendimento-ia.mp4" type="video/mp4">
-        Seu navegador não toca vídeo. <a href="/media/atendimento-ia.mp4">Baixe o vídeo.</a>
-      </video>
-    </div>
-    <p class="videocap">Veja em 1 min 29 s como funciona. Telas com dados de exemplo.</p>
-    <details class="videotxt"><summary>Ler o resumo do vídeo</summary>
-      <p><b>A dor:</b> o lead que pergunta o preço fora do horário e fica sem resposta.</p>
-      <p><b>O que faz:</b> atende na hora, qualifica o contato e passa a conversa para a equipe quando é o momento.</p>
-      <p><b>Onde se destaca:</b> preenche o CRM enquanto conversa e responde áudio com áudio.</p>
-      <p><small>As telas mostradas são de exemplo, recriadas a partir do aplicativo.</small></p>
-    </details>
-  </div>
-</section>
-
 <div class="strip">
   <div class="wrap">
     <div><b>Pensada para responder na hora</b><span>sem o cliente esperar a sua resposta</span></div>
@@ -340,12 +322,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-con
 var AGENT='agent_9701m964hfq0fb8snmg2wzky1mse',btn=document.getElementById('vozBtn'),txt=document.getElementById('vozTxt'),msg=document.getElementById('vozMsg');
 if(!btn)return;
 var conv=null,estado='parado',orig=txt.textContent,origMsg=msg.innerHTML,timer=null,fim=false,tok=0;
-msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');btn.setAttribute('aria-pressed','false');
-function reset(m){estado='parado';conv=null;clearTimeout(timer);btn.classList.remove('on');btn.setAttribute('aria-pressed','false');txt.textContent=orig;if(m){msg.textContent=m;}else{msg.innerHTML=origMsg;}}
+msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
+function reset(m){estado='parado';conv=null;clearTimeout(timer);btn.classList.remove('on');msg.setAttribute('aria-live','polite');txt.textContent=orig;if(m){msg.textContent=m;}else{msg.innerHTML=origMsg;}}
 async function encerrar(){var c=conv;conv=null;try{if(c)await c.endSession();}catch(e){}}
 btn.addEventListener('click',async function(){
  if(estado==='conectando'){fim=true;tok++;await encerrar();reset();return;}
- if(estado==='ao-vivo'){await encerrar();reset();return;}
+ if(estado==='ao-vivo'){fim=true;tok++;await encerrar();reset();return;}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent='Este navegador não libera o microfone aqui. Abra esta página no Safari ou no Chrome para testar por voz.';return;}
  var my=++tok;estado='conectando';fim=false;txt.textContent='Conectando… (toque para cancelar)';msg.textContent='Permita o microfone quando o navegador pedir.';
  timer=setTimeout(function(){fim=true;tok++;encerrar();reset('Demorou demais para conectar. Tente de novo.');},45000);
@@ -353,10 +335,10 @@ btn.addEventListener('click',async function(){
   var mod=await import('/vendor/elevenlabs-client-1.39.1.js');
   if(fim||my!==tok)return;
   var c=await mod.Conversation.startSession({agentId:AGENT,connectionType:'webrtc',
-   onConnect:function(){if(fim||my!==tok)return;clearTimeout(timer);estado='ao-vivo';btn.classList.add('on');btn.setAttribute('aria-pressed','true');txt.textContent='Encerrar conversa';msg.textContent='Ao vivo. Pode falar.';},
+   onConnect:function(){if(fim||my!==tok)return;clearTimeout(timer);estado='ao-vivo';btn.classList.add('on');txt.textContent='Encerrar conversa';msg.innerHTML='Ao vivo. Pode falar. O áudio é processado pela ElevenLabs. <a href="/privacidade/">Privacidade</a>';msg.setAttribute('aria-live','off');},
    onDisconnect:function(){if(estado!=='parado'&&!fim)reset();},
    onError:function(){if(estado!=='parado'){encerrar();reset('Não consegui continuar a conversa. Tente de novo.');}},
-   onModeChange:function(m){if(estado==='ao-vivo')msg.textContent=m.mode==='speaking'?'A assistente está falando…':'Ouvindo você…';}
+   onModeChange:function(m){if(estado==='ao-vivo')btn.title=m.mode==='speaking'?'A assistente está falando':'Ouvindo você';}
   });
   if(fim||my!==tok){try{await c.endSession();}catch(e){}return;}
   conv=c;
