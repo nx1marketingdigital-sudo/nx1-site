@@ -117,9 +117,6 @@ nav .dd-m a:hover{background:rgba(255,255,255,.07)}
 .hero h1 em{font-style:normal;color:var(--gold-lit)}
 .hero .sub{font-size:clamp(1.12rem,1.9vw,1.4rem);font-weight:500;color:#fff;line-height:1.4;margin-top:1.1rem;max-width:34ch}
 .hero .lede{color:#C3CEE2;margin-top:1.1rem}
-.assure{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.1rem;font-size:.86rem;color:#AEBBD3}
-.assure span{display:inline-flex;align-items:center;gap:.4rem}
-.assure svg{width:16px;height:16px;color:var(--gold-lit)}
 .proofline{display:flex;align-items:center;gap:.8rem;margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);font-size:.92rem;color:#DCE3F0;max-width:52ch}
 .proofline .avatar{width:44px;height:44px}
 
@@ -154,7 +151,6 @@ nav .dd-m a:hover{background:rgba(255,255,255,.07)}
   .hero .lede{font-size:.9rem;line-height:1.45;margin-top:.6rem}
   .hero .cta-row{margin-top:1rem;gap:.5rem}
   .hero .cta-row .btn{width:100%;padding:.78rem 1.2rem}
-  .hero .assure{margin-top:.55rem}
   .proofline{margin-top:.7rem;padding-top:.7rem;font-size:.84rem;line-height:1.4}
   .proofline .avatar{width:38px;height:38px}
 }
@@ -280,6 +276,13 @@ form.card .mini{grid-column:1/-1;text-align:center}
 .photo{position:relative;overflow:hidden;border-radius:18px;background:var(--navy-700)}
 .photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .photo:hover img{transform:scale(1.07)}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:1.2rem}
+.cast div{border:1px solid rgba(8,17,31,.12);border-radius:12px;padding:1rem 1.05rem;background:#fff}
+.cast b{display:block;font-family:var(--serif,inherit);font-size:1.15rem;color:var(--navy,#08111F)}
+.cast span{display:block;margin-top:.25rem;font-size:.88rem;line-height:1.4;color:#44506a}
+@media(max-width:1000px) and (min-width:521px){.cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cast-h{margin-top:2.4rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#44506a}
 .founder .photo{aspect-ratio:4/5;max-width:420px;box-shadow:var(--shadow)}
 .founder .photo::after{content:"";position:absolute;inset:14px;border:1px solid rgba(226,192,117,.55);border-radius:12px;pointer-events:none}
 .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--navy-500),var(--navy));color:#fff;display:grid;place-items:center;font-weight:600;font-size:.95rem;flex:none}
@@ -479,35 +482,35 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
 <section><div class="wrap">
   <div class="prose"><span class="eyebrow">A meta</span>
   <h2 style="margin-top:.8rem">Uma meta de trabalho, combinada com a sua linha de base.</h2>
-  <p>A meta de trabalho é chegar a +50% de pacientes novos particulares por mês até o fim do mês 8, partindo da sua linha de base por escrito: quantos pacientes novos particulares chegam hoje por mês. É meta, não garantia, e a NX1 ainda não mediu esse resultado em clínica. Sem a linha de base, não declaramos meta nenhuma.</p></div>
+  <p>A meta de trabalho é chegar a +50% de pacientes novos particulares por mês até o fim do mês 8, partindo da sua linha de base por escrito: quantos pacientes novos particulares chegam hoje por mês. É meta, não garantia, e eu ainda não medi esse resultado em clínica. Sem a linha de base, não declaro meta nenhuma.</p></div>
   <div class="flow" style="grid-template-columns:repeat(4,1fr)">
     <div class="rv"><h3>Toda sexta</h3><p>Resumo da semana: o que saiu, o que depende de você e a cor do farol.</p></div>
     <div class="rv"><h3>Até o dia 5</h3><p>Relatório mensal, com reunião: entregue contra combinado.</p></div>
     <div class="rv"><h3>A cada 2 meses</h3><p>Pesquisa de satisfação, com uma pergunta curta.</p></div>
-    <div class="rv"><h3>A cada 3 meses</h3><p>Demonstração de resultados. No último trimestre, uma análise maior e a nossa recomendação: renovar, ajustar ou encerrar.</p></div>
+    <div class="rv"><h3>A cada 3 meses</h3><p>Demonstração de resultados. No último trimestre, uma análise maior e a minha recomendação: renovar, ajustar ou encerrar.</p></div>
   </div>
 </div></section>
 
 <section style="background:var(--paper-2)"><div class="wrap">
   <div class="prose"><span class="eyebrow">Dentro do CFM</span>
-  <h2 style="margin-top:.8rem">Algumas regras que seguimos em toda peça.</h2>
+  <h2 style="margin-top:.8rem">Algumas regras que sigo em toda peça.</h2>
   <p>Toda peça é conferida contra a Resolução do CFM antes de chegar a você. Nada vai ao ar sem o seu “aprovado”.</p></div>
   <div class="team" style="grid-template-columns:repeat(2,1fr)">
-    <div class="member rv"><small>Sempre</small><b>O que fazemos</b><p>Identificamos o médico responsável em toda peça, com nome, número do CRM, a palavra “MÉDICO” e a especialidade com RQE, quando houver. Fazemos conteúdo educativo. Só usamos depoimento ou imagem de paciente com consentimento escrito, e o depoimento é sóbrio. Sem o seu “aprovado”, a peça não sai.</p></div>
-    <div class="member rv"><small>Nunca</small><b>O que não fazemos</b><p>Prometer resultado ou cura. Inventar caso, número ou depoimento. Usar rosto de paciente sem termo escrito e revogável. Chamar de “o melhor” ou “o único”. Usar antes e depois sem as condições do CFM. Pôr preço de procedimento em anúncio (regra nossa: o CFM prevê que esse valor seja acordado antes com o paciente).</p></div>
+    <div class="member rv"><small>Sempre</small><b>O que eu faço</b><p>Identifico o médico responsável em toda peça, com nome, número do CRM, a palavra “MÉDICO” e a especialidade com RQE, quando houver. Faço conteúdo educativo. Só uso depoimento ou imagem de paciente com consentimento escrito, e o depoimento é sóbrio. Sem o seu “aprovado”, a peça não sai.</p></div>
+    <div class="member rv"><small>Nunca</small><b>O que eu não faço</b><p>Prometer resultado ou cura. Inventar caso, número ou depoimento. Usar rosto de paciente sem termo escrito e revogável. Chamar de “o melhor” ou “o único”. Usar antes e depois sem as condições do CFM. Pôr preço de procedimento em anúncio (regra minha: o CFM prevê que esse valor seja acordado antes com o paciente).</p></div>
   </div>
-  <p class="mini" style="margin-top:1.4rem">Esta página descreve o nosso método de trabalho e não substitui orientação jurídica ou do conselho regional. Em caso de dúvida sobre uma peça, a decisão final é do médico responsável.</p>
+  <p class="mini" style="margin-top:1.4rem">Esta página descreve o meu método de trabalho e não substitui orientação jurídica ou do conselho regional. Em caso de dúvida sobre uma peça, a decisão final é do médico responsável.</p>
 </div></section>
 
 <section><div class="wrap">
   <div class="prose"><span class="eyebrow">Combinados e limites</span>
   <h2 style="margin-top:.8rem">O que fica com você e o que está fora do plano.</h2>
-  <p>Preferimos dizer agora do que deixar uma expectativa que não vamos cumprir.</p></div>
+  <p>Prefiro dizer agora do que deixar uma expectativa que não vou cumprir.</p></div>
   <ul class="isnot">
     <li><svg style="color:#2f7d4f"><use href="#i-ok"/></svg><span><b>A sua parte.</b> Os acessos (ficha do Google, Instagram, Facebook, site e WhatsApp Business), a sua linha de base por escrito, o material bruto até o dia 10 e a aprovação em até 3 dias úteis. E responder ao paciente que veio do anúncio em até 20 minutos, no horário comercial.</span></li>
     <li><svg><use href="#i-x"/></svg><span><b>Fora do plano.</b> Sistema de agendamento e de gestão de contatos da clínica, atendimento automático por inteligência artificial e automação de WhatsApp, cliente oculto, ferramentas pagas de terceiros, a verba de mídia (que é sua, paga direto ao Google e ao Meta) e plataformas além de Meta e Google.</span></li>
   </ul>
-  <p class="mini" style="margin-top:1.2rem"><b>Investimento:</b> valores de acordo com a necessidade, apresentados na conversa, depois de conhecermos o porte e a meta da sua clínica. O valor mensal tem um patamar antes do anúncio e outro depois, e há uma montagem inicial, paga uma vez no primeiro mês, e uma taxa sobre a verba inteira, quando ela passa de um patamar que informamos antes. Antes da assinatura, a NX1 faz a conta do plano com os números da sua clínica. Se ela só fecha acima do que a nossa régua sustenta, não propomos esse plano. Oferecemos um nível mais leve, ou uma verba maior.</p>
+  <p class="mini" style="margin-top:1.2rem"><b>Investimento:</b> valores de acordo com a necessidade, apresentados na conversa, depois de eu conhecer o porte e a meta da sua clínica. O valor mensal tem um patamar antes do anúncio e outro depois, e há uma montagem inicial, paga uma vez no primeiro mês, e uma taxa sobre a verba inteira, quando ela passa de um patamar que informo antes. Antes da assinatura, eu faço a conta do plano com os números da sua clínica. Se ela só fecha acima do que a minha régua sustenta, não proponho esse plano. Oferecemos um nível mais leve, ou uma verba maior.</p>
 </div></section>
 
 <section class="dark"><div class="wm"></div><div class="wrap">
@@ -523,12 +526,12 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
 <section><div class="wrap prose">
   <span class="eyebrow">Sem rodeio</span>
   <h2 style="margin-top:.8rem">A NX1 ainda não tem clínica em operação.</h2>
-  <p>O modelo de 12 meses nunca rodou em uma clínica: o primeiro contrato neste modelo é o primeiro teste. Por isso esta página não traz caso nem depoimento. Se a sua clínica for a primeira, eu digo isso com todas as letras e calibramos o ritmo com você no primeiro mês.</p>
+  <p>O modelo de 12 meses nunca rodou em uma clínica: o primeiro contrato neste modelo é o primeiro teste. Por isso esta página não traz caso nem depoimento. Se a sua clínica for a primeira, eu digo isso com todas as letras e calibro o ritmo com você no primeiro mês.</p>
 </div></section>
 
 <section class="final"><div class="wm"></div><div class="wrap rv">
   <h2>O próximo passo é uma conversa.</h2>
-  <p class="lede">Conhecemos a sua clínica e a sua meta, e dizemos com franqueza se o plano faz sentido para ela. Sem custo e sem compromisso.</p>
+  <p class="lede">Eu conheço a sua clínica e a sua meta, e digo com franqueza se o plano faz sentido para ela. Sem custo e sem compromisso.</p>
   <a class="btn btn-gold" data-wa="Olá, Alexandre! Li a página de marketing para clínicas e quero uma conversa." href="#">Quero uma conversa <svg><use href="#i-arrow"/></svg></a>
 </div></section>
 </main>
