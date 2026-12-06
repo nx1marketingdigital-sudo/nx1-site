@@ -191,9 +191,26 @@
   footer .f-copy img{height:20px; opacity:.85;}
   .voltar{font-family:var(--mono); font-size:12px; letter-spacing:.04em; color:var(--text-3); margin-right:18px; text-decoration:none; transition:color .15s;}
   .voltar:hover{color:var(--brass-lit);}
+  .nav-cta .sh{display:none;}
   header nav{display:flex; align-items:center;}
   .voltar{white-space:nowrap;}
   @media(max-width:520px){.voltar{margin-right:10px; font-size:11px;} .voltar .lg{display:none;}}
+  @media(max-width:560px){
+    header .wrap{gap:10px;}
+    .brand{gap:9px; min-width:0;}
+    .brand .mark{width:26px; height:26px;}
+    .brand .wm{font-size:.86rem; white-space:nowrap;}
+    .brand .wm small{display:none;}
+    .voltar{margin-right:0; font-size:11px;}
+    header nav{gap:10px;}
+    .nav-cta{padding:8px 12px; font-size:13px; white-space:nowrap;}
+    .nav-cta .lg{display:none;}
+    .nav-cta .sh{display:inline;}
+    .brand .wm{font-size:.8rem;}
+    .step{grid-template-columns:1fr; gap:6px; padding:24px 0;}
+    .step-num{font-size:20px;}
+    .hero{padding-top:84px;}
+  }
   a:focus-visible,button:focus-visible{outline:2px solid var(--brass); outline-offset:3px;}
 </style>
 </head>
@@ -207,7 +224,7 @@
     </a>
     <nav>
       <a href="/" class="voltar">← Voltar<span class="lg"> ao site</span></a>
-      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="nav-cta">Agendar uma conversa</a>
+      <a href="https://wa.me/5511966331116?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20C%C3%A9rebro%20Operacional%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="nav-cta"><span class="lg">Agendar uma conversa</span><span class="sh">Conversar</span></a>
     </nav>
   </div>
 </header>
