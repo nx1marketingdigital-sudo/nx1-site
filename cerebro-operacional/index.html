@@ -70,7 +70,7 @@
     background:var(--brass); color:#1A0E07;
     font-weight:600; font-size:14px;
     transition:background .2s ease;
-    display:inline-block;
+    display:inline-block; white-space:nowrap;
   }
   .nav-cta:hover{background:var(--brass-lit);}
   @media(max-width:860px){nav{display:none;}}
@@ -204,7 +204,8 @@
   @media(max-width:700px){.nav-cta{white-space:nowrap;} .nav-cta .lg{display:none;} .nav-cta .sh{display:inline;}}
   header nav{display:flex; align-items:center;}
   .voltar{white-space:nowrap;}
-  @media(max-width:520px){.voltar{margin-right:10px; font-size:11px;} .voltar .lg{display:none;}}
+  @media(max-width:640px){.voltar{margin-right:10px;} .voltar .lg{display:none;} header nav{gap:10px;}}
+  @media(max-width:520px){.voltar{font-size:11px;}}
   @media(max-width:560px){
     header .wrap{gap:10px;}
     .brand{gap:9px; min-width:0;}
@@ -226,7 +227,6 @@
   @media(max-width:360px){
     header .wrap{gap:6px;}
     .brand{gap:6px;}
-    .brand .wm{font-size:.74rem;}
     .nav-cta{padding:8px 10px; font-size:12px;}
     .voltar{font-size:10.5px;}
   }
