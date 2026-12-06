@@ -279,9 +279,10 @@ form.card .mini{grid-column:1/-1;text-align:center}
 .cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:1.2rem}
 .cast div{border:1px solid rgba(8,17,31,.12);border-radius:12px;padding:1rem 1.05rem;background:#fff}
 .cast b{display:block;font-family:var(--serif,inherit);font-size:1.15rem;color:var(--navy,#08111F)}
-.cast span{display:block;margin-top:.25rem;font-size:.88rem;line-height:1.4;color:#44506a}
+.cast span{overflow-wrap:anywhere;hyphens:auto;display:block;margin-top:.25rem;font-size:.88rem;line-height:1.4;color:#44506a}
 @media(max-width:1000px) and (min-width:521px){.cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:520px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.cast span{font-size:.8rem}.cast div{padding:.8rem .75rem}}
 .cast-h{margin-top:2.4rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#44506a}
 .founder .photo{aspect-ratio:4/5;max-width:420px;box-shadow:var(--shadow)}
 .founder .photo::after{content:"";position:absolute;inset:14px;border:1px solid rgba(226,192,117,.55);border-radius:12px;pointer-events:none}
@@ -526,7 +527,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
     <div class="rv"><h3>Fim do dia</h3><p>O assistente de estoque confere a loja contra o site, tira o que acabou e a Bia avisa no grupo o que mudou.</p></div>
     <div class="rv"><h3>Data comemorativa</h3><p>A Lia prepara os posts, o Davi monta a vitrine e o Otto confere se o desconto cabe na margem.</p></div>
   </div>
-  <p class="mini" style="margin-top:1.4rem">Eu acompanho a Casa da Filó todos os dias: o grupo da loja é lido três vezes por dia, com resposta no mesmo dia.</p>
+  <p class="mini" style="margin-top:1.4rem">O grupo da loja é lido três vezes por dia, com resposta no mesmo dia.</p>
 </div></section>
 
 <section class="final"><div class="wm"></div><div class="wrap rv">
