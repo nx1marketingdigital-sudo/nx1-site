@@ -349,6 +349,8 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
   </div>
 </footer>
 <a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20atendimento%20por%20IA%20no%20WhatsApp%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="float">Quero minha conversa gratuita</a>
+<style>.float{transition:opacity .25s,transform .25s,visibility .25s}.float.oculto{opacity:0;visibility:hidden;transform:translateY(130%)}</style>
+<script>/* botão flutuante só aparece quando o botão principal sai da tela (não cobre a 1ª tela no celular) */(function(){var f=document.querySelector('.float'),c=document.querySelector('.hero .ctas');if(!f||!c||!('IntersectionObserver' in window))return;f.classList.add('oculto');new IntersectionObserver(function(e){f.classList.toggle('oculto',e[0].isIntersecting)}).observe(c);})();</script>
 <script>
 (function(){
 var AGENT='agent_9701m964hfq0fb8snmg2wzky1mse',btn=document.getElementById('vozBtn'),txt=document.getElementById('vozTxt'),msg=document.getElementById('vozMsg');
