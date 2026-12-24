@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM com atendimento por IA no WhatsApp · NX1</title>
+<meta name="description" content="CRM com funil e atendimento por IA no WhatsApp oficial: a conversa fica ligada ao contato e ao negócio, a sua equipe assume quando quiser e você vê onde a venda parou.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%2308111F%22/%3E%3Cg%20transform%3D%22translate%286%206%29%20scale%28.75%29%22%3E%3Cpath%20d%3D%22M7%209h34L29%2024v13l-10%204V24z%22%20fill%3D%22%234CC38A%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%2220%22%20height%3D%223.5%22%20rx%3D%221.75%22%20fill%3D%22%2308111F%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://nx1digital.com.br/flow-crm/">
+<meta property="og:title" content="Flow CRM — a conversa, o funil e a equipe no mesmo lugar">
+<meta property="og:description" content="Atendimento por IA no WhatsApp oficial, funil e painel num sistema só. A primeira conversa é gratuita.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nx1digital.com.br/flow-crm/">
+<meta property="og:image" content="https://nx1digital.com.br/og-flow-crm.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+
+:root{--bg:#08111F;--s1:#0C1A30;--s2:#162947;--line:#233a60;--text:#EEF1F7;--t2:#B4BFD3;--t3:#7F8DA8;--gold:#4CC38A;--gold-lit:#8ADBB4;--wa:#1FA85A;--teal:#4CC38A;--display:Georgia,'Iowan Old Style','Palatino Linotype',Palatino,serif;--body:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance}
+.over{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--gold)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.up{animation:up .7s ease both}.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
+header{position:sticky;top:0;z-index:50;background:rgba(8,17,31,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px}
+.brand{display:flex;align-items:center;gap:16px;font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.15}
+.brand small{display:block;font-family:var(--mono);font-size:.64rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-top:4px}
+.mark{width:48px;height:48px;flex:none}
+nav{display:flex;align-items:center;gap:26px}
+.voltar{font-size:14px;color:var(--t2)}.voltar:hover{color:var(--gold-lit)}
+.nav-cta{padding:10px 20px;border-radius:8px;background:var(--gold);color:#05241A;font-weight:700;font-size:14px;white-space:nowrap}
+.nav-cta:hover{background:var(--gold-lit)}
+.nav-cta .sh{display:none}
+.brand span{white-space:nowrap}@media(max-width:860px){header .wrap{height:72px}.mark{width:40px;height:40px}.brand{font-size:1.1rem;gap:12px}.brand small{font-size:.6rem}}@media(max-width:640px){.brand span{font-size:1rem}.brand small{font-size:.54rem}.voltar .lg{display:none}.nav-cta .lg{display:none}.nav-cta .sh{display:inline}header .wrap{height:72px}.mark{width:32px;height:32px}nav{gap:16px}}@media(max-width:380px){.voltar{display:none}.nav-cta{padding:9px 14px}header .mark{width:30px;height:30px}.brand{gap:8px}.brand span{font-size:.92rem}}
+.hero{position:relative;isolation:isolate;padding:clamp(90px,13vw,150px) 0 clamp(70px,9vw,110px);background:#08111F url(/img/6639afceb9f4.webp) center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,17,31,.95) 0%,rgba(8,17,31,.84) 50%,rgba(8,17,31,.5) 100%)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lit);margin-bottom:26px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(76,195,138,.25)}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;letter-spacing:-.015em;max-width:820px}
+h1 em{font-style:italic;color:var(--gold-lit)}
+.sub{margin-top:22px;font-size:18.5px;color:#D3DBE9;max-width:640px;line-height:1.6}
+.ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;align-items:center}
+.btn{padding:16px 30px;border-radius:9px;background:var(--gold);color:#05241A;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:9px;transition:background .2s,transform .2s;box-shadow:0 12px 30px -14px rgba(76,195,138,.7)}
+.btn:hover{background:var(--gold-lit);transform:translateY(-2px)}
+.link2{font-size:15px;color:#D3DBE9;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
+.link2:hover{color:#fff;border-color:var(--gold)}
+.foot{margin-top:18px;font-family:var(--mono);font-size:.76rem;color:#A9B6CC}
+.ill{margin-top:6px;font-size:.7rem;opacity:.8}
+.videosec{padding:clamp(28px,5vw,56px) 0 clamp(8px,2vw,20px);background:var(--bg)}
+.videobox{max-width:960px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -34px rgba(0,0,0,.8);background:#000;aspect-ratio:16/9}
+.videobox video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.videotxt{max-width:960px;margin:10px auto 0;font-size:14px;color:var(--t2)}.videotxt summary{cursor:pointer;color:var(--t3);font-size:13px;text-align:center}.videotxt p{margin-top:8px;line-height:1.5}
+.videocap{max-width:960px;margin:12px auto 0;font-size:13px;color:var(--t3);text-align:center}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--s1)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.strip div{padding:26px 22px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:none;padding-left:0}
+.strip b{display:block;font-family:var(--display);font-size:20px}
+.strip span{font-size:14px;color:var(--t2)}
+@media(max-width:760px){.strip .wrap{grid-template-columns:1fr}.strip div{border-left:none;border-top:1px solid var(--line);padding:18px 0}.strip div:first-child{border-top:none}}
+section{padding:88px 0}
+.head{max-width:660px;margin-bottom:46px}
+.head h2{font-size:clamp(27px,3.8vw,38px);margin-top:12px;line-height:1.2}
+.head p{margin-top:14px;color:var(--t2);font-size:16.5px}
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:960px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:26px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(76,195,138,.5)}
+.card .n{font-family:var(--mono);font-size:13px;color:var(--gold)}
+.card h3{font-size:18px;margin-top:10px}
+.card p{font-size:14.5px;color:var(--t2);margin-top:9px;line-height:1.6}
+.pain{margin-top:32px;font-family:var(--display);font-size:clamp(20px,2.6vw,26px);max-width:760px;line-height:1.35}
+.pain em{color:var(--gold-lit)}
+.alt{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:900px){.demo{grid-template-columns:1fr;gap:34px}}
+.phone{background:#0b141c;border:1px solid var(--line);border-radius:26px;padding:16px;max-width:400px;margin:0 auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.phone .top{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;border-bottom:1px solid #1d2c3a;font-size:14px}
+.phone .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#12806F,#0C4F57);display:grid;place-items:center}
+.phone .top small{display:block;color:var(--t3);font-size:11.5px}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:16px 4px 6px}
+.m{max-width:84%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45}
+.m.c{align-self:flex-end;background:#1d4f3a;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:#1a2a3c;border-bottom-left-radius:4px}
+.m.s{align-self:center;background:rgba(76,195,138,.14);color:var(--gold-lit);font-size:12px;border-radius:99px;padding:5px 12px;font-family:var(--mono)}
+.phone .cap{text-align:center;font-size:11.5px;color:var(--t3);margin-top:12px}
+.ticks{list-style:none;margin-top:22px;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;font-size:16px;color:var(--t2)}
+.ticks li::before{content:"✓";color:var(--gold);font-weight:700;flex:none}
+.ticks b{color:var(--text)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:var(--display);font-size:46px;color:var(--gold);line-height:1;display:block;margin-bottom:12px}
+.step h3{font-size:19px}.step p{margin-top:9px;font-size:15px;color:var(--t2)}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:760px){.fit{grid-template-columns:1fr}}
+.fit .card h3{font-size:19px}
+.fit ul{list-style:none;margin-top:14px;display:grid;gap:10px}
+.fit li{font-size:15px;color:var(--t2);padding-left:22px;position:relative}
+.fit .yes li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.fit .no li::before{content:"–";position:absolute;left:3px;color:var(--t3);font-weight:700}
+.faq{max-width:780px}
+.faq details{border-top:1px solid var(--line);padding:20px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-family:var(--display);font-size:18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:12px;color:var(--t2);font-size:15.5px}
+.faq a{color:var(--gold-lit);text-decoration:underline;text-underline-offset:3px}
+.closing{text-align:center;padding:100px 0}
+.closing h2{font-size:clamp(28px,4.6vw,42px);max-width:740px;margin:0 auto;line-height:1.2}
+.closing p{margin:16px auto 0;color:var(--t2);max-width:540px}
+.closing .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.fc{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;color:var(--t3);flex-wrap:wrap}
+.fc img{height:20px;opacity:.85}
+.fc a{text-decoration:underline}
+.float{display:none}
+@media(max-width:700px){section{padding:64px 0}footer{padding-bottom:96px}.fc span{flex:1 1 100%}
+.float{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:60;justify-content:center;padding:15px;border-radius:12px;background:var(--gold);color:#05241A;font-weight:700;box-shadow:0 14px 34px -10px rgba(0,0,0,.7)}}
+.mock{background:#0b1626;border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:430px;margin:0 auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}.mock .mh{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-bottom:12px;border-bottom:1px solid #1d2c3a}.mock .r{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #162841;font-size:14.5px;line-height:1.35}.mock .r small{display:block;color:var(--t3);font-size:12px;margin-top:3px}.mock .pill{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:99px;background:rgba(76,195,138,.16);color:var(--gold-lit);white-space:nowrap;align-self:center}.mock .cap{text-align:center;font-size:11.5px;color:var(--t3);margin-top:14px}@media(max-width:470px){.voltar{display:none}.brand span{font-size:.92rem}}@media(max-width:340px){header .mark{width:26px;height:26px}.brand span{font-size:.8rem}.brand small{font-size:.5rem;letter-spacing:.08em}.nav-cta{padding:9px 12px}}@media(max-width:420px){.mock{padding:14px}.mock .r{flex-direction:column;gap:6px}.mock .pill{align-self:flex-start}}
+h1 .badge{display:flex;width:fit-content;max-width:100%;font-weight:500;line-height:1.5;font-style:normal}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MJYS3DG4HN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MJYS3DG4HN');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'1418578673411164');fbq('init','1418578673411164');fbq('track','PageView');
+function nx1Cookie(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):'';}
+window.nx1Meta=function(){var id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'ev-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);var fbc=nx1Cookie('_fbc'),cl=new URLSearchParams(location.search).get('fbclid');if(!fbc&&cl)fbc='fb.1.'+Date.now()+'.'+cl;return{event_id:id,fbp:nx1Cookie('_fbp'),fbc:fbc};};
+window.nx1Lead=function(id){fbq('track','Lead',{},{eventID:id});};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-wa],a[href*="wa.me/"],a[href*="api.whatsapp.com/"]');if(a){gtag('event','clique_whatsapp',{local:(a.getAttribute('data-ev')||a.textContent||'').trim().slice(0,40),pagina:location.pathname});fbq('track','Contact');}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#conversa"]');if(a)gtag('event','clique_conversa',{local:(a.getAttribute('data-ev')||a.textContent||'').trim().slice(0,40),pagina:location.pathname});});
+document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadForm'){var p=e.target.querySelector('[name=porte]');gtag('event','formulario_whatsapp',{porte:p?p.value:'',pagina:location.pathname});}});</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://nx1digital.com.br/"}, {"@type": "ListItem", "position": 2, "name": "CRM com atendimento por IA no WhatsApp", "item": "https://nx1digital.com.br/flow-crm/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Flow CRM · funil e atendimento por IA", "serviceType": "CRM com atendimento por IA no WhatsApp", "description": "CRM com funil e atendimento por IA no WhatsApp oficial: a conversa fica ligada ao contato e ao negócio, a sua equipe assume quando quiser e você vê onde a venda parou.", "url": "https://nx1digital.com.br/flow-crm/", "provider": {"@id": "https://nx1digital.com.br/#org"}, "areaServed": {"@type": "Country", "name": "Brasil"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Já tem cliente usando?", "acceptedAnswer": {"@type": "Answer", "text": "Ainda não. É uma solução nova, e a versão da NX1 ainda está em preparação. A primeira implantação é montada e testada com você, e o plano é só entrar na rotina depois de conferir que funciona no seu caso."}}, {"@type": "Question", "name": "Qual a diferença para o Atendimento por IA?", "acceptedAnswer": {"@type": "Answer", "text": "O Atendimento por IA cuida de responder o WhatsApp. O Flow CRM junta a resposta com o funil, a agenda e o acompanhamento da equipe."}}, {"@type": "Question", "name": "A assistente finge que é uma pessoa?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Se o contato perguntar se fala com uma máquina, ela confirma que é uma inteligência artificial."}}, {"@type": "Question", "name": "Posso usar o meu número?", "acceptedAnswer": {"@type": "Answer", "text": "Isso depende do número e da conta na Meta. A conexão é pela API oficial, e eu confiro o seu caso na conversa."}}, {"@type": "Question", "name": "E os dados dos meus clientes?", "acceptedAnswer": {"@type": "Answer", "text": "Cada empresa tem a sua própria instalação, e quem vê o quê é definido por pessoa. A IA e os serviços usados podem tratar dados fora do Brasil. As regras de tratamento dos dados dos seus clientes vão no contrato."}}, {"@type": "Question", "name": "Serve para clínica?", "acceptedAnswer": {"@type": "Answer", "text": "Serve para agenda e atendimento, mas a assistente não orienta sobre sintoma nem promete resultado."}}, {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do tamanho da equipe e do volume. O canal de WhatsApp, a IA e o e-mail têm custo próprio, pago nas suas contas, que eu mostro antes. Eu passo o valor na conversa. A primeira conversa é gratuita."}}, {"@type": "Question", "name": "Tem fidelidade?", "acceptedAnswer": {"@type": "Answer", "text": "Sem multa de fidelidade. As condições eu combino por escrito antes de começar."}}]}</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="NX1 Marketing Digital, página inicial">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 9h34L29 24v13l-10 4V24z" fill="#4CC38A"/><rect x="14" y="14" width="20" height="3.5" rx="1.75" fill="#08111F"/></svg>
+      <span>Flow CRM <small>CRM com IA · NX1</small></span>
+    </a>
+    <nav>
+      <a href="/" class="voltar">← <span class="lg">Voltar ao site</span></a>
+      <a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20Flow%20CRM%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="nav-cta"><span class="lg">Conversa gratuita</span><span class="sh">Conversar</span></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding-bottom:clamp(70px,9vw,110px)">
+  <div class="wrap">
+        <h1 class="up d1"><span class="badge"><i></i> Flow CRM · funil e atendimento por IA</span> O lead chegou. <em>Quem respondeu?</em></h1>
+    <p class="sub up d2">Eu monto e testo com você um CRM em que a conversa do WhatsApp fica ligada ao contato e ao negócio no funil. Uma assistente de IA responde no horário que você escolher e passa para a sua equipe quando precisa. Fora desse horário, ela não responde.</p>
+    <div class="ctas up d3">
+      <a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20Flow%20CRM%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="btn">Quero minha conversa gratuita →</a>
+      <a href="#como" class="link2">Ver como funciona ↓</a>
+    </div>
+    <div class="foot up d3">Solução nova: ainda não tem cliente usando, e a versão da NX1 ainda está em preparação. A primeira implantação é montada e testada com você antes de entrar na rotina.</div>
+    <div class="foot up d3" style="margin-top:6px">A primeira conversa é gratuita. Quem responde primeiro no WhatsApp é a assistente de IA da NX1, que chama o Alexandre quando precisa.</div>
+    <div class="foot ill">Imagem ilustrativa, gerada por inteligência artificial. Não é um cliente.</div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>Conversa e funil juntos</b><span>o contato, o histórico e a etapa no mesmo lugar</span></div><div><b>A equipe assume quando quiser</b><span>e devolve para a assistente depois</span></div><div><b>WhatsApp oficial</b><span>só monto com a API oficial da Meta</span></div>
+  </div>
+</div>
+
+<section id="problema">
+  <div class="wrap">
+    <div class="head">
+      <div class="over">O problema</div>
+      <h2>Você conhece estas quatro cenas?</h2>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="n">01</div><h3>A venda presa no celular</h3><p>A conversa fica no aparelho de quem atendeu, e ninguém mais enxerga.</p></div><div class="card"><div class="n">02</div><h3>O funil de cabeça</h3><p>A planilha diz uma coisa, e a conversa diz outra.</p></div><div class="card"><div class="n">03</div><h3>A resposta do dia seguinte</h3><p>Quem escreve fora de hora espera, e às vezes não volta.</p></div><div class="card"><div class="n">04</div><h3>O acompanhamento esquecido</h3><p>A proposta saiu, e ninguém lembrou de chamar de novo.</p></div>
+    </div>
+    <p class="pain">Lead sem dono e sem próximo passo <em>esfria sem ninguém perceber.</em></p>
+  </div>
+</section>
+
+<section class="alt" id="conversa">
+  <div class="wrap">
+    <div class="demo">
+      <div>
+        <div class="over">Veja na prática</div>
+        <h2 style="font-size:clamp(27px,3.8vw,38px);margin-top:12px;line-height:1.2">A mensagem entra. O negócio anda.</h2>
+        <ul class="ticks">
+          <li><span><b>O contato escreve no WhatsApp</b> e a assistente responde com a base de informações que escrevemos juntos.</span></li><li><span><b>No funil,</b> o negócio tem etapa, valor e histórico. Você arrasta quando andar, ou autoriza a assistente a mover.</span></li><li><span><b>Quando é caso de gente,</b> a conversa passa para o vendedor, que também pode assumir a qualquer hora.</span></li><li><span><b>No painel você vê</b> o que está aberto, em que etapa parou e o tempo de resposta.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="mock" role="img" aria-label="Funil de exemplo"><div class="mh"><span>Funil de exemplo</span></div><div class="r"><div>“Vocês atendem sábado?”<small>WhatsApp · contato novo</small></div><span class="pill">respondida</span></div><div class="r"><div>Cliente Exemplo<small>Funil · etapa: proposta</small></div><span class="pill">com o vendedor</span></div><div class="r"><div>Retomar a conversa<small>Tarefa · amanhã, 9h</small></div><span class="pill">na agenda</span></div><div class="cap">Exemplo inventado para ilustrar. Não é dado de cliente.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faz">
+  <div class="wrap">
+    <div class="head">
+      <div class="over">O que você recebe</div>
+      <h2>Um lugar só para a conversa e a venda.</h2>
+      <p>Eu monto, ligo e acompanho. Você não precisa entender de tecnologia.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Funil com as suas etapas</h3><p>Etapas e motivos de perda desenhados com o jeito que você vende.</p></div><div class="card"><h3>Assistente de IA treinada no seu negócio</h3><p>Você lê as instruções antes: o que ela responde, o que nunca diz e quando chama uma pessoa.</p></div><div class="card"><h3>Cada um vê o que precisa</h3><p>Vendedor vê os seus contatos; gerente vê a equipe e a carteira.</p></div><div class="card"><h3>Lembretes e cadências</h3><p>Sequências de mensagens que só ligam depois que você revisar o texto, com o consentimento do contato e modelo aprovado pela Meta quando exigido.</p></div><div class="card"><h3>Formulários e importação</h3><p>O contato do site entra no funil, e a sua lista atual pode ser importada por planilha.</p></div><div class="card"><h3>Painel</h3><p>Valor em aberto, etapas, origem dos contatos e tempo de resposta.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="como">
+  <div class="wrap">
+    <div class="head">
+      <div class="over">Como funciona</div>
+      <h2>Três passos, e o primeiro é só uma conversa.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Conversa gratuita</h3><p>Você me conta como os contatos chegam e quem atende hoje. No fim, eu digo com sinceridade se isso serve para você.</p></div><div class="step"><h3>Eu monto com você</h3><p>Funil, equipe, horário, base de informações e o que a assistente nunca faz.</p></div><div class="step"><h3>Teste e só então a IA</h3><p>Testamos com mensagens de outro número. A assistente é a última coisa a ser ligada.</p></div>
+    </div>
+    <div class="ctas" style="margin-top:38px"><a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20Flow%20CRM%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="btn">Quero minha conversa gratuita →</a></div>
+  </div>
+</section>
+
+<section id="para-quem">
+  <div class="wrap">
+    <div class="head">
+      <div class="over">Para quem é</div>
+      <h2>Feito para quem quer menos trabalho repetido e mais controle.</h2>
+    </div>
+    <div class="fit">
+      <div class="card yes"><h3>É para você se</h3><ul>
+        <li>você vende conversando, pelo WhatsApp</li><li>perde contato porque cada um atende do seu celular</li><li>tem alguém para cuidar do funil no dia a dia</li><li>quer saber em que etapa a venda está parando</li></ul></div>
+      <div class="card no"><h3>Ainda não é para você se</h3><ul>
+        <li>você precisa de proposta completa e assinatura de contrato (para isso há a Proposta + Assinatura)</li><li>você quer disparar mensagem para lista de quem nunca pediu contato</li><li>ninguém na empresa vai manter o funil atualizado</li><li>você quer uma assistente que se passe por pessoa</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="duvidas">
+  <div class="wrap">
+    <div class="head">
+      <div class="over">Dúvidas</div>
+      <h2>O que as pessoas perguntam antes de começar.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Já tem cliente usando?</summary><p>Ainda não. É uma solução nova, e a versão da NX1 ainda está em preparação. A primeira implantação é montada e testada com você, e o plano é só entrar na rotina depois de conferir que funciona no seu caso.</p></details><details><summary>Qual a diferença para o Atendimento por IA?</summary><p>O <a href="/atendimento-whatsapp/">Atendimento por IA</a> cuida de responder o WhatsApp. O Flow CRM junta a resposta com o funil, a agenda e o acompanhamento da equipe.</p></details><details><summary>A assistente finge que é uma pessoa?</summary><p>Não. Se o contato perguntar se fala com uma máquina, ela confirma que é uma inteligência artificial.</p></details><details><summary>Posso usar o meu número?</summary><p>Isso depende do número e da conta na Meta. A conexão é pela API oficial, e eu confiro o seu caso na conversa.</p></details><details><summary>E os dados dos meus clientes?</summary><p>Cada empresa tem a sua própria instalação, e quem vê o quê é definido por pessoa. A IA e os serviços usados podem tratar dados fora do Brasil. As regras de tratamento dos dados dos seus clientes vão no contrato.</p></details><details><summary>Serve para clínica?</summary><p>Serve para agenda e atendimento, mas a assistente não orienta sobre sintoma nem promete resultado.</p></details><details><summary>Quanto custa?</summary><p>Depende do tamanho da equipe e do volume. O canal de WhatsApp, a IA e o e-mail têm custo próprio, pago nas suas contas, que eu mostro antes. Eu passo o valor na conversa. A primeira conversa é gratuita.</p></details><details><summary>Tem fidelidade?</summary><p>Sem multa de fidelidade. As condições eu combino por escrito antes de começar.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="contato">
+  <div class="wrap">
+    <h2>Quer saber onde os seus contatos estão se perdendo?</h2>
+    <p>Me conte como o contato chega e quem responde hoje. No fim da conversa, eu digo com sinceridade se vale a pena. Quem responde primeiro no WhatsApp é a assistente de IA da NX1.</p>
+    <div class="ctas"><a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20Flow%20CRM%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="btn">Quero minha conversa gratuita →</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="/" class="brand" style="font-size:.95rem;gap:12px"><svg class="mark" style="width:30px;height:30px" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 9h34L29 24v13l-10 4V24z" fill="#4CC38A"/><rect x="14" y="14" width="20" height="3.5" rx="1.75" fill="#08111F"/></svg><span>Flow CRM <small>CRM com IA · NX1</small></span></a>
+    <div class="fc">
+      <img src="/img/99f4ca1fcd01.svg" alt="NX1 Marketing Digital">
+      <span>Alexandre Oliveira · 2026</span>
+      <span>NX1 MARKETING · CNPJ 69.241.159/0001-02</span>
+      <span>Condições combinadas por escrito antes de começar. <a href="/privacidade/">Política de privacidade</a></span>
+    </div>
+  </div>
+</footer>
+<a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20do%20Flow%20CRM%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="float">Quero minha conversa gratuita</a>
+<style>.float{transition:opacity .25s,transform .25s,visibility .25s}.float.oculto{opacity:0;visibility:hidden;transform:translateY(130%)}</style>
+<script>/* botão flutuante só aparece quando o botão principal sai da tela (não cobre a 1ª tela no celular) */(function(){var f=document.querySelector('.float'),c=document.querySelector('.hero .ctas');if(!f||!c||!('IntersectionObserver' in window))return;f.classList.add('oculto');new IntersectionObserver(function(e){f.classList.toggle('oculto',e[0].isIntersecting)}).observe(c);})();</script>
+</body>
+</html>
