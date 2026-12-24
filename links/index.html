@@ -152,7 +152,7 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
   <section class="sec entra" style="animation-delay:.38s" aria-labelledby="s-sol">
     <h3 id="s-sol">Soluções</h3>
     <div class="list">
-      <a class="btn" href="/atendimento-ia/" data-int data-ev="links_atendimento_ia">
+      <a class="btn" href="/atendimento-whatsapp/" data-int data-ev="links_atendimento_ia">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>
         <span><b>Atendimento de IA no WhatsApp</b><small>Responde na hora, no tom da sua empresa, e passa para você o que é seu</small></span><span class="go">›</span>
       </a>
@@ -206,13 +206,18 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
 </main>
 <script>
 (function(){
-  // de onde a pessoa veio: ?utm_source=... ou ?ig / ?tiktok / ?fb na URL da bio; padrão "bio"
-  var q=new URLSearchParams(location.search),src=q.get('utm_source');
+  // de onde a pessoa veio: repassa os utm da URL de /links/ para as páginas internas.
+  // Sem utm na entrada: utm_source=instagram, utm_medium=bio, utm_campaign=links. Atalhos ?ig / ?tiktok / ?fb valem como utm_source.
+  var q=new URLSearchParams(location.search);
+  function lim(v,d){v=(v||'').replace(/[^a-z0-9_.-]/gi,'').slice(0,40);return v||d;}
+  var src=q.get('utm_source');
   if(!src){var k=['ig','instagram','tiktok','fb','facebook','yt','youtube','linkedin','gbp'];for(var i=0;i<k.length;i++){if(q.has(k[i])){src=k[i];break;}}}
-  src=(src||'bio').replace(/[^a-z0-9_-]/gi,'').slice(0,30)||'bio';
+  src=lim(src,'instagram');
+  var med=lim(q.get('utm_medium'),'bio'),camp=lim(q.get('utm_campaign'),'links');
   document.querySelectorAll('a[data-int]').forEach(function(a){
     var u=new URL(a.getAttribute('href'),location.origin);
-    u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium','link-da-bio');u.searchParams.set('utm_campaign','links');
+    u.searchParams.set('utm_source',src);u.searchParams.set('utm_medium',med);u.searchParams.set('utm_campaign',camp);
+    ['utm_content','utm_term'].forEach(function(n){var v=lim(q.get(n),'');if(v)u.searchParams.set(n,v);});
     a.href=u.pathname+u.search;
   });
   document.addEventListener('click',function(e){
