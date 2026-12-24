@@ -1,137 +1,267 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proposta comercial com assinatura eletrônica · NX1</title>
-<meta name="description" content="Proposta comercial pronta a partir do briefing e contrato com os dados da proposta, para o cliente assinar por um link. Antes de você usar com cliente, o seu advogado revisa o texto que a IA gera nos testes. A primeira conversa é gratuita.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http://www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22%2308111F%22/%3E%3Cg%20transform%3D%22translate%286%206%29%20scale%28.75%29%22%3E%3Cpath%20d%3D%22M12%206h17l9%209v25a2%202%200%2001-2%202H12a2%202%200%2001-2-2V8a2%202%200%20012-2z%22%20fill%3D%22%239A8FF2%22/%3E%3Cpath%20d%3D%22M17%2027l5%205%2010-11%22%20stroke%3D%22%2308111F%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proposta + Assinatura · Do “sim” ao contrato assinado · NX1 Marketing Digital</title>
+<meta name="description" content="A IA monta a proposta do seu briefing, mostra o que o cliente leu e leva os mesmos dados para o contrato, que ele assina por um link. Montado e testado com você pela NX1.">
 <link rel="canonical" href="https://nx1digital.com.br/proposta-assinatura/">
-<meta property="og:title" content="Proposta + Assinatura — do “sim” ao contrato assinado, sem redigitar">
-<meta property="og:description" content="Proposta pronta do briefing, leitura acompanhada e contrato com os mesmos dados. A primeira conversa é gratuita.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nx1digital.com.br/proposta-assinatura/">
+<meta property="og:title" content="Do “sim” ao contrato assinado, sem redigitar · Proposta + Assinatura da NX1">
+<meta property="og:description" content="Proposta montada do briefing, leitura à vista e contrato com os mesmos dados, assinado por um link.">
 <meta property="og:image" content="https://nx1digital.com.br/og-proposta-assinatura.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,500;1,8..60,600;1,8..60,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-
-:root{--bg:#08111F;--s1:#0C1A30;--s2:#162947;--line:#233a60;--text:#EEF1F7;--t2:#B4BFD3;--t3:#7F8DA8;--gold:#9A8FF2;--gold-lit:#B9B1F8;--wa:#1FA85A;--teal:#9A8FF2;--display:Georgia,'Iowan Old Style','Palatino Linotype',Palatino,serif;--body:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+:root{--c1:#F6C2AC;--c2:#E8896A;--c3:#D4623F;--bg:#060d1b;--n1:#0b1830;--n2:#12254a;--st:#9fb3d6;--tx:#e8eefc;--mu:#a4b4d0;--mu2:#7088ad;--line:rgba(159,179,214,.2);--ink:#2a0f06}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance}
-.over{font-family:var(--mono);text-transform:uppercase;letter-spacing:.16em;font-size:12px;color:var(--gold)}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.up{animation:up .7s ease both}.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}
-header{position:sticky;top:0;z-index:50;background:rgba(8,17,31,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:88px}
-.brand{display:flex;align-items:center;gap:16px;font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.15}
-.brand small{display:block;font-family:var(--mono);font-size:.64rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-top:4px}
-.mark{width:48px;height:48px;flex:none}
-nav{display:flex;align-items:center;gap:26px}
-.voltar{font-size:14px;color:var(--t2)}.voltar:hover{color:var(--gold-lit)}
-.nav-cta{padding:10px 20px;border-radius:8px;background:var(--gold);color:#14103A;font-weight:700;font-size:14px;white-space:nowrap}
-.nav-cta:hover{background:var(--gold-lit)}
-.nav-cta .sh{display:none}
-.brand span{white-space:nowrap}@media(max-width:860px){header .wrap{height:72px}.mark{width:40px;height:40px}.brand{font-size:1.1rem;gap:12px}.brand small{font-size:.6rem}}@media(max-width:640px){.brand span{font-size:1rem}.brand small{font-size:.54rem}.voltar .lg{display:none}.nav-cta .lg{display:none}.nav-cta .sh{display:inline}header .wrap{height:72px}.mark{width:32px;height:32px}nav{gap:16px}}@media(max-width:380px){.voltar{display:none}.nav-cta{padding:9px 14px}header .mark{width:30px;height:30px}.brand{gap:8px}.brand span{font-size:.92rem}}
-.hero{position:relative;isolation:isolate;padding:clamp(90px,13vw,150px) 0 clamp(70px,9vw,110px);background:#08111F url(/img/65d9b98a41f1.webp) center/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,17,31,.95) 0%,rgba(8,17,31,.84) 50%,rgba(8,17,31,.5) 100%)}
-.badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lit);margin-bottom:26px}
-.badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(154,143,242,.25)}
-h1{font-size:clamp(34px,5.4vw,58px);line-height:1.08;letter-spacing:-.015em;max-width:820px}
-h1 em{font-style:italic;color:var(--gold-lit)}
-.sub{margin-top:22px;font-size:18.5px;color:#D3DBE9;max-width:640px;line-height:1.6}
-.ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;align-items:center}
-.btn{padding:16px 30px;border-radius:9px;background:var(--gold);color:#14103A;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:9px;transition:background .2s,transform .2s;box-shadow:0 12px 30px -14px rgba(154,143,242,.7)}
-.btn:hover{background:var(--gold-lit);transform:translateY(-2px)}
-.link2{font-size:15px;color:#D3DBE9;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
-.link2:hover{color:#fff;border-color:var(--gold)}
-.foot{margin-top:18px;font-family:var(--mono);font-size:.76rem;color:#A9B6CC}
-.ill{margin-top:6px;font-size:.7rem;opacity:.8}
-.videosec{padding:clamp(28px,5vw,56px) 0 clamp(8px,2vw,20px);background:var(--bg)}
-.videobox{max-width:960px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px -34px rgba(0,0,0,.8);background:#000;aspect-ratio:16/9}
-.videobox video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
-.videotxt{max-width:960px;margin:10px auto 0;font-size:14px;color:var(--t2)}.videotxt summary{cursor:pointer;color:var(--t3);font-size:13px;text-align:center}.videotxt p{margin-top:8px;line-height:1.5}
-.videocap{max-width:960px;margin:12px auto 0;font-size:13px;color:var(--t3);text-align:center}
-.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--s1)}
-.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-.strip div{padding:26px 22px;border-left:1px solid var(--line)}
-.strip div:first-child{border-left:none;padding-left:0}
-.strip b{display:block;font-family:var(--display);font-size:20px}
-.strip span{font-size:14px;color:var(--t2)}
-@media(max-width:760px){.strip .wrap{grid-template-columns:1fr}.strip div{border-left:none;border-top:1px solid var(--line);padding:18px 0}.strip div:first-child{border-top:none}}
-section{padding:88px 0}
-.head{max-width:660px;margin-bottom:46px}
-.head h2{font-size:clamp(27px,3.8vw,38px);margin-top:12px;line-height:1.2}
-.head p{margin-top:14px;color:var(--t2);font-size:16.5px}
-.grid{display:grid;gap:18px}
-.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
-@media(max-width:960px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.g4,.g3,.g2{grid-template-columns:1fr}}
-.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:26px;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-3px);border-color:rgba(154,143,242,.5)}
-.card .n{font-family:var(--mono);font-size:13px;color:var(--gold)}
-.card h3{font-size:18px;margin-top:10px}
-.card p{font-size:14.5px;color:var(--t2);margin-top:9px;line-height:1.6}
-.pain{margin-top:32px;font-family:var(--display);font-size:clamp(20px,2.6vw,26px);max-width:760px;line-height:1.35}
-.pain em{color:var(--gold-lit)}
-.alt{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.demo{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-@media(max-width:900px){.demo{grid-template-columns:1fr;gap:34px}}
-.phone{background:#0b141c;border:1px solid var(--line);border-radius:26px;padding:16px;max-width:400px;margin:0 auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.phone .top{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;border-bottom:1px solid #1d2c3a;font-size:14px}
-.phone .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#12806F,#0C4F57);display:grid;place-items:center}
-.phone .top small{display:block;color:var(--t3);font-size:11.5px}
-.msgs{display:flex;flex-direction:column;gap:10px;padding:16px 4px 6px}
-.m{max-width:84%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.45}
-.m.c{align-self:flex-end;background:#1d4f3a;border-bottom-right-radius:4px}
-.m.a{align-self:flex-start;background:#1a2a3c;border-bottom-left-radius:4px}
-.m.s{align-self:center;background:rgba(154,143,242,.14);color:var(--gold-lit);font-size:12px;border-radius:99px;padding:5px 12px;font-family:var(--mono)}
-.phone .cap{text-align:center;font-size:11.5px;color:var(--t3);margin-top:12px}
-.ticks{list-style:none;margin-top:22px;display:grid;gap:12px}
-.ticks li{display:flex;gap:12px;font-size:16px;color:var(--t2)}
-.ticks li::before{content:"✓";color:var(--gold);font-weight:700;flex:none}
-.ticks b{color:var(--text)}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media(max-width:860px){.steps{grid-template-columns:1fr}}
-.step{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px;position:relative}
-.step::before{counter-increment:s;content:counter(s);font-family:var(--display);font-size:46px;color:var(--gold);line-height:1;display:block;margin-bottom:12px}
-.step h3{font-size:19px}.step p{margin-top:9px;font-size:15px;color:var(--t2)}
-.fit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:760px){.fit{grid-template-columns:1fr}}
-.fit .card h3{font-size:19px}
-.fit ul{list-style:none;margin-top:14px;display:grid;gap:10px}
-.fit li{font-size:15px;color:var(--t2);padding-left:22px;position:relative}
-.fit .yes li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
-.fit .no li::before{content:"–";position:absolute;left:3px;color:var(--t3);font-weight:700}
-.faq{max-width:780px}
-.faq details{border-top:1px solid var(--line);padding:20px 0}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;font-family:var(--display);font-size:18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq p{margin-top:12px;color:var(--t2);font-size:15.5px}
-.faq a{color:var(--gold-lit);text-decoration:underline;text-underline-offset:3px}
-.closing{text-align:center;padding:100px 0}
-.closing h2{font-size:clamp(28px,4.6vw,42px);max-width:740px;margin:0 auto;line-height:1.2}
-.closing p{margin:16px auto 0;color:var(--t2);max-width:540px}
-.closing .ctas{justify-content:center}
-footer{border-top:1px solid var(--line);padding:40px 0}
-footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
-.fc{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;color:var(--t3);flex-wrap:wrap}
-.fc img{height:20px;opacity:.85}
-.fc a{text-decoration:underline}
-.float{display:none}
-@media(max-width:700px){section{padding:64px 0}footer{padding-bottom:96px}.fc span{flex:1 1 100%}
-.float{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:60;justify-content:center;padding:15px;border-radius:12px;background:var(--gold);color:#14103A;font-weight:700;box-shadow:0 14px 34px -10px rgba(0,0,0,.7)}}
-.mock{background:#0b1626;border:1px solid var(--line);border-radius:18px;padding:18px 20px;max-width:430px;margin:0 auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}.mock .mh{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);padding-bottom:12px;border-bottom:1px solid #1d2c3a}.mock .r{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #162841;font-size:14.5px;line-height:1.35}.mock .r small{display:block;color:var(--t3);font-size:12px;margin-top:3px}.mock .pill{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:99px;background:rgba(154,143,242,.16);color:var(--gold-lit);white-space:nowrap;align-self:center}.mock .cap{text-align:center;font-size:11.5px;color:var(--t3);margin-top:14px}@media(max-width:470px){.voltar{display:none}.brand span{font-size:.92rem}}@media(max-width:340px){header .mark{width:26px;height:26px}.brand span{font-size:.8rem}.brand small{font-size:.5rem;letter-spacing:.08em}.nav-cta{padding:9px 12px}}@media(max-width:420px){.mock{padding:14px}.mock .r{flex-direction:column;gap:6px}.mock .pill{align-self:flex-start}}
-h1 .badge{display:flex;width:fit-content;max-width:100%;font-weight:500;line-height:1.5;font-style:normal}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.serif,.h{font-family:'Source Serif 4',Georgia,'Times New Roman',serif}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px)}
+.orb.a{width:780px;height:780px;background:#16316b;opacity:.55;right:-260px;top:-300px;animation:dr1 28s ease-in-out infinite}
+.orb.b{width:620px;height:620px;background:#0d2552;opacity:.6;left:-260px;top:46%;animation:dr2 34s ease-in-out infinite}
+.orb.c{width:440px;height:440px;background:#e8896a;opacity:.12;left:30%;top:-240px;animation:dr1 40s ease-in-out infinite reverse}
+@keyframes dr1{50%{transform:translate(-110px,80px)}}
+@keyframes dr2{50%{transform:translate(130px,-70px)}}
+main,header,footer{position:relative;z-index:1}
+.h{font-weight:700;line-height:1.04;letter-spacing:-.015em}
+.h em{font-style:italic;font-weight:600}
+.w{color:#fff}.c{color:var(--c1)}
+.c em,.c{text-shadow:0 0 50px rgba(232,137,106,.32)}
+.over{font:700 12.5px Inter;letter-spacing:.32em;text-transform:uppercase;color:var(--c2)}
+.tag{display:inline-block;font:700 12px Inter;letter-spacing:.22em;text-transform:uppercase;padding:10px 20px;border-radius:999px;background:rgba(232,137,106,.14);border:1px solid rgba(232,137,106,.5);color:var(--c1)}
+.tag.hot{background:linear-gradient(90deg,var(--c1),var(--c2));border:0;color:var(--ink)}
+.tag.o{background:transparent;border-color:var(--line);color:var(--st)}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:800 16px Inter;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-radius:14px;
+  padding:21px 36px;background:linear-gradient(90deg,var(--c1),var(--c2) 55%,var(--c3));box-shadow:0 0 46px rgba(232,137,106,.38);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 74px rgba(232,137,106,.62)}
+.btn:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:sh 3.4s infinite}
+@keyframes sh{0%{left:-60%}60%,100%{left:130%}}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.big{font-size:19px;padding:26px 44px;width:100%;border-radius:18px}
+.ghost{font:600 15px Inter;color:var(--mu);text-decoration:underline;text-underline-offset:4px}
+.ghost:hover{color:#fff}
+.note{font:500 13.5px Inter;color:var(--mu2);margin-top:12px;max-width:520px}
+/* nav */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(6,13,27,.65);border-bottom:1px solid rgba(159,179,214,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.nav img{height:54px;width:auto}
+.nav .btn{padding:13px 22px;font-size:12.5px;border-radius:12px}
+.nav .btn:after{display:none}
+/* hero */
+.hero{padding:72px 0 92px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(159,179,214,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(159,179,214,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(ellipse 70% 60% at 70% 45%,#000 10%,transparent 75%);mask:radial-gradient(ellipse 70% 60% at 70% 45%,#000 10%,transparent 75%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;position:relative}
+.hero h1{font-size:clamp(40px,5.8vw,84px);margin:26px 0 26px}
+.lead{font:400 20px/1.6 Inter;color:#bccbe6;border-left:3px solid var(--c2);padding-left:22px;max-width:580px}
+.lead strong{color:#fff;font-weight:600}
+.ctas{margin-top:36px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pill{font:600 13px Inter;color:#d6e2fb;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(159,179,214,.08)}
+/* mock do documento */
+.stage{position:relative;height:640px}
+.ring{position:absolute;border-radius:50%;border:1px dashed rgba(159,179,214,.28);animation:spin 50s linear infinite;pointer-events:none}
+.ring b{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--c2);box-shadow:0 0 18px var(--c2)}
+.ring.r2{border-style:solid;border-color:rgba(159,179,214,.1);animation-duration:76s;animation-direction:reverse}
+.ring.r2 b{background:var(--st);box-shadow:0 0 18px var(--st)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.doc{position:absolute;right:0;top:46px;width:372px;border-radius:22px;background:linear-gradient(165deg,#f8f3ee,#ece4dc);color:#1a2236;padding:26px 26px 24px;transform:rotate(3deg);
+  box-shadow:0 0 0 1px rgba(255,255,255,.3),0 0 90px rgba(232,137,106,.22),0 40px 80px rgba(0,0,0,.55)}
+.doc .dh{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid #d9cec3}
+.dico{flex:none;width:40px;height:48px;background:var(--c2);clip-path:polygon(0 0,70% 0,100% 24%,100% 100%,0 100%);display:grid;place-items:center}
+.dico i{display:block;width:20px;height:3px;background:#1a2236;border-radius:2px;box-shadow:0 7px 0 #1a2236,0 14px 0 #1a2236;margin-top:-6px}
+.doc .dt{font:700 19px 'Source Serif 4',Georgia,serif;line-height:1.2}
+.doc .ds{font:500 12px Inter;color:#7a6f66;margin-top:2px}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #e3d9ce;font:600 14.5px Inter}
+.sec small{display:block;font:500 11.5px Inter;color:#8b8077;margin-top:1px}
+.st2{flex:none;font:700 11px Inter;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:#e6dfd7;color:#8b8077;transition:.4s}
+.sec.on .st2{background:#cfeadb;color:#17623a}
+.sec.on .st2:before{content:"✓ "}
+.sec.lock .st2{background:#e6dfd7}
+.sign{margin-top:16px;padding:14px 16px;border-radius:14px;background:#fff;border:1px dashed #c9bdb1;position:relative;height:96px;opacity:.35;transition:.5s}
+.sign.on{opacity:1;border-style:solid;border-color:#bfe0cd}
+.sign .lb{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:#8b8077}
+.sign svg{position:absolute;left:18px;top:28px;width:200px;height:56px}
+.sign svg path{fill:none;stroke:#1d3a8a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420}
+.sign.on svg path{animation:draw 1.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sign .ok{position:absolute;right:14px;bottom:12px;font:700 11.5px Inter;color:#17623a;background:#cfeadb;border-radius:999px;padding:5px 11px;opacity:0;transition:.4s .9s}
+.sign.on .ok{opacity:1}
+.dl{margin-top:12px;font:500 11.5px Inter;color:#8b8077;text-align:center}
+.badge{position:absolute;z-index:3;white-space:nowrap;background:rgba(8,20,46,.88);backdrop-filter:blur(8px);border:1px solid rgba(232,137,106,.45);border-radius:16px;padding:14px 18px;box-shadow:0 0 40px rgba(232,137,106,.18)}
+.badge b{display:block;font:700 22px 'Source Serif 4',Georgia,serif;color:var(--c1)}
+.badge.blue{border-color:rgba(159,179,214,.45)}
+.badge.blue b{color:#cfe0ff}
+.badge span{font:500 12.5px Inter;color:#cfe0ff}
+/* seções */
+section{padding:108px 0;position:relative}
+.sh{max-width:800px}
+.sh h2{font-size:clamp(36px,4.8vw,62px);margin-top:18px;line-height:1.08}
+.sh p{font:400 19px/1.65 Inter;color:var(--mu);margin-top:18px}
+.trust{position:relative;overflow:hidden;padding:24px 0;background:linear-gradient(180deg,rgba(8,16,34,.92),rgba(14,28,58,.92));border-top:1px solid rgba(232,137,106,.5);border-bottom:1px solid rgba(232,137,106,.5);box-shadow:0 0 18px rgba(232,137,106,.22),inset 0 0 18px rgba(232,137,106,.07);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq{display:flex;width:max-content;animation:mq 32s linear infinite}
+.trust:hover .mq{animation-play-state:paused}
+.mq span{flex:none;display:flex;align-items:center;gap:34px;padding-right:34px;font:italic 600 24px 'Source Serif 4',Georgia,serif;letter-spacing:.02em;white-space:nowrap;color:#fbe7dd;text-shadow:0 0 14px rgba(232,137,106,.45)}
+.mq span i{font-style:normal;color:var(--c2);animation:flick 3.4s infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+/* vídeo */
+.vid{padding:30px 0 90px}
+.vid .sh{margin:0 auto;text-align:center}
+.player{position:relative;max-width:1020px;margin:44px auto 0;border:1px solid rgba(232,137,106,.35);border-radius:20px;overflow:hidden;box-shadow:0 0 0 8px rgba(159,179,214,.06),0 0 120px rgba(232,137,106,.2);background:#000}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#02040a}
+.som{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;border:0;cursor:pointer;border-radius:999px;padding:18px 30px;font:800 17px Inter;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);background:linear-gradient(90deg,var(--c1),var(--c2) 55%,var(--c3));animation:ping 1.8s infinite}
+.som[hidden]{display:none}
+.som .ico{font-size:22px}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(232,137,106,.55),0 10px 40px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 26px rgba(232,137,106,0),0 10px 40px rgba(0,0,0,.5)}}
+.vnote{text-align:center;font:500 13.5px Inter;color:var(--mu2);margin:14px auto 0;max-width:760px}
+/* cenas da dor */
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:54px}
+.scene{padding:34px 28px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(18,37,74,.55),rgba(8,16,34,.5));transition:.2s}
+.scene:hover{transform:translateY(-3px);border-color:rgba(232,137,106,.5)}
+.scene .n{font:italic 700 54px/1 'Source Serif 4',Georgia,serif;color:var(--c2);text-shadow:0 0 36px rgba(232,137,106,.4)}
+.scene h3{font:700 20px 'Source Serif 4',Georgia,serif;color:#fff;margin-top:16px}
+.scene p{font:400 15.5px/1.55 Inter;color:var(--mu);margin-top:8px}
+.closer{margin-top:44px;font:italic 600 clamp(24px,3vw,36px)/1.3 'Source Serif 4',Georgia,serif;color:#fff;max-width:820px}
+.closer span{color:var(--c1)}
+/* antes x depois */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:54px}
+.col{padding:38px 36px;border-radius:22px;border:1px solid var(--line)}
+.col h3{font:700 24px 'Source Serif 4',Georgia,serif}
+.col ul{list-style:none;margin-top:18px}
+.col li{display:flex;gap:14px;padding:12px 0;font:500 16.5px/1.45 Inter;border-bottom:1px solid rgba(159,179,214,.09)}
+.col li:last-child{border:0}
+.col.no{background:rgba(255,255,255,.02)}.col.no h3,.col.no li{color:#8aa0c4}
+.col.yes{background:linear-gradient(150deg,rgba(232,137,106,.16),rgba(12,26,56,.6));border-color:rgba(232,137,106,.5);box-shadow:0 0 60px rgba(232,137,106,.12)}
+.col.yes h3{color:#fff}.col.yes li{color:#eaf0fd}
+.x,.v{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font:800 14px Inter;margin-top:1px}
+.x{border:1.5px solid #ff7a5c;color:#ff7a5c}.v{background:var(--c2);color:var(--ink);box-shadow:0 0 18px rgba(232,137,106,.5)}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:54px;position:relative}
+.steps:before{content:"";position:absolute;top:44px;left:4%;right:4%;height:2px;background:linear-gradient(90deg,transparent,rgba(232,137,106,.5),transparent)}
+.step{position:relative;padding:0 6px}
+.step .k{width:88px;height:88px;border-radius:24px;display:grid;place-items:center;font:italic 700 38px 'Source Serif 4',Georgia,serif;color:var(--ink);background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 40px rgba(232,137,106,.4)}
+.step h3{font:700 20px 'Source Serif 4',Georgia,serif;color:#fff;margin-top:24px}
+.step p{font:400 15.5px/1.55 Inter;color:var(--mu);margin-top:8px}
+.steps.s3{grid-template-columns:repeat(3,1fr)}
+/* recursos */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+.feat{padding:34px 30px;border-radius:22px;background:linear-gradient(160deg,rgba(18,37,74,.55),rgba(8,16,34,.5));border:1px solid var(--line);transition:.2s}
+.feat:hover{transform:translateY(-3px);border-color:rgba(232,137,106,.5);box-shadow:0 0 40px rgba(232,137,106,.12)}
+.ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 26px rgba(232,137,106,.4)}
+.ic svg{width:28px;height:28px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{font:700 21px 'Source Serif 4',Georgia,serif;color:#fff;margin-top:22px}
+.feat p{font:400 15.5px/1.55 Inter;color:var(--mu);margin-top:8px}
+/* calculadora */
+.calc{margin-top:54px;display:grid;grid-template-columns:1fr 1fr;border-radius:26px;overflow:hidden;border:1px solid rgba(159,179,214,.3);background:linear-gradient(150deg,rgba(14,32,70,.65),rgba(4,10,24,.65))}
+.ins{padding:44px 42px}
+.fld{margin-bottom:30px}
+.fld label{display:flex;justify-content:space-between;gap:16px;font:600 15.5px Inter;color:#dbe6fa}
+.fld label output{white-space:nowrap;font:700 18px 'Source Serif 4',Georgia,serif;color:var(--c1)}
+input[type=range]{width:100%;margin-top:14px;accent-color:#E8896A;height:6px}
+.money{margin-top:12px;display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.money span{padding:0 14px;font:700 16px Inter;color:var(--mu)}
+.money input{flex:1;background:none;border:0;color:#fff;font:700 20px Inter;padding:14px 10px 14px 0;outline:none;width:100%}
+.res{padding:44px 42px;background:linear-gradient(150deg,#c4532f,#8f3418);display:flex;flex-direction:column;justify-content:center;color:var(--ink);box-shadow:0 0 80px rgba(232,137,106,.25)}
+.res .over{color:#ffe9de}
+.res .k{font:700 clamp(54px,6vw,84px)/1 'Source Serif 4',Georgia,serif;color:#fff;margin-top:14px}
+.res .l{font:600 18px Inter;color:#fff}
+.res hr{border:0;border-top:1px solid rgba(255,255,255,.35);margin:26px 0}
+.res .disc{font:500 13px Inter;color:#fff;margin-top:20px}
+.res .btn{margin-top:26px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.25);color:#3b1306}
+.res .btn:after{display:none}
+/* para quem */
+.fit2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:54px}
+.fitbox{padding:38px 36px;border-radius:22px;border:1px solid var(--line)}
+.fitbox.yes{background:linear-gradient(150deg,rgba(232,137,106,.14),rgba(12,26,56,.6));border-color:rgba(232,137,106,.45)}
+.fitbox.no{background:rgba(255,255,255,.02)}
+.fitbox h3{font:700 24px 'Source Serif 4',Georgia,serif;color:#fff}
+.chk{display:flex;gap:16px;align-items:center;font:500 17px/1.4 Inter;color:#dbe6fa;padding:13px 0}
+.chk b{flex:none;width:32px;height:32px;border-radius:9px;background:var(--c2);display:grid;place-items:center;box-shadow:0 0 18px rgba(232,137,106,.45)}
+.chk svg{width:17px;height:17px;stroke:var(--ink);stroke-width:3.4;fill:none}
+.fitbox.no .chk{color:#9fb2d2}
+.fitbox.no .chk b{background:transparent;border:1.5px solid #ff7a5c;box-shadow:none}
+.fitbox.no .chk svg{stroke:#ff7a5c}
+.nichos{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+/* combinados */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px}
+.gc{padding:30px 28px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(18,37,74,.5),rgba(8,16,34,.5))}
+.gc h3{font:700 20px 'Source Serif 4',Georgia,serif;color:#fff}
+.gc p{font:400 15.5px/1.55 Inter;color:var(--mu);margin-top:8px}
+/* conversa */
+.demo{margin-top:46px;padding:56px;border-radius:26px;background:linear-gradient(120deg,#e8896a,#c4532f 65%,#8f3418);box-shadow:0 0 90px rgba(232,137,106,.3);display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;color:#2a0f06;position:relative;overflow:hidden}
+.demo .over{color:#3b1306}
+.demo .num{font:700 clamp(34px,4.6vw,60px)/1.05 'Source Serif 4',Georgia,serif;color:#fff;margin-top:12px}
+.demo p{font:500 18px/1.55 Inter;color:#fff1e8;margin-top:14px;max-width:560px}
+.demo .btn{background:#fff;color:#3b1306;box-shadow:0 10px 40px rgba(0,0,0,.28);margin-top:26px}
+.demo .btn:after{display:none}
+.demo .side{width:170px;text-align:center}
+.demo .side .dico{width:92px;height:112px;margin:0 auto 12px;background:#fff1e8}
+.demo .side .dico i{width:46px;height:6px;border-radius:3px;box-shadow:0 16px 0 #2a0f06,0 32px 0 #2a0f06;background:#2a0f06;margin-top:-14px}
+.demo .side div:last-child{font:italic 700 24px/1.1 'Source Serif 4',Georgia,serif;color:#fff}
+/* faq */
+.faq{margin-top:46px;max-width:880px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:26px 0;font:700 20px 'Source Serif 4',Georgia,serif;color:#fff;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 30px/0.8 Inter;color:var(--c2);transition:.2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{font:400 17px/1.7 Inter;color:var(--mu);padding:0 0 26px;max-width:760px}
+.final{text-align:center;padding:130px 0 150px}
+.final h2{font-size:clamp(42px,6vw,88px);margin-top:20px}
+.final p{font:400 20px Inter;color:var(--mu);margin-top:22px}
+.final .btn{margin-top:44px;max-width:640px}
+.final .src{font:500 12.5px/1.6 Inter;color:#8aa0c4;margin-top:34px;max-width:760px;margin-left:auto;margin-right:auto}
+footer{border-top:1px solid rgba(159,179,214,.12);padding:40px 0 110px;font:500 13.5px Inter;color:var(--mu2)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:50px;width:auto}
+footer a{color:var(--mu)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px;background:rgba(6,13,27,.88);backdrop-filter:blur(12px);border-top:1px solid rgba(159,179,214,.2);display:none}
+.sticky .btn{width:100%;padding:18px 12px;font-size:14px;border-radius:12px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .hero .wrap,.vs,.calc,.fit2{grid-template-columns:1fr}
+ .scenes{grid-template-columns:1fr 1fr}
+ .feats,.grid{grid-template-columns:1fr}
+ .steps,.steps.s3{grid-template-columns:1fr;row-gap:30px}
+ .step{display:grid;grid-template-columns:64px 1fr;column-gap:18px;padding:0}
+ .step .k{width:64px;height:64px;font-size:28px;grid-row:span 2;border-radius:18px}
+ .step h3{margin-top:2px}.steps:before{display:none}
+ .stage{height:560px;max-width:380px;margin:0 auto;width:100%}
+ .doc{right:auto;left:50%;margin-left:-174px;width:348px;transform:rotate(2deg)}
+ .badge,.ring{display:none}
+ .hero{padding:44px 0 60px}
+ .lead{font-size:18px}
+ .btn{font-size:14.5px;padding:19px 20px;white-space:normal;text-align:center}
+ .btn.big{font-size:16.5px;padding:22px 20px}
+ .mq span{font-size:18px;gap:24px;padding-right:24px}
+ section{padding:78px 0}
+ .demo{grid-template-columns:1fr;padding:40px 26px}
+ .demo .side{display:none}
+ .final{padding:90px 0 110px}
+ .sticky{display:block}
+ .nav .btn{display:none}
+ .nav img{height:44px}
+ .vid{padding:10px 0 60px}
+ .ins,.res{padding:34px 26px}
+ footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:520px){.scenes{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MJYS3DG4HN"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-MJYS3DG4HN');
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -142,166 +272,303 @@ window.nx1Lead=function(id){fbq('track','Lead',{},{eventID:id});};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-wa],a[href*="wa.me/"],a[href*="api.whatsapp.com/"]');if(a){gtag('event','clique_whatsapp',{local:(a.getAttribute('data-ev')||a.textContent||'').trim().slice(0,40),pagina:location.pathname});fbq('track','Contact');}});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$="#conversa"]');if(a)gtag('event','clique_conversa',{local:(a.getAttribute('data-ev')||a.textContent||'').trim().slice(0,40),pagina:location.pathname});});
 document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadForm'){var p=e.target.querySelector('[name=porte]');gtag('event','formulario_whatsapp',{porte:p?p.value:'',pagina:location.pathname});}});</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://nx1digital.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Proposta comercial com assinatura eletrônica", "item": "https://nx1digital.com.br/proposta-assinatura/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Proposta comercial com assinatura eletrônica", "serviceType": "Proposta comercial com assinatura eletrônica", "description": "Proposta comercial pronta a partir do briefing e contrato com os dados da proposta, para o cliente assinar por um link. Antes de você usar com cliente, o seu advogado revisa o texto que a IA gera nos testes. A primeira conversa é gratuita.", "url": "https://nx1digital.com.br/proposta-assinatura/", "provider": {"@id": "https://nx1digital.com.br/#org"}, "areaServed": {"@type": "Country", "name": "Brasil"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Já tem cliente usando?", "acceptedAnswer": {"@type": "Answer", "text": "Ainda não. É uma solução nova, e a NX1 ainda não tem a sua própria cópia montada. A primeira implantação é montada e testada com você, e o plano é só entrar na rotina depois de conferir que funciona no seu caso."}}, {"@type": "Question", "name": "A assinatura vale juridicamente?", "acceptedAnswer": {"@type": "Answer", "text": "É uma assinatura eletrônica, sem certificado digital: o sistema registra quem assinou, quando, o IP e qual texto. A validade depende do tipo de contrato e do que as partes aceitam, e isso o seu advogado confirma: eu não dou parecer jurídico. Algumas operações exigem certificado ou forma específica, e para elas este sistema não substitui."}}, {"@type": "Question", "name": "A IA escreve o contrato sozinha?", "acceptedAnswer": {"@type": "Answer", "text": "No aceite, a IA redige o contrato com os dados da proposta e já abre a assinatura, sem uma revisão sua em cada contrato. Por isso, antes de você usar com cliente, o seu advogado revisa o texto que a IA gera nos testes, e a conferência de cada proposta eu combino com você. A IA não substitui advogado."}}, {"@type": "Question", "name": "O cliente precisa criar conta?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo que a plataforma mostra, ele recebe um link individual, informa o nome e o CPF e assina. Pode vir um código por e-mail, e eu confiro na montagem se pede algum cadastro."}}, {"@type": "Question", "name": "O cliente sabe que a leitura dele é registrada?", "acceptedAnswer": {"@type": "Answer", "text": "Ele precisa saber. O combinado é colocar um aviso, na política de privacidade ou no link da proposta, de que a leitura é registrada e de que CPF e IP ficam guardados na assinatura."}}, {"@type": "Question", "name": "Funciona com o meu modelo de proposta?", "acceptedAnswer": {"@type": "Answer", "text": "Na primeira conversa eu vejo o seu modelo atual e confiro com você o que dá para levar para o sistema."}}, {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do seu volume de propostas. A plataforma tem custo mensal próprio, pago na sua conta, e serviços opcionais (como o envio de e-mail) têm custo à parte. Eu mostro tudo antes. Eu passo o valor na conversa. A primeira conversa é gratuita."}}, {"@type": "Question", "name": "Tem fidelidade?", "acceptedAnswer": {"@type": "Answer", "text": "Sem multa de fidelidade. As condições eu combino por escrito antes de começar."}}, {"@type": "Question", "name": "E os dados das propostas?", "acceptedAnswer": {"@type": "Answer", "text": "Propostas e contratos carregam dados pessoais de quem assina (nome, CPF, IP, navegador e horário), e o sistema registra o que o cliente leu. Antes de começar, eu defino com você e com o seu advogado a responsabilidade de cada parte sobre esses dados. O combinado é avisar isso na política de privacidade ou no link da proposta. Antes de começar, eu confirmo e combino por escrito onde os dados ficam guardados e quem acessa. A nossa política de privacidade explica o tratamento."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://nx1digital.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Proposta + Assinatura", "item": "https://nx1digital.com.br/proposta-assinatura/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Proposta comercial com assinatura eletrônica", "serviceType": "Proposta + Assinatura", "description": "A IA monta a proposta do seu briefing, mostra o que o cliente leu e leva os mesmos dados para o contrato, que ele assina por um link. Montado e testado com você pela NX1.", "url": "https://nx1digital.com.br/proposta-assinatura/", "provider": {"@id": "https://nx1digital.com.br/#org"}, "areaServed": {"@type": "Country", "name": "Brasil"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Já tem cliente usando?", "acceptedAnswer": {"@type": "Answer", "text": "Ainda não. É uma solução nova. A primeira implantação é montada e testada com você, e o plano é só entrar na rotina depois de conferir que funciona no seu caso."}}, {"@type": "Question", "name": "A assinatura vale juridicamente?", "acceptedAnswer": {"@type": "Answer", "text": "É uma assinatura eletrônica, sem certificado digital: o sistema registra o que a pessoa informou, quando, o IP e qual texto. A validade depende do tipo de contrato e do que as partes aceitam, e isso o seu advogado confirma: a NX1 não dá parecer jurídico. Algumas operações exigem certificado ou forma específica, e para elas este sistema não substitui."}}, {"@type": "Question", "name": "A IA escreve o contrato sozinha?", "acceptedAnswer": {"@type": "Answer", "text": "No aceite, a IA redige o contrato com os dados da proposta e já abre a assinatura. Por isso, antes de você usar com cliente, o seu advogado revisa o texto que a IA gera nos testes, e a conferência de cada proposta a gente combina com você. A IA não substitui advogado."}}, {"@type": "Question", "name": "O cliente precisa criar conta para assinar?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo que a plataforma mostra, ele recebe um link individual e assina por ele, sem criar conta. A NX1 confirma isso na montagem, com um teste de ponta a ponta."}}, {"@type": "Question", "name": "Como funciona o rastreio de leitura?", "acceptedAnswer": {"@type": "Answer", "text": "O link da proposta mostra a você quais seções o cliente abriu e leu. Isso é tratamento de dados, então entra na política de privacidade da sua empresa. A NX1 ajuda a escrever esse aviso."}}, {"@type": "Question", "name": "Tem fidelidade?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Você sai quando quiser: basta avisar por escrito e pagar o mês seguinte."}}, {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do seu caso. Na conversa gratuita a gente entende como você trabalha e apresenta a proposta, mostrando, separado, o que é da NX1 e o que você paga às ferramentas."}}]}</script>
 </head>
 <body>
+<div class="glow"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i></div>
+
 <header>
-  <div class="wrap">
-    <a href="/" class="brand" aria-label="NX1 Marketing Digital, página inicial">
-      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h17l9 9v25a2 2 0 01-2 2H12a2 2 0 01-2-2V8a2 2 0 012-2z" fill="#9A8FF2"/><path d="M17 27l5 5 10-11" stroke="#08111F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Proposta + Assinatura <small>proposta e contrato · NX1</small></span>
-    </a>
-    <nav>
-      <a href="/" class="voltar">← <span class="lg">Voltar ao site</span></a>
-      <a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20de%20proposta%20e%20assinatura%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="nav-cta"><span class="lg">Conversa gratuita</span><span class="sh">Conversar</span></a>
-    </nav>
+  <div class="wrap nav">
+    <img src="/img/99f4ca1fcd01.svg" alt="NX1 Marketing Digital®">
+    <a class="btn" data-cta="nav" href="https://wa.me/551151283245">Quero conversar</a>
   </div>
 </header>
 
-<section class="hero" style="padding-bottom:clamp(70px,9vw,110px)">
+<main>
+<!-- HERO -->
+<section class="hero">
   <div class="wrap">
-        <h1 class="up d1"><span class="badge"><i></i> Proposta comercial com assinatura eletrônica</span> Do “sim” ao contrato assinado, <em>sem redigitar os dados.</em></h1>
-    <p class="sub up d2">Eu monto e testo com você um sistema que escreve a proposta a partir do seu briefing, mostra o que o cliente leu e prepara o contrato com os dados da proposta, para o cliente assinar por um link. Antes de você usar com cliente, o seu advogado revisa o texto que a IA gera nos testes.</p>
-    <div class="ctas up d3">
-      <a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20de%20proposta%20e%20assinatura%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="btn">Quero minha conversa gratuita →</a>
-      <a href="#como" class="link2">Ver como funciona ↓</a>
-    </div>
-    <div class="foot up d3">Solução nova: ainda não tem cliente usando e a NX1 ainda não tem a sua própria cópia montada. A primeira implantação é montada e testada com você antes de entrar na rotina.</div>
-    <div class="foot up d3" style="margin-top:6px">A primeira conversa é gratuita. Quem responde primeiro no WhatsApp é a assistente de IA da NX1, que chama o Alexandre quando precisa.</div>
-    <div class="foot ill">Imagem ilustrativa, gerada por inteligência artificial. Não é um cliente.</div>
-  </div>
-</section>
-
-<section class="videosec" aria-label="Vídeo: como funciona a proposta e assinatura">
-  <div class="wrap">
-    <div class="videobox">
-      <video controls preload="none" playsinline poster="/media/proposta-assinatura-capa.jpg" aria-label="Vídeo de 1 minuto e 30 segundos mostrando como a proposta e a assinatura funcionam">
-        <source src="/media/proposta-assinatura.mp4" type="video/mp4">
-        Seu navegador não toca vídeo. <a href="/media/proposta-assinatura.mp4">Baixe o vídeo.</a>
-      </video>
-    </div>
-    <p class="videocap">Veja em 1 min 30 s como funciona. Telas e números são de exemplo, não são resultados. É assinatura eletrônica, sem certificado digital: a validade depende do tipo de contrato, e o seu advogado confirma.</p>
-    <details class="videotxt"><summary>Ler o resumo do vídeo</summary>
-      <p><b>A dor:</b> o contrato que demora a sair.</p>
-      <p><b>O que faz:</b> a IA escreve a proposta e mostra o que o cliente leu.</p>
-      <p><b>Onde se destaca:</b> os dados da proposta vão para o contrato, e a assinatura deixa um registro.</p>
-      <p><small>As telas mostradas são de exemplo, recriadas a partir das aulas da plataforma.</small></p>
-    </details>
-  </div>
-</section>
-
-<div class="strip">
-  <div class="wrap">
-    <div><b>Proposta pronta do briefing</b><span>cliente, escopo, etapas e valor</span></div><div><b>Você vê o que ele leu</b><span>seção por seção, para saber a hora de chamar</span></div><div><b>Do aceite ao contrato</b><span>os mesmos dados, sem digitar de novo</span></div>
-  </div>
-</div>
-
-<section id="problema">
-  <div class="wrap">
-    <div class="head">
-      <div class="over">O problema</div>
-      <h2>Você conhece estas quatro cenas?</h2>
-    </div>
-    <div class="grid g4">
-      <div class="card"><div class="n">01</div><h3>O PDF no escuro</h3><p>Você manda a proposta e não sabe se o cliente abriu, leu ou esqueceu.</p></div><div class="card"><div class="n">02</div><h3>A proposta que demora</h3><p>Cada uma é montada do zero, e o cliente esfria enquanto você escreve.</p></div><div class="card"><div class="n">03</div><h3>O contrato redigitado</h3><p>O cliente aceita e alguém copia tudo de novo num contrato, com risco de erro.</p></div><div class="card"><div class="n">04</div><h3>A assinatura em outra ferramenta</h3><p>Mais um serviço, mais um cadastro para o cliente, e o contrato demora a sair.</p></div>
-    </div>
-    <p class="pain">Enquanto o contrato não sai, <em>o “sim” do cliente continua em aberto.</em></p>
-  </div>
-</section>
-
-<section class="alt" id="conversa">
-  <div class="wrap">
-    <div class="demo">
-      <div>
-        <div class="over">Veja na prática</div>
-        <h2 style="font-size:clamp(27px,3.8vw,38px);margin-top:12px;line-height:1.2">Do briefing ao contrato, num fluxo só.</h2>
-        <ul class="ticks">
-          <li><span><b>A IA escreve a proposta</b> a partir do briefing: cliente, escopo, etapas e valor.</span></li><li><span><b>Você copia o link e manda por WhatsApp ou por e-mail</b> e vê o que o cliente leu.</span></li><li><span><b>Quando ele aceita, a IA redige o contrato com os dados da proposta</b> e a assinatura já abre: a conferência de cada contrato é combinada com você.</span></li><li><span><b>O cliente assina por um link individual,</b> e o PDF final guarda quem assinou, quando e o IP.</span></li>
-        </ul>
+    <div class="rv">
+      <span class="tag">Pra quem vende com proposta e contrato</span>
+      <h1 class="h"><span class="w">Do “sim” ao</span><br><span class="c"><em>contrato assinado,</em></span><br><span class="w">sem redigitar</span></h1>
+      <p class="lead">A IA <strong>monta a proposta do seu briefing</strong>, mostra o que o cliente leu e leva os mesmos dados para o contrato, que ele <strong>assina por um link</strong>.</p>
+      <div class="ctas">
+        <a class="btn" data-cta="hero" href="https://wa.me/551151283245"><svg viewBox="0 0 24 24" fill="#2a0f06"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Quero minha conversa gratuita</a>
+        <span class="note">Abre o WhatsApp da NX1. Quem responde primeiro é a nossa assistente de IA, que chama o Alexandre quando precisa.</span>
       </div>
-      <div>
-        <div class="mock" role="img" aria-label="Acompanhamento da proposta"><div class="mh"><span>Acompanhamento da proposta</span></div><div class="r"><div>Resumo e escopo<small>Proposta · Cliente Exemplo</small></div><span class="pill">lida</span></div><div class="r"><div>Etapas e prazos<small>Proposta · Cliente Exemplo</small></div><span class="pill">lida</span></div><div class="r"><div>Valores<small>Proposta · Cliente Exemplo</small></div><span class="pill">lida</span></div><div class="r"><div>Contrato<small>Redigido com os dados da proposta</small></div><span class="pill">assinatura</span></div><div class="cap">Exemplo inventado para ilustrar. Não é proposta de cliente.</div></div>
+      <div class="pills"><span class="pill">Contas no seu nome</span><span class="pill">Sem fidelidade</span><span class="pill">Seu advogado revisa o contrato</span></div>
+    </div>
+    <div class="stage rv">
+      <div class="ring r1" style="right:-110px;top:70px;width:520px;height:520px"><b></b></div>
+      <div class="ring r2" style="right:-180px;top:0;width:660px;height:660px"><b></b></div>
+      <div class="badge" style="right:34px;top:-8px"><b>lida</b><span>o cliente abriu e leu</span></div>
+      <div class="badge blue" style="right:60px;bottom:34px"><b>assinado</b><span>nome, CPF, IP e horário</span></div>
+      <div class="doc" aria-label="Exemplo ilustrativo de proposta com acompanhamento de leitura e assinatura">
+        <div class="dh"><span class="dico"><i></i></span><div><div class="dt">Proposta · Cliente Exemplo</div><div class="ds">enviada por link · exemplo ilustrativo</div></div></div>
+        <div class="sec" id="s1"><div>Resumo e escopo<small>cliente, escopo e etapas</small></div><span class="st2">não lida</span></div>
+        <div class="sec" id="s2"><div>Etapas e prazos<small>cronograma combinado</small></div><span class="st2">não lida</span></div>
+        <div class="sec" id="s3"><div>Valores<small>investimento e pagamento</small></div><span class="st2">não lida</span></div>
+        <div class="sec lock" id="s4"><div>Contrato<small>redigido com os dados da proposta</small></div><span class="st2" id="s4t">aguardando</span></div>
+        <div class="sign" id="sg"><div class="lb">Assinatura</div>
+          <svg viewBox="0 0 200 56" aria-hidden="true"><path d="M6 38 C20 8 30 8 28 30 C26 48 38 18 48 26 C58 34 50 44 64 30 C76 18 82 24 78 36 C98 14 112 18 124 28 C134 36 150 26 164 20 L192 18"/></svg>
+          <span class="ok">✓ assinado</span></div>
+        <div class="dl">telas e dados de exemplo · não é cliente real</div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="faz">
+<!-- VÍDEO -->
+<section class="vid" id="video">
   <div class="wrap">
-    <div class="head">
-      <div class="over">O que você recebe</div>
-      <h2>Menos digitação e menos espera, com a leitura à vista.</h2>
-      <p>Eu monto, ligo e acompanho. Você não precisa entender de tecnologia.</p>
-    </div>
-    <div class="grid g3">
-      <div class="card"><h3>Proposta montada do briefing</h3><p>Você descreve o briefing e a proposta sai montada, com os dados da sua empresa, para você revisar escopo, preço e cláusulas antes de enviar.</p></div><div class="card"><h3>Link que mostra a leitura</h3><p>Você vê o que o cliente abriu e leu, e sabe a hora certa de chamar.</p></div><div class="card"><h3>Contrato com os mesmos dados</h3><p>Escopo, etapas, valor e pagamento passam da proposta para o contrato, sem redigitar.</p></div><div class="card"><h3>Assinatura por link</h3><p>A ideia é o cliente abrir o link, informar o nome e o CPF e assinar desenhando ou digitando. Pode haver um código por e-mail; eu confirmo na montagem.</p></div><div class="card"><h3>Várias assinaturas, na ordem</h3><p>Até 10 pessoas, na ordem certa. O lembrete automático por e-mail precisa do serviço de e-mail ligado.</p></div><div class="card"><h3>Registro da assinatura</h3><p>O PDF final guarda nome, CPF, IP, navegador, horário e o código (hash) do texto exibido.</p></div>
+    <div class="sh rv"><span class="tag o">Veja em 1 min 30 s</span><h2 class="h"><span class="w">Do briefing</span> <span class="c"><em>ao contrato assinado</em></span></h2></div>
+    <div class="player rv"><video id="vd" src="/media/proposta-assinatura.mp4" poster="/media/proposta-assinatura-capa.jpg" muted playsinline controls preload="auto" aria-label="Demonstração da Proposta + Assinatura, com narração"></video><button class="som" id="som" type="button" hidden><span class="ico">🔊</span>Toque para ouvir</button></div>
+    <p class="vnote">Telas e números são de um cliente fictício, só para exemplo; não são resultados. É assinatura eletrônica, sem certificado digital: a validade depende do tipo de contrato, e o seu advogado confirma.</p>
+  </div>
+</section>
+
+<div class="trust" role="marquee" aria-label="Proposta montada do briefing. Você vê o que o cliente leu. Contrato com os mesmos dados. Assinatura por link. Registro de quando e como assinaram. Contas no seu nome."><div class="mq" aria-hidden="true"><span><i>✦</i>Proposta montada do briefing<i>✦</i>Você vê o que o cliente leu<i>✦</i>Contrato com os mesmos dados<i>✦</i>Assinatura por link<i>✦</i>Registro de quando e como assinaram<i>✦</i>Contas no seu nome</span><span><i>✦</i>Proposta montada do briefing<i>✦</i>Você vê o que o cliente leu<i>✦</i>Contrato com os mesmos dados<i>✦</i>Assinatura por link<i>✦</i>Registro de quando e como assinaram<i>✦</i>Contas no seu nome</span></div></div>
+
+<!-- DOR -->
+<section>
+  <div class="wrap">
+    <div class="sh rv"><span class="tag o">O problema</span><h2 class="h"><span class="w">Você conhece estas</span> <span class="c"><em>quatro cenas?</em></span></h2><p>Enquanto o contrato não sai, o “sim” do cliente continua em aberto.</p></div>
+    <div class="scenes">
+      <div class="scene rv"><div class="n">01</div><h3>O PDF no escuro</h3><p>Você manda a proposta e não sabe se o cliente abriu, leu ou esqueceu.</p></div>
+      <div class="scene rv"><div class="n">02</div><h3>A proposta que demora</h3><p>Cada uma é montada do zero, e o cliente esfria enquanto você escreve.</p></div>
+      <div class="scene rv"><div class="n">03</div><h3>O contrato redigitado</h3><p>O cliente aceita e alguém copia tudo de novo num contrato, com risco de erro.</p></div>
+      <div class="scene rv"><div class="n">04</div><h3>A assinatura em outra ferramenta</h3><p>Mais um serviço, mais um cadastro para o cliente, e o contrato demora a sair.</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="como">
+<!-- ANTES X DEPOIS -->
+<section style="padding-top:20px">
   <div class="wrap">
-    <div class="head">
-      <div class="over">Como funciona</div>
-      <h2>Três passos, e o primeiro é só uma conversa.</h2>
+    <div class="sh rv"><div class="over">A diferença</div><h2 class="h"><span class="w">O mesmo “sim”,</span> <span class="c"><em>dois finais</em></span></h2></div>
+    <div class="vs">
+      <div class="col no rv"><h3>Hoje</h3><ul>
+        <li><span class="x">✕</span>Proposta montada do zero, a cada cliente</li>
+        <li><span class="x">✕</span>Ninguém sabe se o cliente leu</li>
+        <li><span class="x">✕</span>Os dados são digitados de novo no contrato</li>
+        <li><span class="x">✕</span>Assinatura em outra ferramenta, com outro cadastro</li></ul></div>
+      <div class="col yes rv"><h3>Com Proposta + Assinatura</h3><ul>
+        <li><span class="v">✓</span>Proposta sai montada do briefing, para você revisar</li>
+        <li><span class="v">✓</span>Você vê o que ele abriu e leu, e sabe a hora de chamar</li>
+        <li><span class="v">✓</span>Escopo, etapas, valor e pagamento passam para o contrato</li>
+        <li><span class="v">✓</span>O cliente assina por um link e o PDF guarda o registro</li></ul></div>
     </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA NO DIA A DIA -->
+<section>
+  <div class="wrap">
+    <div class="sh rv"><div class="over">Na prática</div><h2 class="h"><span class="w">Do briefing ao contrato,</span> <span class="c"><em>num fluxo só</em></span></h2></div>
     <div class="steps">
-      <div class="step"><h3>Conversa gratuita</h3><p>Você me conta como faz proposta e contrato hoje. No fim, eu digo com sinceridade se isso serve para você.</p></div><div class="step"><h3>Eu monto com você</h3><p>Colocamos a cor, os dados e as regras da sua empresa. O seu advogado revisa o texto de contrato que a IA gera nos testes, antes de você usar com cliente. O combinado é as contas dos serviços ficarem no seu nome, criadas junto com você.</p></div><div class="step"><h3>Teste e uso</h3><p>O plano é testar com uma proposta de mentira antes de usar com cliente. Depois eu acompanho os primeiros usos.</p></div>
-    </div>
-    <div class="ctas" style="margin-top:38px"><a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20de%20proposta%20e%20assinatura%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="btn">Quero minha conversa gratuita →</a></div>
-  </div>
-</section>
-
-<section id="para-quem">
-  <div class="wrap">
-    <div class="head">
-      <div class="over">Para quem é</div>
-      <h2>Feito para quem quer menos trabalho repetido e mais controle.</h2>
-    </div>
-    <div class="fit">
-      <div class="card yes"><h3>É para você se</h3><ul>
-        <li>você manda propostas com frequência</li><li>perde tempo montando e remontando contratos</li><li>quer saber quando o cliente leu</li><li>quer o cliente assinando sem burocracia</li></ul></div>
-      <div class="card no"><h3>Ainda não é para você se</h3><ul>
-        <li>você fecha negócio só por conversa, sem proposta nem contrato</li><li>o seu contrato exige certificado digital ICP-Brasil</li><li>você quer um contrato escrito pela IA sem o seu advogado revisar o que ela gera</li></ul></div>
+      <div class="step rv"><div class="k">1</div><h3>A IA escreve a proposta</h3><p>A partir do briefing: cliente, escopo, etapas e valor. Você revisa escopo, preço e cláusulas antes de enviar.</p></div>
+      <div class="step rv"><div class="k">2</div><h3>Você manda o link</h3><p>Por WhatsApp ou por e-mail, e vê o que o cliente leu, seção por seção.</p></div>
+      <div class="step rv"><div class="k">3</div><h3>O aceite vira contrato</h3><p>Quando ele aceita, a IA redige o contrato com os dados da proposta e a assinatura já abre.</p></div>
+      <div class="step rv"><div class="k">4</div><h3>Assinatura por link</h3><p>O cliente assina por um link individual e o PDF final guarda o que foi informado, quando e o IP.</p></div>
     </div>
   </div>
 </section>
 
-<section class="alt" id="duvidas">
+<!-- RECURSOS -->
+<section>
   <div class="wrap">
-    <div class="head">
-      <div class="over">Dúvidas</div>
-      <h2>O que as pessoas perguntam antes de começar.</h2>
-    </div>
-    <div class="faq">
-      <details><summary>Já tem cliente usando?</summary><p>Ainda não. É uma solução nova, e a NX1 ainda não tem a sua própria cópia montada. A primeira implantação é montada e testada com você, e o plano é só entrar na rotina depois de conferir que funciona no seu caso.</p></details><details><summary>A assinatura vale juridicamente?</summary><p>É uma assinatura eletrônica, sem certificado digital: o sistema registra quem assinou, quando, o IP e qual texto. A validade depende do tipo de contrato e do que as partes aceitam, e isso o seu advogado confirma: eu não dou parecer jurídico. Algumas operações exigem certificado ou forma específica, e para elas este sistema não substitui.</p></details><details><summary>A IA escreve o contrato sozinha?</summary><p>No aceite, a IA redige o contrato com os dados da proposta e já abre a assinatura, sem uma revisão sua em cada contrato. Por isso, antes de você usar com cliente, o seu advogado revisa o texto que a IA gera nos testes, e a conferência de cada proposta eu combino com você. A IA não substitui advogado.</p></details><details><summary>O cliente precisa criar conta?</summary><p>Pelo que a plataforma mostra, ele recebe um link individual, informa o nome e o CPF e assina. Pode vir um código por e-mail, e eu confiro na montagem se pede algum cadastro.</p></details><details><summary>O cliente sabe que a leitura dele é registrada?</summary><p>Ele precisa saber. O combinado é colocar um aviso, na política de privacidade ou no link da proposta, de que a leitura é registrada e de que CPF e IP ficam guardados na assinatura.</p></details><details><summary>Funciona com o meu modelo de proposta?</summary><p>Na primeira conversa eu vejo o seu modelo atual e confiro com você o que dá para levar para o sistema.</p></details><details><summary>Quanto custa?</summary><p>Depende do seu volume de propostas. A plataforma tem custo mensal próprio, pago na sua conta, e serviços opcionais (como o envio de e-mail) têm custo à parte. Eu mostro tudo antes. Eu passo o valor na conversa. A primeira conversa é gratuita.</p></details><details><summary>Tem fidelidade?</summary><p>Sem multa de fidelidade. As condições eu combino por escrito antes de começar.</p></details><details><summary>E os dados das propostas?</summary><p>Propostas e contratos carregam dados pessoais de quem assina (nome, CPF, IP, navegador e horário), e o sistema registra o que o cliente leu. Antes de começar, eu defino com você e com o seu advogado a responsabilidade de cada parte sobre esses dados. O combinado é avisar isso na política de privacidade ou no link da proposta. Antes de começar, eu confirmo e combino por escrito onde os dados ficam guardados e quem acessa. A nossa <a href="/privacidade/">política de privacidade</a> explica o tratamento.</p></details>
+    <div class="sh rv"><div class="over">O que você recebe</div><h2 class="h"><span class="w">Menos digitação,</span> <span class="c"><em>menos espera</em></span></h2><p>A NX1 monta, liga e acompanha. Você não precisa entender de tecnologia.</p></div>
+    <div class="feats">
+      <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3>Proposta montada do briefing</h3><p>Você descreve o briefing e a proposta sai com os dados da sua empresa, para você revisar.</p></div>
+      <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Link que mostra a leitura</h3><p>Você vê o que o cliente abriu e leu, e sabe a hora certa de chamar.</p></div>
+      <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><h3>Contrato com os mesmos dados</h3><p>Escopo, etapas, valor e pagamento passam da proposta para o contrato, sem redigitar.</p></div>
+      <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21c3 0 4-8 7-8s1 6 4 2 3-9 7-9"/></svg></div><h3>Assinatura por link</h3><p>O cliente abre o link, informa nome e CPF e assina desenhando ou digitando. Pode haver código por e-mail; a NX1 confirma na montagem.</p></div>
+      <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 8 0"/></svg></div><h3>Várias assinaturas, na ordem</h3><p>Várias pessoas, na ordem certa; a NX1 confirma o limite na montagem. O lembrete automático por e-mail precisa do serviço de e-mail ligado.</p></div>
+      <div class="feat rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Registro da assinatura</h3><p>O PDF final guarda nome, CPF, IP, navegador, horário e o código (hash) do texto exibido.</p></div>
     </div>
   </div>
 </section>
 
-<section class="closing" id="contato">
+<!-- CALCULADORA -->
+<section id="conta">
   <div class="wrap">
-    <h2>Quer ver se isso encurta o caminho até o contrato?</h2>
-    <p>Me conte como você faz proposta e contrato hoje. No fim da conversa, o Alexandre diz com sinceridade se vale a pena. Quem responde primeiro no WhatsApp é a assistente de IA da NX1.</p>
-    <div class="ctas"><a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20de%20proposta%20e%20assinatura%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="btn">Quero minha conversa gratuita →</a></div>
+    <div class="sh rv"><span class="tag hot">Faça a conta</span><h2 class="h"><span class="w">Quanto do seu tempo vai</span> <span class="c"><em>em montar papel?</em></span></h2><p>Mexa nos números do seu negócio. A conta é sua, e o resultado aparece na hora.</p></div>
+    <div class="calc rv">
+      <div class="ins">
+        <div class="fld"><label>Propostas que você envia por mês <output id="o1">10</output></label><input id="i1" type="range" min="1" max="80" value="10"></div>
+        <div class="fld"><label>Horas para montar cada proposta e o contrato <output id="o2">3 h</output></label><input id="i2" type="range" min="0.5" max="8" step="0.5" value="3"></div>
+        <div class="fld" style="margin:0"><label>Quanto vale uma hora do seu trabalho</label><div class="money"><span>R$</span><input id="i3" type="number" min="10" step="10" value="100" inputmode="numeric"></div></div>
+      </div>
+      <div class="res">
+        <div class="over">O que o seu tempo já gasta hoje</div>
+        <div class="k" id="r1">30</div><div class="l">horas por mês em proposta e contrato</div>
+        <hr>
+        <div class="k" id="r2" style="font-size:clamp(40px,4.6vw,64px)">R$ 3.000</div><div class="l">por mês em tempo seu</div>
+        <a class="btn" data-cta="conta" href="https://wa.me/551151283245">Quero conversar sobre isso</a>
+        <div class="disc">Simulação: horas × valor da sua hora, com valores de exemplo que você ajusta. Não é promessa de economia nem de resultado.</div>
+      </div>
+    </div>
   </div>
 </section>
+
+<!-- COMO COMEÇA -->
+<section>
+  <div class="wrap">
+    <div class="sh rv"><div class="over">Como começa</div><h2 class="h"><span class="w">Três passos,</span> <span class="c"><em>e o primeiro é uma conversa</em></span></h2></div>
+    <div class="steps s3">
+      <div class="step rv"><div class="k">1</div><h3>Conversa gratuita</h3><p>Você conta como faz proposta e contrato hoje. No fim, a NX1 diz com sinceridade se isso serve para você.</p></div>
+      <div class="step rv"><div class="k">2</div><h3>A NX1 monta com você</h3><p>Colocamos a cor, os dados e as regras da sua empresa. Seu advogado revisa o texto de contrato que a IA gera nos testes, antes de você usar com cliente. As contas dos serviços ficam no seu nome, criadas junto com você.</p></div>
+      <div class="step rv"><div class="k">3</div><h3>Teste e uso</h3><p>Testamos com uma proposta de mentira antes de usar com cliente. Depois a NX1 acompanha os primeiros usos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section>
+  <div class="wrap">
+    <div class="sh rv"><div class="over">Para quem é</div><h2 class="h"><span class="w">Feito pra quem quer menos</span> <span class="c"><em>trabalho repetido</em></span></h2><p>Serve para venda consultiva com proposta e contrato: agência, serviços, software, obras e eventos.</p></div>
+    <div class="fit2">
+      <div class="fitbox yes rv"><h3>É para você se</h3>
+        <div class="chk"><b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></b>você manda propostas com frequência</div>
+        <div class="chk"><b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></b>perde tempo montando e remontando contratos</div>
+        <div class="chk"><b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></b>quer saber quando o cliente leu</div>
+        <div class="chk"><b><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></b>quer o cliente assinando sem burocracia</div></div>
+      <div class="fitbox no rv"><h3>Ainda não é para você se</h3>
+        <div class="chk"><b><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></b>você fecha negócio só por conversa, sem proposta nem contrato</div>
+        <div class="chk"><b><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></b>o seu contrato exige certificado digital ICP-Brasil</div>
+        <div class="chk"><b><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></b>você quer contrato escrito pela IA sem o seu advogado revisar o que ela gera</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMBINADOS -->
+<section>
+  <div class="wrap">
+    <div class="sh rv"><span class="tag o">Combinado é combinado</span><h2 class="h"><span class="w">Sem</span> <span class="c"><em>letra miúda</em></span></h2></div>
+    <div class="grid">
+      <div class="gc rv"><h3>Solução nova, dita com clareza</h3><p>Ainda não tem cliente usando. A primeira implantação é montada e testada com você, e só entra na rotina depois de conferirmos que funciona no seu caso.</p></div>
+      <div class="gc rv"><h3>Sem fidelidade</h3><p>Sai quando quiser: basta avisar por escrito e pagar o mês seguinte.</p></div>
+      <div class="gc rv"><h3>Contas no seu nome</h3><p>Os serviços ficam em contas da sua empresa, criadas junto com você. Se sair, continuam suas.</p></div>
+      <div class="gc rv"><h3>Seu advogado revisa</h3><p>Antes de usar com cliente, ele confere o texto de contrato que a IA gera nos testes. A IA não substitui advogado e a NX1 não dá parecer jurídico.</p></div>
+      <div class="gc rv"><h3>Assinatura eletrônica, sem ICP-Brasil</h3><p>O sistema registra o que a pessoa informou, quando, o IP e qual texto. A validade depende do tipo de contrato e do que as partes aceitam. Algumas operações exigem certificado, e para elas não serve.</p></div>
+      <div class="gc rv"><h3>Suas senhas, só suas</h3><p>Você digita as senhas direto nas ferramentas; ninguém da NX1 vê. O rastreio de leitura é tratamento de dados, e entra na política de privacidade da sua empresa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONVERSA -->
+<section>
+  <div class="wrap">
+    <div class="sh rv"><span class="tag o">Primeiro passo</span><h2 class="h"><span class="w">Uma conversa,</span> <span class="c"><em>sem custo</em></span><span class="w"> e sem compromisso</span></h2></div>
+    <div class="demo rv">
+      <div>
+        <div class="over">Manda um oi</div>
+        <div class="num">Conte como você faz proposta hoje</div>
+        <p>Quem responde primeiro no WhatsApp é a <strong>assistente de IA da NX1</strong>, que chama o Alexandre quando precisa.</p>
+        <a class="btn" data-cta="demo" href="https://wa.me/551151283245">Abrir o WhatsApp agora</a>
+      </div>
+      <div class="side"><span class="dico"><i></i></span><div>proposta<br>+ assinatura</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="sh rv"><div class="over">Perguntas de sempre</div><h2 class="h"><span class="w">Antes de</span> <span class="c"><em>você perguntar</em></span></h2></div>
+    <div class="faq rv">
+      <details><summary>Já tem cliente usando?</summary><p>Ainda não. É uma solução nova. A primeira implantação é montada e testada com você, e o plano é só entrar na rotina depois de conferir que funciona no seu caso.</p></details>
+      <details><summary>A assinatura vale juridicamente?</summary><p>É uma assinatura eletrônica, sem certificado digital: o sistema registra o que a pessoa informou, quando, o IP e qual texto. A validade depende do tipo de contrato e do que as partes aceitam, e isso o seu advogado confirma: a NX1 não dá parecer jurídico. Algumas operações exigem certificado ou forma específica, e para elas este sistema não substitui.</p></details>
+      <details><summary>A IA escreve o contrato sozinha?</summary><p>No aceite, a IA redige o contrato com os dados da proposta e já abre a assinatura. Por isso, antes de você usar com cliente, o seu advogado revisa o texto que a IA gera nos testes, e a conferência de cada proposta a gente combina com você. A IA não substitui advogado.</p></details>
+      <details><summary>O cliente precisa criar conta para assinar?</summary><p>Pelo que a plataforma mostra, ele recebe um link individual e assina por ele, sem criar conta. A NX1 confirma isso na montagem, com um teste de ponta a ponta.</p></details>
+      <details><summary>Como funciona o rastreio de leitura?</summary><p>O link da proposta mostra a você quais seções o cliente abriu e leu. Isso é tratamento de dados, então entra na política de privacidade da sua empresa. A NX1 ajuda a escrever esse aviso.</p></details>
+      <details><summary>Tem fidelidade?</summary><p>Não. Você sai quando quiser: basta avisar por escrito e pagar o mês seguinte.</p></details>
+      <details><summary>Quanto custa?</summary><p>Depende do seu caso. Na conversa gratuita a gente entende como você trabalha e apresenta a proposta, mostrando, separado, o que é da NX1 e o que você paga às ferramentas.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap rv">
+    <div class="over">Dê o primeiro passo</div>
+    <h2 class="h"><span class="w">Quero meu “sim”</span><br><span class="c"><em>virando contrato</em></span></h2>
+    <p>E parar de deixar o cliente esfriar entre a proposta e a assinatura.</p>
+    <a class="btn big" data-cta="final" href="https://wa.me/551151283245">Quero minha conversa gratuita</a>
+    <p class="src">Telas, nomes e valores mostrados nesta página são exemplos ilustrativos. Assinatura eletrônica sem certificado ICP-Brasil: a validade depende do tipo de contrato, e o advogado do cliente confirma. A NX1 não dá parecer jurídico.</p>
+  </div>
+</section>
+</main>
 
 <footer>
   <div class="wrap">
-    <a href="/" class="brand" style="font-size:.95rem;gap:12px"><svg class="mark" style="width:30px;height:30px" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h17l9 9v25a2 2 0 01-2 2H12a2 2 0 01-2-2V8a2 2 0 012-2z" fill="#9A8FF2"/><path d="M17 27l5 5 10-11" stroke="#08111F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Proposta + Assinatura <small>proposta e contrato · NX1</small></span></a>
-    <div class="fc">
-      <img src="/img/99f4ca1fcd01.svg" alt="NX1 Marketing Digital">
-      <span>Alexandre Oliveira · 2026</span>
-      <span>NX1 MARKETING · CNPJ 69.241.159/0001-02</span>
-      <span>Condições combinadas por escrito antes de começar. <a href="/privacidade/">Política de privacidade</a></span>
-    </div>
+    <img loading="lazy" decoding="async" src="/img/99f4ca1fcd01.svg" alt="NX1 Marketing Digital®">
+    <div>NX1 Marketing Digital · CNPJ 69.241.159/0001-02 · <a href="https://nx1digital.com.br/privacidade/">Privacidade</a></div>
   </div>
 </footer>
-<a href="https://wa.me/551151283245?text=Ol%C3%A1%2C%20vi%20a%20p%C3%A1gina%20de%20proposta%20e%20assinatura%20e%20quero%20uma%20conversa." target="_blank" rel="noopener" class="float">Quero minha conversa gratuita</a>
-<style>.float{transition:opacity .25s,transform .25s,visibility .25s}.float.oculto{opacity:0;visibility:hidden;transform:translateY(130%)}</style>
-<script>/* botão flutuante só aparece quando o botão principal sai da tela (não cobre a 1ª tela no celular) */(function(){var f=document.querySelector('.float'),c=document.querySelector('.hero .ctas');if(!f||!c||!('IntersectionObserver' in window))return;f.classList.add('oculto');new IntersectionObserver(function(e){f.classList.toggle('oculto',e[0].isIntersecting)}).observe(c);})();</script>
+
+<div class="sticky"><a class="btn" data-cta="sticky" href="https://wa.me/551151283245">Quero minha conversa gratuita</a></div>
+
+<script>
+(function(){
+  var WA='551151283245';
+  var TXT={nav:'Oi! Vim pela página da Proposta + Assinatura e quero conversar.',hero:'Oi! Vim pela página da Proposta + Assinatura e quero a conversa gratuita.',sticky:'Oi! Vim pela página da Proposta + Assinatura e quero a conversa gratuita.',
+    demo:'Oi! Quero conversar sobre a Proposta + Assinatura.',conta:'Oi! Fiz a conta na página da Proposta + Assinatura e quero conversar.',final:'Oi! Quero a conversa gratuita sobre Proposta + Assinatura.'};
+  document.querySelectorAll('[data-cta]').forEach(function(a){
+    var k=a.getAttribute('data-cta');
+    a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(TXT[k]||TXT.hero);
+    a.target='_blank';a.rel='noopener';
+    a.setAttribute('data-ev',k); /* clique medido pelo site (GA4 clique_whatsapp + Pixel Contact), como nas outras landings */
+  });
+  /* vídeo: começa sozinho ao aparecer na tela; com som se o navegador deixar, senão mudo + botão "Toque para ouvir" */
+  var vd=document.getElementById('vd'),som=document.getElementById('som'),ouviu=false,visto=false;
+  function comSom(){ouviu=true;som.hidden=true;vd.muted=false;vd.play().catch(function(){})}
+  function tocar(){
+    if(ouviu){vd.muted=false;vd.play().catch(function(){});return}
+    vd.muted=false;
+    vd.play().then(function(){ouviu=true;som.hidden=true}).catch(function(){vd.muted=true;vd.play().catch(function(){});som.hidden=false});
+  }
+  som.addEventListener('click',function(){vd.currentTime=0;comSom()});
+  vd.addEventListener('volumechange',function(){if(!vd.muted){ouviu=true;som.hidden=true}});
+  vd.addEventListener('ended',function(){som.hidden=true});
+  if('IntersectionObserver' in window&&!navigator.webdriver){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){if(!visto){visto=true;vd.currentTime=0}tocar()}else{vd.pause()}
+    })},{threshold:.55}).observe(vd);
+  }
+  /* reveal */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(e){io.observe(e)})}
+  else rv.forEach(function(e){e.classList.add('in')});
+  setTimeout(function(){document.querySelectorAll('.hero .rv').forEach(function(e){e.classList.add('in')})},1200); /* o topo nunca fica escondido */
+  /* documento: leitura seção por seção, contrato, assinatura */
+  var secs=['s1','s2','s3'].map(function(i){return document.getElementById(i)}),s4=document.getElementById('s4'),s4t=document.getElementById('s4t'),sg=document.getElementById('sg');
+  function reset(){secs.forEach(function(s){s.classList.remove('on');s.querySelector('.st2').textContent='não lida'});s4.classList.remove('on');s4t.textContent='aguardando';sg.classList.remove('on')}
+  function tudo(){secs.forEach(function(s){s.classList.add('on');s.querySelector('.st2').textContent='lida'});s4.classList.add('on');s4t.textContent='gerado';sg.classList.add('on')}
+  var semMov=matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.webdriver||location.hash=='#print';
+  function ciclo(){
+    reset();
+    secs.forEach(function(s,i){setTimeout(function(){s.classList.add('on');s.querySelector('.st2').textContent='lida'},900+i*1100)});
+    setTimeout(function(){s4.classList.add('on');s4t.textContent='gerado'},900+3*1100);
+    setTimeout(function(){sg.classList.add('on')},900+4*1100);
+    setTimeout(ciclo,900+4*1100+5200);
+  }
+  if(semMov){tudo()}else{setTimeout(ciclo,500)}
+  /* calculadora */
+  function brl(n){return 'R$ '+Math.round(n).toLocaleString('pt-BR')}
+  var i1=document.getElementById('i1'),i2=document.getElementById('i2'),i3=document.getElementById('i3');
+  function calc(){
+    var p=+i1.value,h=+i2.value,v=Math.max(0,+i3.value||0);
+    document.getElementById('o1').textContent=p;
+    document.getElementById('o2').textContent=String(h).replace('.',',')+' h';
+    var hs=p*h;
+    document.getElementById('r1').textContent=String(Math.round(hs*10)/10).replace('.',',');
+    document.getElementById('r2').textContent=brl(hs*v);
+  }
+  [i1,i2,i3].forEach(function(e){e.addEventListener('input',calc)});calc();
+})();
+</script>
 </body>
 </html>
