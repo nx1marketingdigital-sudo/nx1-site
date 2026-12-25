@@ -70,6 +70,8 @@ h1{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.1;mar
 .sec h3{display:flex;align-items:center;gap:10px;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
 .sec h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .list{display:grid;gap:10px}
+.cat{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lit);margin:16px 0 8px}
+#s-sol+.cat{margin-top:0}
 .btn{display:grid;grid-template-columns:44px minmax(0,1fr) 16px;align-items:center;gap:13px;padding:12px 14px 12px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:background .25s ease,border-color .25s ease,transform .25s ease}
 .btn:hover,.btn:focus-visible{background:var(--card-h);border-color:rgba(226,192,117,.35);transform:translateY(-2px)}
 .btn .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(201,162,74,.12);color:var(--gold-lit);border:1px solid rgba(201,162,74,.22)}
@@ -151,15 +153,23 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
 
   <section class="sec entra" style="animation-delay:.38s" aria-labelledby="s-sol">
     <h3 id="s-sol">Soluções</h3>
+    <h4 class="cat">Vendas</h4>
     <div class="list">
-      <a class="btn" href="/atendimento-whatsapp/" data-int data-ev="links_atendimento_ia">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>
-        <span><b>Atendimento de IA no WhatsApp</b><small>Responde na hora, no tom da sua empresa, e passa para você o que é seu</small></span><span class="go">›</span>
+      <a class="btn" href="/flow-crm/" data-int data-ev="links_flow">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span>
+        <span><b>Flow CRM</b><small>Funil e atendimento por IA no WhatsApp</small></span><span class="go">›</span>
       </a>
-      <a class="btn" href="/cerebro-operacional/" data-int data-ev="links_cerebro">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a3 3 0 0 0-5 2.2 3 3 0 0 0-.9 5.2A3.2 3.2 0 0 0 7 17a2.8 2.8 0 0 0 5 1.6V5.6A2.8 2.8 0 0 0 9 4.5zM15 4.5a3 3 0 0 1 5 2.2 3 3 0 0 1 .9 5.2A3.2 3.2 0 0 1 17 17a2.8 2.8 0 0 1-5 1.6"/></svg></span>
-        <span><b>Cérebro Operacional™</b><small>Implantação de IA na rotina: o trabalho que se repete sai da sua mesa</small></span><span class="go">›</span>
+      <a class="btn" href="/live-coach/" data-int data-ev="links_coach">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+        <span><b>Live Coach</b><small>IA ao vivo na conversa de venda</small></span><span class="go">›</span>
       </a>
+      <a class="btn" href="/proposta-assinatura/" data-int data-ev="links_proposta">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8 17c1.5-2 2.5-2 3.5 0s2 2 4.5-1"/></svg></span>
+        <span><b>Proposta + Assinatura</b><small>Do briefing ao contrato, com assinatura pelo celular</small></span><span class="go">›</span>
+      </a>
+    </div>
+    <h4 class="cat">Marketing</h4>
+    <div class="list">
       <a class="btn" href="/marketing-para-clinicas/" data-int data-ev="links_marketing">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
         <span><b>Marketing para clínicas</b><small>Plano de 12 meses que você consegue auditar, com resultado a cada 3 meses</small></span><span class="go">›</span>
@@ -168,21 +178,26 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2.5 2.5L16 12"/></svg></span>
         <span><b>Automação de Redes Sociais</b><small>Posts na voz da sua marca, com a sua aprovação</small></span><span class="go">›</span>
       </a>
-      <a class="btn" href="/proposta-assinatura/" data-int data-ev="links_proposta">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8 17c1.5-2 2.5-2 3.5 0s2 2 4.5-1"/></svg></span>
-        <span><b>Proposta + Assinatura</b><small>Do briefing ao contrato, com assinatura pelo celular</small></span><span class="go">›</span>
+    </div>
+    <h4 class="cat">Atendimento</h4>
+    <div class="list">
+      <a class="btn" href="/atendimento-whatsapp/" data-int data-ev="links_atendimento_ia">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>
+        <span><b>Atendimento de IA no WhatsApp</b><small>Responde na hora, no tom da sua empresa, e passa para você o que é seu</small></span><span class="go">›</span>
       </a>
+    </div>
+    <h4 class="cat">Financeiro</h4>
+    <div class="list">
       <a class="btn" href="/finance-ai/" data-int data-ev="links_finance">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.3 0-2.4-.4-3-1.2M12 6v2M12 16v2"/></svg></span>
         <span><b>Finance AI</b><small>Financeiro com IA, você aprova</small></span><span class="go">›</span>
       </a>
-      <a class="btn" href="/flow-crm/" data-int data-ev="links_flow">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></span>
-        <span><b>Flow CRM</b><small>Funil e atendimento por IA no WhatsApp</small></span><span class="go">›</span>
-      </a>
-      <a class="btn" href="/live-coach/" data-int data-ev="links_coach">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-        <span><b>Live Coach</b><small>IA ao vivo na conversa de venda</small></span><span class="go">›</span>
+    </div>
+    <h4 class="cat">Gestão</h4>
+    <div class="list">
+      <a class="btn" href="/cerebro-operacional/" data-int data-ev="links_cerebro">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a3 3 0 0 0-5 2.2 3 3 0 0 0-.9 5.2A3.2 3.2 0 0 0 7 17a2.8 2.8 0 0 0 5 1.6V5.6A2.8 2.8 0 0 0 9 4.5zM15 4.5a3 3 0 0 1 5 2.2 3 3 0 0 1 .9 5.2A3.2 3.2 0 0 1 17 17a2.8 2.8 0 0 1-5 1.6"/></svg></span>
+        <span><b>Cérebro Operacional™</b><small>Implantação de IA na rotina: o trabalho que se repete sai da sua mesa</small></span><span class="go">›</span>
       </a>
     </div>
   </section>
@@ -201,6 +216,10 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
       <a class="btn case" href="/case-musicoterapia/" data-int data-ev="links_case_mt">
         <span class="ic"><img loading="lazy" decoding="async" src="/img/a4a39f59fcf5.webp" alt="" width="34" height="34"></span>
         <span><b>Musicoterapia</b><small>O Cérebro no dia a dia de um musicoterapeuta</small></span><span class="go">›</span>
+      </a>
+      <a class="btn case" href="/case-creuza-seja-a-luz/" data-int data-ev="links_case_creuza">
+        <span class="ic"><img src="data:image/png;base64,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" alt="" width="34" height="34"></span>
+        <span><b>Creuza Veríssimo</b><small>O marketing do Seja A Luz</small></span><span class="go">›</span>
       </a>
     </div>
   </section>
