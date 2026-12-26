@@ -131,6 +131,14 @@ h1 .pill{display:table;font-family:var(--body);letter-spacing:normal;line-height
 .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2A4680,var(--navy-950));border:1px solid rgba(226,192,117,.5);box-shadow:0 0 0 10px rgba(201,162,74,.06),0 0 70px rgba(201,162,74,.25);display:grid;place-items:center;text-align:center}
 .core b{font-family:var(--display);font-weight:400;font-size:clamp(1.05rem,2.2vw,1.45rem);line-height:1.05;color:#fff}
 .core small{display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-lit);margin-top:.35rem}
+.guia{position:absolute;left:-5%;top:-4%;width:150px;height:150px;pointer-events:none;z-index:3}
+.guia-balao{position:absolute;left:0;top:0;background:#fff;color:var(--navy-950);font-weight:700;font-size:.82rem;line-height:1.2;white-space:nowrap;padding:.6rem .85rem;border-radius:16px;box-shadow:0 12px 28px -14px rgba(0,0,0,.6)}
+.guia-balao::after{content:"";position:absolute;left:30px;top:100%;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.guia-robo{position:absolute;left:4px;top:46px;width:78px;height:88px;animation:guia 3.2s ease-in-out infinite}
+.guia-seta{position:absolute;left:88px;top:62px;width:56px;height:46px}
+@keyframes guia{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.guia-robo{animation:none}}
+@media(max-width:600px){.orbit.rv{margin-top:92px}.guia{left:0;top:-92px;height:92px}.guia-robo{top:6px;width:66px;height:74px}.guia-balao{left:76px;top:12px}.guia-balao::after{left:-8px;top:12px;border:8px solid transparent;border-right-color:#fff;border-left:0}.guia-seta{left:200px;top:36px}}
 .node{position:absolute;transform:translate(-50%,-50%);background:var(--gold);color:var(--navy-950);border-radius:999px;padding:.5rem .85rem;font-size:.78rem;font-weight:600;white-space:nowrap;box-shadow:0 10px 26px -12px rgba(0,0,0,.6);display:flex;align-items:center;gap:.45rem}
 .node i{width:8px;height:8px;border-radius:50%;background:var(--navy)}
 a.node{text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}a.node:hover,a.node:focus-visible{background:var(--gold-lit);transform:translate(-50%,-50%) scale(1.07);box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}a.node:focus-visible{outline:2px solid #fff;outline-offset:3px}

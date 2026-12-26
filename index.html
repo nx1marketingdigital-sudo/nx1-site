@@ -135,6 +135,14 @@ h1 .pill{display:table;font-family:var(--body);letter-spacing:normal;line-height
 .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2A4680,var(--navy-950));border:1px solid rgba(226,192,117,.5);box-shadow:0 0 0 10px rgba(201,162,74,.06),0 0 70px rgba(201,162,74,.25);display:grid;place-items:center;text-align:center}
 .core b{font-family:var(--display);font-weight:400;font-size:clamp(1.05rem,2.2vw,1.45rem);line-height:1.05;color:#fff}
 .core small{display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-lit);margin-top:.35rem}
+.guia{position:absolute;left:-5%;top:-4%;width:150px;height:150px;pointer-events:none;z-index:3}
+.guia-balao{position:absolute;left:0;top:0;background:#fff;color:var(--navy-950);font-weight:700;font-size:.82rem;line-height:1.2;white-space:nowrap;padding:.6rem .85rem;border-radius:16px;box-shadow:0 12px 28px -14px rgba(0,0,0,.6)}
+.guia-balao::after{content:"";position:absolute;left:30px;top:100%;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
+.guia-robo{position:absolute;left:4px;top:46px;width:78px;height:88px;animation:guia 3.2s ease-in-out infinite}
+.guia-seta{position:absolute;left:88px;top:62px;width:56px;height:46px}
+@keyframes guia{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.guia-robo{animation:none}}
+@media(max-width:600px){.orbit.rv{margin-top:92px}.guia{left:0;top:-92px;height:92px}.guia-robo{top:6px;width:66px;height:74px}.guia-balao{left:76px;top:12px}.guia-balao::after{left:-8px;top:12px;border:8px solid transparent;border-right-color:#fff;border-left:0}.guia-seta{left:200px;top:36px}}
 .node{position:absolute;transform:translate(-50%,-50%);background:var(--gold);color:var(--navy-950);border-radius:999px;padding:.5rem .85rem;font-size:.78rem;font-weight:600;white-space:nowrap;box-shadow:0 10px 26px -12px rgba(0,0,0,.6);display:flex;align-items:center;gap:.45rem}
 .node i{width:8px;height:8px;border-radius:50%;background:var(--navy)}
 a.node{text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}a.node:hover,a.node:focus-visible{background:var(--gold-lit);transform:translate(-50%,-50%) scale(1.07);box-shadow:0 14px 30px -10px rgba(0,0,0,.7)}a.node:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -452,6 +460,49 @@ document.addEventListener('submit',function(e){if(e.target&&e.target.id==='leadF
           <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.12)" stroke-width=".25"/>
           <g class="spin"><circle cx="50" cy="4" r=".9" fill="#E2C075"/><circle cx="96" cy="50" r=".7" fill="#E2C075"/><circle cx="17" cy="82" r=".6" fill="#E2C075"/></g>
         </svg>
+        <div class="guia"><span class="guia-balao">Escolha uma solução</span><svg class="guia-robo" viewBox="0 0 240 270" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="avW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e6edf9"/><stop offset="1" stop-color="#b7c6e2"/></linearGradient>
+    <linearGradient id="avV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16244a"/><stop offset="1" stop-color="#02050d"/></linearGradient>
+    <linearGradient id="avO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC24A"/><stop offset="1" stop-color="#FF5E1A"/></linearGradient>
+    <radialGradient id="avC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e0f6ff"/><stop offset=".45" stop-color="#38bdf8"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient>
+    <radialGradient id="avS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1e90ff" stop-opacity=".55"/><stop offset="1" stop-color="#1e90ff" stop-opacity="0"/></radialGradient>
+    <filter id="avG" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <ellipse cx="120" cy="262" rx="70" ry="7" fill="url(#avS)"/>
+  <g class="av-body">
+    <line x1="120" y1="40" x2="120" y2="20" stroke="#c3d0e8" stroke-width="5" stroke-linecap="round"/>
+    <circle class="av-ant" cx="120" cy="15" r="8" fill="url(#avO)" filter="url(#avG)"/>
+    <rect x="38" y="170" width="26" height="62" rx="13" fill="url(#avW)"/>
+    <rect x="62" y="158" width="116" height="92" rx="42" fill="url(#avW)"/>
+    <path d="M78 176 Q120 164 162 176" stroke="#fff" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="120" cy="204" r="19" fill="#0b1630"/>
+    <circle class="av-core" cx="120" cy="204" r="13" fill="url(#avC)" filter="url(#avG)"/>
+    <rect x="104" y="148" width="32" height="14" rx="6" fill="#9fb0cc"/>
+    <g class="av-wave">
+      <rect x="176" y="112" width="26" height="66" rx="13" fill="url(#avW)"/>
+      <circle cx="189" cy="106" r="16" fill="url(#avW)"/>
+      <circle cx="189" cy="106" r="16" fill="none" stroke="#b7c6e2" stroke-width="1.5"/>
+    </g>
+    <rect x="48" y="36" width="144" height="116" rx="50" fill="url(#avW)"/>
+    <path d="M70 56 Q92 42 122 42" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+    <path d="M44 92 C40 22 200 22 196 92" stroke="url(#avO)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <rect x="30" y="74" width="26" height="40" rx="12" fill="url(#avO)"/>
+    <rect x="184" y="74" width="26" height="40" rx="12" fill="url(#avO)"/>
+    <path d="M197 110 Q196 138 160 140" stroke="url(#avO)" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="156" cy="140" r="7" fill="url(#avO)"/>
+    <rect x="64" y="60" width="112" height="72" rx="32" fill="url(#avV)"/>
+    <rect x="64" y="60" width="112" height="72" rx="32" fill="none" stroke="#38bdf8" stroke-opacity=".35" stroke-width="2"/>
+    <path d="M80 72 Q96 64 116 64" stroke="#fff" stroke-opacity=".18" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g class="av-eyes" filter="url(#avG)">
+      <rect x="92" y="80" width="15" height="22" rx="7.5" fill="#7dd3fc"/>
+      <rect x="133" y="80" width="15" height="22" rx="7.5" fill="#7dd3fc"/>
+    </g>
+    <path d="M104 112 Q120 124 136 112" stroke="#7dd3fc" stroke-width="4.5" fill="none" stroke-linecap="round" filter="url(#avG)"/>
+    <circle cx="84" cy="114" r="5" fill="#FF8A3D" opacity=".55"/>
+    <circle cx="156" cy="114" r="5" fill="#FF8A3D" opacity=".55"/>
+  </g>
+</svg><svg class="guia-seta" viewBox="0 0 60 50" aria-hidden="true"><path d="M4 6C26 6 44 18 50 40M39 34l11 8 5-13" fill="none" stroke="#E2C075" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="core"><img loading="lazy" decoding="async" src="/img/7dbae48f45da.svg" alt="" style="width:62%;height:auto;display:block"></div>
         <a class="node" style="left:50%;top:13%" href="atendimento-whatsapp/"><i></i>Atendimento de IA</a>
         <a class="node" style="left:77%;top:25%" href="flow-crm/"><i></i>Flow CRM</a>
