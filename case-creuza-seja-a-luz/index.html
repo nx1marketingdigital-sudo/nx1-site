@@ -250,7 +250,7 @@ a.node{text-decoration:none;transition:transform .2s,background .2s,box-shadow .
 .limits svg{width:20px;height:20px;color:var(--gold);margin-top:3px}
 
 /* formulário → WhatsApp */
-.lead{background:var(--navy);color:#fff;border-radius:30px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative;overflow:hidden}
+.lead{background:var(--navy);color:#fff;border-radius:30px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;position:relative;isolation:isolate;overflow:hidden}
 .lead::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(226,192,117,.18);box-shadow:0 0 0 40px rgba(226,192,117,.04),0 0 0 80px rgba(226,192,117,.03)}
 @media(max-width:920px){.lead{grid-template-columns:1fr}}
 .lead h2{color:#fff}
