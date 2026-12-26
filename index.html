@@ -96,11 +96,11 @@ nav .btn{padding:.72rem 1.15rem;font-size:.86rem}
 /* menu Soluções */
 .dd{position:relative}
 .dd-b{display:inline-flex;align-items:center;gap:.35rem;background:none;border:0;color:#C9D3E6;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;padding:.4rem 0}
-.dd-b:hover,.dd:focus-within .dd-b{color:#fff}
+@media(hover:hover) and (pointer:fine){.dd-b:hover,.dd:focus-within .dd-b{color:#fff}}
 .dd-b svg{width:12px;height:12px;transition:transform .2s}
-.dd:hover .dd-b svg,.dd:focus-within .dd-b svg{transform:rotate(180deg)}
+@media(hover:hover) and (pointer:fine){.dd:hover .dd-b svg,.dd:focus-within .dd-b svg{transform:rotate(180deg)}}
 .dd-m{position:absolute;left:-12rem;top:100%;display:grid;grid-template-columns:repeat(3,282px);gap:.3rem;padding:.7rem;max-width:calc(100vw - 2rem);max-height:calc(100vh - 100px);overflow-y:auto;background:var(--navy-900);border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 24px 48px -16px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s}
-.dd:hover .dd-m,.dd:focus-within .dd-m{opacity:1;visibility:visible;transform:none}
+@media(hover:hover) and (pointer:fine){.dd:hover .dd-m,.dd:focus-within .dd-m{opacity:1;visibility:visible;transform:none}}
 .dd.open .dd-m{opacity:1;visibility:visible;transform:none}
 .dd.shut .dd-m{opacity:0!important;visibility:hidden!important}
 .dd.open .dd-b svg{transform:rotate(180deg)}.dd.shut .dd-b svg{transform:none!important}
