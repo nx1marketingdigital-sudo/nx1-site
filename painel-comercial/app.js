@@ -54,6 +54,8 @@ const ICONES = {
   acessos: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
   equipe: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
   sair: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9',
+  desempenho: 'M3 3v18h18 M7 14l4-4 4 4 5-6',
+  pendencias: 'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
 };
 function icone(nome) {
   const ns = 'http://www.w3.org/2000/svg';
@@ -67,7 +69,9 @@ function icone(nome) {
 
 // Telas do menu. Só aparece o que o servidor liberou para o perfil (est.permissoes).
 const TELAS = [
-  { chave: 'resumo', rotulo: 'Resumo', abrir: () => telaResumo() },
+  { chave: 'desempenho', rotulo: 'Desempenho', abrir: () => telaDesempenho() },
+  { chave: 'pendencias', rotulo: 'Pendências', abrir: () => telaPendencias() },
+  { chave: 'resumo', rotulo: 'Resumo comercial', abrir: () => telaResumo() },
   { chave: 'contatos', rotulo: 'Em conversa', abrir: () => telaLista() },
   { chave: 'acessos', rotulo: 'Acessos', abrir: () => telaAcessos() },
   { chave: 'equipe', rotulo: 'Equipe', abrir: () => telaEquipe() },
@@ -239,6 +243,193 @@ function perfilIg(txt) {
 }
 function linkSeguro(url) { return /^https?:\/\//i.test(String(url || '')) ? url : null; }
 function carregandoNoPainel(ativa) { painel(ativa, h('p', { class: 'suave', text: 'Carregando…' })); }
+
+// ---------- Operação NX1 (só administrador): fotografias lidas do banco ----------
+let ESCONDIDO = true; // começa sempre escondido, como na Operação: dinheiro e percentuais viram bolinhas
+const ACHA = /R\$\s?\d(?:[\d.,]*\d)?(?:\s?mil\b)?|\d(?:[\d.,]*\d)?\s?%/g;
+function mk(t) { return ESCONDIDO ? String(t).replace(ACHA, (m) => (m.startsWith('R$') ? 'R$ •••••' : '•• %')) : String(t); }
+const nf = new Intl.NumberFormat('pt-BR');
+const brl = (v) => 'R$ ' + nf.format(Math.round(v));
+const pct = (v) => new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 }).format(v);
+const dm = (iso) => { const p = String(iso || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] : 'sem data'; };
+const CORES = ['#162947', '#2BB3A3', '#5C7FB8', '#8FD6CC', '#C9A24B', '#7A869A', '#3E5C8A', '#B7C3D6'];
+const COR_FAROL = { verde: '#178A5F', amarelo: '#A9700B', vermelho: '#C8373D' };
+
+function olho(redesenhar) {
+  const b = h('button', { type: 'button', class: 'nx-olho' + (ESCONDIDO ? '' : ' aberto'), 'aria-pressed': String(!ESCONDIDO),
+    text: ESCONDIDO ? 'Mostrar valores' : 'Ocultar valores' });
+  b.addEventListener('click', () => { ESCONDIDO = !ESCONDIDO; redesenhar(); });
+  return b;
+}
+function explica(txt) {
+  return txt ? h('details', { class: 'nx-expl' }, h('summary', { text: 'Por quê?' }), h('p', { text: mk(txt) })) : null;
+}
+function pilula(txt, cls) { return h('span', { class: 'selo ' + cls, text: txt }); }
+async function fotos(chaves) {
+  const r = await rpc('pc_admin_foto', { p_chaves: chaves });
+  const f = {}; for (const c of chaves) f[c] = r && r[c] ? r[c].dados : null;
+  return { f, r };
+}
+function dataFoto(r, chave) { return r && r[chave] && r[chave].fonte_em ? dataHora(r[chave].fonte_em) : 'sem data'; }
+function falta(f, chaves) { return chaves.filter((c) => !f[c]); }
+function semFoto(ativa, nomes) {
+  painel(ativa, cab(ativa === 'desempenho' ? 'Desempenho' : 'Pendências', null),
+    h('section', { class: 'nx-card' }, h('p', { text: 'Ainda não há fotografia de: ' + nomes.join(', ') + '. A rotina que gera os números precisa rodar.' })));
+}
+function barraEmpilhada(partes) {
+  const total = partes.reduce((s, p) => s + p.valor, 0) || 1;
+  const caixa = h('div', { class: 'nx-stack', role: 'img', 'aria-label': 'Divisão: ' + partes.map((p) => mk(p.rotulo + ' ' + pct(p.valor / total))).join('; ') });
+  partes.forEach((p, i) => { const d = h('div'); d.style.width = (p.valor / total * 100) + '%'; d.style.background = CORES[i % CORES.length]; caixa.append(d); });
+  return caixa;
+}
+function valorInd(i) {
+  if (i.unidade === 'brl') return brl(i.hoje);
+  if (i.unidade === 'nota') return String(i.hoje).replace('.', ',');
+  return String(i.hoje);
+}
+function metaInd(i) {
+  if (i.meta == null) return 'sem meta fixa';
+  return 'meta ' + (i.unidade === 'brl' ? brl(i.meta) : String(i.meta).replace('.', ','));
+}
+function cartaoIndicador(i) {
+  const tem = i.meta != null && Number(i.meta) > 0 && i.sentido === 'maior';
+  const ok = i.sentido === 'menor' ? Number(i.hoje) <= Number(i.meta) : (i.meta == null ? true : Number(i.hoje) >= Number(i.meta));
+  const ratio = tem ? Math.min(1, Number(i.hoje) / Number(i.meta)) : null;
+  let prog = null;
+  if (ratio != null) { const t = h('div', { class: 'nx-prog', role: 'img', 'aria-label': 'Progresso até a meta' }); const b = h('i'); b.style.width = Math.max(2, ratio * 100) + '%'; t.append(b); prog = t; }
+  return h('div', { class: 'nx-kpi' },
+    h('span', { class: 'rot', text: i.rotulo }),
+    h('span', { class: 'num' + (i.meta != null && !ok ? ' ruim' : ''), text: mk(valorInd(i)) }),
+    h('span', { class: 'rot', text: mk(metaInd(i)) }), prog,
+    h('span', { class: 'nota', text: mk(i.nota || '') }), explica(i.explica));
+}
+function graficoConversas(linhas) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const W = 560, H = 190, mb = 26, mt = 12; const max = Math.max(1, ...linhas.map((l) => Number(l.conversas)));
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Conversas iniciadas por semana: ' + linhas.map((l) => dm(l.semana) + ' ' + l.conversas).join(', '));
+  const bw = W / linhas.length;
+  linhas.forEach((l, i) => {
+    const v = Number(l.conversas); const alt = (H - mb - mt) * (v / max);
+    const r = document.createElementNS(ns, 'rect');
+    r.setAttribute('x', String(i * bw + bw * 0.15)); r.setAttribute('width', String(bw * 0.7));
+    r.setAttribute('y', String(H - mb - alt)); r.setAttribute('height', String(Math.max(v ? alt : 2, 2))); r.setAttribute('rx', '4');
+    r.setAttribute('fill', v ? '#2BB3A3' : '#E1E7F0');
+    const t = document.createElementNS(ns, 'title'); t.textContent = 'Semana de ' + dm(l.semana) + ': ' + v; r.append(t); svg.append(r);
+    if (v) { const x = document.createElementNS(ns, 'text'); x.setAttribute('x', String(i * bw + bw / 2)); x.setAttribute('y', String(H - mb - alt - 4)); x.setAttribute('text-anchor', 'middle'); x.setAttribute('font-size', '11'); x.setAttribute('fill', '#162947'); x.textContent = String(v); svg.append(x); }
+    if (i % 4 === 0 || i === linhas.length - 1) { const x = document.createElementNS(ns, 'text'); x.setAttribute('x', String(i * bw + bw / 2)); x.setAttribute('y', String(H - 8)); x.setAttribute('text-anchor', 'middle'); x.setAttribute('font-size', '10.5'); x.setAttribute('fill', '#68758C'); x.textContent = dm(l.semana); svg.append(x); }
+  });
+  return h('div', { class: 'nx-chart' }, svg);
+}
+
+async function telaDesempenho() {
+  carregandoNoPainel('desempenho');
+  const CH = ['indicadores', 'receita', 'clinica', 'conversas'];
+  let f, r;
+  try { ({ f, r } = await fotos(CH)); } catch (e) { return trataErro(e, telaDesempenho); }
+  const ausentes = falta(f, CH);
+  if (ausentes.length) return semFoto('desempenho', ausentes);
+  const redesenhar = () => telaDesempenhoCom(f, r);
+  redesenhar();
+}
+function telaDesempenhoCom(f, r) {
+  const redesenhar = () => telaDesempenhoCom(f, r);
+  const rec = f.receita; const tot = rec.reduce((s, x) => s + Number(x.mrr), 0);
+  const porDec = {}; rec.forEach((x) => { porDec[x.decisora] = (porDec[x.decisora] || 0) + Number(x.mrr); });
+  const decs = Object.keys(porDec).map((d) => ({ decisora: d, mrr: porDec[d], share: porDec[d] / tot })).sort((a, b) => b.mrr - a.mrr);
+  const maior = decs[0]; const contratoMaior = rec.filter((x) => x.decisora === maior.decisora).sort((a, b) => b.mrr - a.mrr)[0];
+  const mrrInd = f.indicadores.find((x) => x.id === 'mrr');
+  const falt = mrrInd ? Number(mrrInd.meta) - Number(mrrInd.hoje) : null;
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  const dias = Math.max(0, Math.round((new Date(2027, 2, 31) - hoje) / 86400000));
+  const fechados = f.clinica.filter((m) => m.fechado).sort((a, b) => (a.mes < b.mes ? -1 : 1));
+  const cl = fechados[fechados.length - 1]; const vc = cl ? Number(cl.valor) : 0; const total = tot + vc;
+  const ult = f.conversas[f.conversas.length - 1];
+
+  const takeaway = h('p', { class: 'nx-sub' },
+    'A maior decisora, ' + maior.decisora + ', é ', h('b', { text: mk(pct(maior.share)) }), ' do MRR e está em ' + (contratoMaior.farol || 'sem cor') + '. ',
+    falt != null ? ['Faltam ', h('b', { text: mk(brl(falt)) }), ' para a meta de MRR e '] : 'Faltam ', h('b', { text: dias + ' dias' }), ' para o prazo, 31/03/2027.');
+
+  const legReceita = rec.map((x, i) => h('div', { class: 'nx-leg' },
+    h('span', { class: 'sw' }), h('span', { class: 'nm', text: x.contrato + ' · ' + x.decisora }),
+    h('span', { class: 'ponto', title: 'Farol: ' + x.farol }), h('span', { class: 'v', text: mk(brl(x.mrr) + ' · ' + pct(x.mrr / tot)) })));
+  legReceita.forEach((el, i) => { el.querySelector('.sw').style.background = CORES[i % CORES.length]; el.querySelector('.ponto').style.background = COR_FAROL[rec[i].farol] || '#7A869A'; });
+  const explReceita = rec.map((x) => explica(x.explica) && h('div', { class: 'nx-sub2' }, h('strong', { text: x.contrato }), explica(x.explica)));
+
+  const ind = (g) => f.indicadores.filter((x) => x.grupo === g);
+  painel('desempenho',
+    h('header', {}, olho(redesenhar), h('h1', { class: 'nx-h1', text: 'Desempenho' }), takeaway,
+      h('p', { class: 'nx-asof', text: 'Fotografia do banco: indicadores e receita de ' + dataFoto(r, 'indicadores') + '; clínica de ' + dataFoto(r, 'clinica') + '; conversas de ' + dataFoto(r, 'conversas') + '. Número mais antigo traz a própria data.' })),
+    h('h2', { class: 'nx-sec', text: 'Meta até 31/03/2027' }),
+    h('div', { class: 'nx-kpis' }, ind('meta').map(cartaoIndicador)),
+    h('div', { class: 'nx-grid' },
+      h('section', { class: 'nx-card' }, h('h2', { text: 'Receita recorrente por contrato' }),
+        h('p', { class: 'aviso-pequeno', text: mk('MRR contratado. Duas decisoras somam ' + pct(decs.slice(0, 2).reduce((s, d) => s + d.share, 0)) + ' da receita.') }),
+        barraEmpilhada(rec.map((x) => ({ rotulo: x.contrato, valor: Number(x.mrr) }))), h('div', { class: 'nx-legs' }, legReceita),
+        h('div', { class: 'nx-conc' }, decs.map((d) => h('div', {}, h('span', { class: 'rot', text: d.decisora }), h('strong', { text: mk(brl(d.mrr) + ' · ' + pct(d.share)) })))),
+        explReceita),
+      h('section', { class: 'nx-card' }, h('h2', { text: 'Conversas iniciadas por semana' }),
+        h('p', { class: 'aviso-pequeno', text: 'Lead que respondeu, por semana. Última semana medida: ' + dm(ult.semana) + ' (dado de ' + dataFoto(r, 'conversas') + '). Prospecção ativa parada desde 01/12.' }),
+        graficoConversas(f.conversas))),
+    h('h2', { class: 'nx-sec', text: 'Renda total: NX1 + clínica' }),
+    h('div', { class: 'nx-grid' },
+      h('section', { class: 'nx-card' }, h('h2', { text: 'Renda do mês de referência' }),
+        h('p', { class: 'aviso-pequeno', text: 'MRR contratado da NX1 somado ao último mês fechado da musicoterapia (CMA e Núcleo).' }),
+        barraEmpilhada([{ rotulo: 'NX1', valor: tot }, { rotulo: 'Clínica', valor: vc }]),
+        h('div', { class: 'nx-legs' },
+          h('div', { class: 'nx-leg' }, h('span', { class: 'nm', text: 'NX1 · MRR contratado' }), h('span', { class: 'v', text: mk(brl(tot) + ' · ' + pct(tot / total)) })),
+          h('div', { class: 'nx-leg' }, h('span', { class: 'nm', text: 'Clínica · ' + (cl ? cl.periodo : 'sem mês fechado') }), h('span', { class: 'v', text: mk(brl(vc) + ' · ' + pct(vc / total)) })),
+          h('div', { class: 'nx-leg' }, h('strong', { class: 'nm', text: 'Total' }), h('strong', { class: 'v', text: mk(brl(total)) })))),
+      h('section', { class: 'nx-card' }, h('h2', { text: 'Musicoterapia (CMA + Núcleo)' }),
+        h('p', { class: 'aviso-pequeno', text: 'Conta feita sobre os registros próprios de atendimento e recibos. Dado de ' + dataFoto(r, 'clinica') + '.' }),
+        f.clinica.map((m) => h('div', { class: 'nx-sub2' }, h('strong', { text: m.periodo }),
+          h('p', { text: mk(m.horarios_pagos + ' horários pagos · ' + String(m.horas).replace('.', ',') + ' h · ' + brl(m.valor)) }),
+          h('p', { class: 'aviso-pequeno', text: mk(m.situacao) }), explica(m.explica))))),
+    h('h2', { class: 'nx-sec', text: 'Saúde da operação' }),
+    h('div', { class: 'nx-kpis' }, ind('operacao').map(cartaoIndicador)),
+    h('p', { class: 'aviso-pequeno', text: 'Ainda não estão aqui, e seguem na Operação no claude.ai: formulários do site, visitas e buscas do Google, Pixel. Entram na etapa seguinte.' }));
+}
+
+async function telaPendencias() {
+  carregandoNoPainel('pendencias');
+  const CH = ['bloqueios', 'decisoes', 'oportunidades'];
+  let f, r;
+  try { ({ f, r } = await fotos(CH)); } catch (e) { return trataErro(e, telaPendencias); }
+  const ausentes = falta(f, CH);
+  if (ausentes.length) return semFoto('pendencias', ausentes);
+  telaPendenciasCom(f, r);
+}
+const SEV = { vermelho: 'ruim', amarelo: 'aviso' };
+const SIT = { travada: 'ruim', 'em risco': 'aviso', pronta: 'bom', 'em andamento': 'vazio' };
+function telaPendenciasCom(f, r) {
+  const redesenhar = () => telaPendenciasCom(f, r);
+  const blq = f.bloqueios.slice().sort((a, b) => (a.sev === b.sev ? a.n - b.n : a.sev === 'vermelho' ? -1 : 1));
+  const cBloq = blq.map((b) => h('div', { class: 'nx-item-card' },
+    h('div', { class: 'cab' }, pilula(b.sev === 'vermelho' ? 'Vermelho' : 'Amarelo', SEV[b.sev] || 'vazio'), h('span', { class: 'aviso-pequeno', text: b.frente })),
+    h('strong', { text: b.bloqueio }),
+    h('p', { class: 'aviso-pequeno', text: 'Com ' + b.responsavel + ' · ' + (b.prazo ? 'prazo ' + dm(b.prazo) : 'sem prazo') + ' · ' + b.idade_dias + ' dia(s)' }),
+    h('p', { text: mk(b.atual) }), explica(b.explica)));
+  const cDec = f.decisoes.map((d) => h('div', { class: 'nx-item-card' },
+    h('div', { class: 'cab' }, pilula('Aberta há ' + d.idade_dias + ' dia(s)', d.idade_dias > 30 ? 'ruim' : 'vazio'), h('span', { class: 'aviso-pequeno', text: d.prazo ? 'prazo ' + dm(d.prazo) : 'sem prazo' })),
+    h('strong', { text: d.decisao }),
+    h('p', {}, h('strong', { text: 'Recomendação: ' }), mk(d.recomendacao)),
+    h('p', { text: mk(d.atual) }), explica(d.explica)));
+  const cOp = f.oportunidades.map((o) => h('div', { class: 'nx-item-card' },
+    h('div', { class: 'cab' }, pilula(o.situacao, SIT[o.situacao] || 'vazio'), h('span', { class: 'aviso-pequeno', text: o.cliente + ' · ' + o.etapa })),
+    h('strong', { text: o.oportunidade }),
+    o.valor_mes != null ? h('p', { class: 'aviso-pequeno', text: mk(brl(o.valor_mes) + ' por mês') }) : null,
+    h('p', {}, h('strong', { text: 'Condição: ' }), mk(o.condicao)),
+    h('p', {}, h('strong', { text: 'Próximo passo: ' }), mk(o.proximo_passo)),
+    h('p', { text: mk(o.atual) }), explica(o.explica)));
+  painel('pendencias',
+    h('header', {}, olho(redesenhar), h('h1', { class: 'nx-h1', text: 'Pendências' }),
+      h('p', { class: 'nx-sub', text: blq.filter((b) => b.sev === 'vermelho').length + ' bloqueio(s) em vermelho, ' + f.decisoes.length + ' decisão(ões) esperando você.' }),
+      h('p', { class: 'nx-asof', text: 'Fotografia: bloqueios e decisões de ' + dataFoto(r, 'bloqueios') + '; possibilidades de ' + dataFoto(r, 'oportunidades') + '.' })),
+    h('h2', { class: 'nx-sec', text: 'Bloqueios abertos' }), h('div', { class: 'nx-itens' }, cBloq),
+    h('h2', { class: 'nx-sec', text: 'Decisões esperando o Alexandre' }), h('div', { class: 'nx-itens' }, cDec),
+    h('h2', { class: 'nx-sec', text: 'Possibilidades na jornada' }), h('div', { class: 'nx-itens' }, cOp));
+}
 
 // ---------- Resumo ----------
 async function telaResumo() {
