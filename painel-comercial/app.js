@@ -45,6 +45,58 @@ function h(tag, props, ...filhos) {
   return el;
 }
 
+
+function modo(nome) { document.body.className = nome; }
+
+const ICONES = {
+  resumo: 'M3 3h7v9H3z M14 3h7v5h-7z M14 12h7v9h-7z M3 16h7v5H3z',
+  contatos: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  acessos: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+  equipe: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
+  sair: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9',
+};
+function icone(nome) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(ns, 'svg');
+  for (const [k, v] of Object.entries({ viewBox: '0 0 24 24', width: '20', height: '20', fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true' })) s.setAttribute(k, v);
+  const p = document.createElementNS(ns, 'path');
+  p.setAttribute('d', ICONES[nome] || '');
+  s.append(p);
+  return s;
+}
+
+// Telas do menu. Só aparece o que o servidor liberou para o perfil (est.permissoes).
+const TELAS = [
+  { chave: 'resumo', rotulo: 'Resumo', abrir: () => telaResumo() },
+  { chave: 'contatos', rotulo: 'Em conversa', abrir: () => telaLista() },
+  { chave: 'acessos', rotulo: 'Acessos', abrir: () => telaAcessos() },
+  { chave: 'equipe', rotulo: 'Equipe', abrir: () => telaEquipe() },
+];
+let EST = null;
+function pode(chave) { return !!(EST && EST.permissoes && EST.permissoes.includes(chave)); }
+
+// Moldura do painel: menu azul à esquerda e o conteúdo ao lado.
+function painel(ativa, ...conteudo) {
+  modo('painel');
+  const menu = h('nav', { class: 'nx-menu', 'aria-label': 'Menu do painel' },
+    TELAS.filter((t) => pode(t.chave)).map((t) => h('button', {
+      type: 'button', class: 'nx-item', 'aria-current': t.chave === ativa ? 'page' : null, onclick: t.abrir,
+    }, icone(t.chave), h('span', { text: t.rotulo }))));
+  const lateral = h('aside', { class: 'nx-side' },
+    h('img', { class: 'logo', src: 'logo.svg', alt: 'NX1 Marketing Digital' }), menu,
+    h('div', { class: 'nx-pe' },
+      h('div', { class: 'quem' }, h('strong', { text: (EST && EST.nome) || '' }), EST && EST.perfil === 'admin' ? 'Administrador' : 'Equipe comercial'),
+      h('button', { type: 'button', class: 'nx-item', onclick: sair }, icone('sair'), h('span', { text: 'Sair' }))));
+  const principal = h('main', { class: 'nx-main', id: 'principal' }, ...conteudo);
+  raiz.replaceChildren(h('div', { class: 'nx' }, lateral, principal));
+  const t = principal.querySelector('h1');
+  if (t) foco(t);
+}
+
+function cab(titulo, sub) {
+  return h('header', {}, h('h1', { class: 'nx-h1', text: titulo }), sub ? h('p', { class: 'nx-sub', text: sub }) : null);
+}
+
 function logo() {
   return h('img', { class: 'logo', src: 'logo.svg', alt: 'NX1 Marketing Digital' });
 }
@@ -55,14 +107,9 @@ function cartao(classe, ...filhos) {
 
 function foco(el) { if (el) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } }
 
-function cabecalho(nome) {
-  return h('header', { class: 'topo' },
-    h('div', {}, h('strong', { text: 'Painel Comercial NX1' }), h('div', { class: 'quem', text: nome ? 'Olá, ' + nome : '' })),
-    h('button', { type: 'button', class: 'sair', text: 'Sair', onclick: sair }));
-}
-
 async function sair() {
   await sb.auth.signOut();
+  EST = null;
   telaLogin();
 }
 
@@ -79,14 +126,14 @@ async function rpc(nome, args) {
 function sessaoVenceu(e) { return e && (e.status === 401 || e.code === 'PGRST301' || e.code === 'PGRST303'); }
 
 async function trataErro(e, tentarDeNovo) {
-  if (sessaoVenceu(e)) { await sb.auth.signOut(); return telaLogin('Sua sessão venceu. Entre de novo.'); }
-  const titulo = h('h1', { text: 'Não deu certo' });
+  if (sessaoVenceu(e)) { await sb.auth.signOut(); EST = null; return telaLogin('Sua sessão venceu. Entre de novo.'); }
+  const titulo = h('h1', { class: 'nx-h1', text: 'Não deu certo' });
   const msg = e && e.code === '42501' ? 'Você não tem acesso a isto.' : 'Não foi possível carregar agora. Confira a internet e tente de novo.';
-  raiz.replaceChildren(logo(), cartao('estreito', titulo, h('p', { class: 'suave', text: msg }),
-    h('div', { class: 'acoes' },
-      tentarDeNovo ? h('button', { type: 'button', text: 'Tentar de novo', onclick: tentarDeNovo }) : null,
-      h('button', { type: 'button', class: 'claro', text: 'Sair', onclick: sair }))));
-  foco(titulo);
+  const botoes = h('div', { class: 'acoes' }, tentarDeNovo ? h('button', { type: 'button', text: 'Tentar de novo', onclick: tentarDeNovo }) : null,
+    EST ? null : h('button', { type: 'button', class: 'claro', text: 'Sair', onclick: sair }));
+  if (EST) { painel(null, h('header', {}, titulo), h('section', { class: 'nx-card' }, h('p', { class: 'suave', text: msg }), botoes)); return; }
+  modo('entrada');
+  raiz.replaceChildren(logo(), cartao('estreito', h('h1', { text: 'Não deu certo' }), h('p', { class: 'suave', text: msg }), botoes));
 }
 
 // ---------- Entrada ----------
@@ -116,7 +163,7 @@ function telaLogin(aviso) {
     msg.textContent = 'Se esse e-mail tiver acesso, o link chega em instantes. Olhe também o spam.';
     esqueci.disabled = false;
   });
-  raiz.replaceChildren(logo(), form, h('footer', { text: 'Painel interno · acesso restrito' }));
+  modo('entrada'); raiz.replaceChildren(logo(), form, h('footer', { text: 'Painel interno · acesso restrito' }));
   foco(titulo);
 }
 
@@ -139,13 +186,13 @@ function telaSenha() {
     PRECISA_SENHA = false;
     iniciar();
   });
-  raiz.replaceChildren(logo(), form);
+  modo('entrada'); raiz.replaceChildren(logo(), form);
   foco(titulo);
 }
 
 function telaSemAcesso() {
   const titulo = h('h1', { text: 'Conta ainda não liberada' });
-  raiz.replaceChildren(logo(), cartao('estreito', titulo,
+  modo('entrada'); raiz.replaceChildren(logo(), cartao('estreito', titulo,
     h('p', { class: 'suave', text: 'Seu e-mail entrou, mas o acesso ao painel ainda não foi liberado. Fale com o Alexandre.' }),
     h('button', { type: 'button', class: 'claro', text: 'Sair', onclick: sair })));
   foco(titulo);
@@ -174,7 +221,7 @@ async function telaTermo() {
     }
     iniciar();
   });
-  raiz.replaceChildren(logo(), cartao('', titulo,
+  modo('entrada'); raiz.replaceChildren(logo(), cartao('', titulo,
     h('p', { class: 'suave', text: 'Leia com calma. Você só entra depois de aceitar. Versão ' + t.versao + '.' }),
     h('div', { class: 'termo', role: 'region', 'aria-label': 'Texto do termo', tabindex: '0' },
       String(t.texto).split(/\n\s*\n/).map((p, i) => paragrafoTermo(p.trim(), i))),
@@ -183,7 +230,7 @@ async function telaTermo() {
   foco(titulo);
 }
 
-// ---------- Lista ----------
+// ---------- Apoio ----------
 function dataBr(iso) { const [a, m, d] = String(iso).slice(0, 10).split('-'); return d + '/' + m + '/' + a; }
 function dataHora(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }); }
 function perfilIg(txt) {
@@ -191,13 +238,45 @@ function perfilIg(txt) {
   return /^[A-Za-z0-9._]{1,30}$/.test(u) ? 'https://instagram.com/' + u : null;
 }
 function linkSeguro(url) { return /^https?:\/\//i.test(String(url || '')) ? url : null; }
+function carregandoNoPainel(ativa) { painel(ativa, h('p', { class: 'suave', text: 'Carregando…' })); }
 
-async function telaLista(est) {
+// ---------- Resumo ----------
+async function telaResumo() {
+  carregandoNoPainel('resumo');
+  let r;
+  try { r = await rpc('pc_resumo'); } catch (e) { return trataErro(e, telaResumo); }
+  const por = r.por_status || {};
+  const maximo = Math.max(1, ...Object.values(por).map(Number));
+  const ordem = [...Object.keys(ROT_STATUS), 'sem_situacao'];
+  const barras = ordem.filter((k) => por[k]).map((k) => h('div', { class: 'nx-bar' },
+    h('span', { text: k === 'sem_situacao' ? 'Sem situação' : ROT_STATUS[k] }),
+    h('span', { class: 'tr' }, h('i')),
+    h('span', { class: 'v', text: String(por[k]) })));
+  // largura pela API de estilo do navegador (permitida pela política de segurança; o atributo style no HTML não é)
+  barras.forEach((b, n) => { b.querySelector('i').style.width = Math.max(3, Math.round((Number(por[ordem.filter((k) => por[k])[n]]) / maximo) * 100)) + '%'; });
+  const recentes = (r.recentes || []).map((x) => h('li', {},
+    h('span', { class: 'quando', text: dataHora(x.criado_em) }),
+    h('strong', { text: x.negocio }),
+    h('span', { text: x.tipo === 'status' ? 'Situação: ' + (ROT_STATUS[x.valor] || x.valor) : 'Contato por ' + (ROT_CANAL[x.valor] || x.valor) })));
+  painel('resumo', cab('Resumo', 'O que está liberado para você hoje.'),
+    h('div', { class: 'nx-kpis' },
+      h('div', { class: 'nx-kpi destaque' }, h('span', { class: 'rot', text: 'Contatos liberados' }), h('span', { class: 'num', text: String(r.total) })),
+      h('div', { class: Number(r.sem_contato) ? 'nx-kpi alerta' : 'nx-kpi' }, h('span', { class: 'rot', text: 'Ainda sem contato seu' }), h('span', { class: 'num', text: String(r.sem_contato) })),
+      h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: 'Reunião marcada' }), h('span', { class: 'num', text: String(por.reuniao_marcada || 0) }))),
+    h('div', { class: 'nx-grid' },
+      h('section', { class: 'nx-card' }, h('h2', { text: 'Contatos por situação' }),
+        barras.length ? h('div', { class: 'nx-bars' }, barras) : h('p', { class: 'suave', text: 'Nenhum contato liberado ainda.' })),
+      h('section', { class: 'nx-card' }, h('h2', { text: 'O que você registrou por último' }),
+        recentes.length ? h('ul', { class: 'linha-tempo' }, recentes) : h('p', { class: 'suave', text: 'Você ainda não registrou nada.' }))));
+}
+
+// ---------- Lista ----------
+async function telaLista() {
+  carregandoNoPainel('contatos');
   let leads;
-  try { leads = await rpc('pc_leads'); } catch (e) { return trataErro(e, () => telaLista(est)); }
-  const titulo = h('h1', { text: 'Em conversa' });
+  try { leads = await rpc('pc_leads'); } catch (e) { return trataErro(e, telaLista); }
   const itens = (leads || []).map((l) => h('li', {},
-    h('button', { type: 'button', class: 'lead', onclick: () => telaFicha(l.id, est) },
+    h('button', { type: 'button', class: 'lead', onclick: () => telaFicha(l.id) },
       h('strong', { text: l.negocio }),
       h('span', { class: 'linha' },
         l.instagram ? h('span', { text: l.instagram.startsWith('@') ? l.instagram : '@' + l.instagram }) : null,
@@ -205,11 +284,9 @@ async function telaLista(est) {
         l.fase ? h('span', { text: 'Fase: ' + l.fase }) : null,
         l.ultimo_contato ? h('span', { text: 'Último contato: ' + dataHora(l.ultimo_contato) }) : null),
       l.proximo_passo ? h('span', { class: 'linha', text: 'Próximo passo: ' + l.proximo_passo }) : null)));
-  raiz.replaceChildren(cabecalho(est && est.nome), cartao('', titulo,
-    h('p', { class: 'suave', text: 'Contatos liberados para você no social selling.' }),
-    itens.length ? h('ul', { class: 'lista' }, itens) : h('p', { text: 'Nenhum contato liberado para você ainda. Quando o Alexandre liberar, eles aparecem aqui.' })),
-    h('footer', { text: 'Painel interno · confidencial' }));
-  foco(titulo);
+  painel('contatos', cab('Em conversa', 'Contatos liberados para você no social selling.'),
+    h('section', { class: 'nx-card' },
+      itens.length ? h('ul', { class: 'lista' }, itens) : h('p', { text: 'Nenhum contato liberado para você ainda. Quando o Alexandre liberar, eles aparecem aqui.' })));
 }
 
 // ---------- Ficha ----------
@@ -222,99 +299,183 @@ async function copiar(texto, botao) {
 
 const PARECE_DADO_PESSOAL = /(\+?\d[\d\s().-]{7,}\d)|[\w.+-]+@[\w-]+\.[A-Za-z]{2,}/;
 
-async function telaFicha(id, est, aviso) {
+async function telaFicha(id, aviso) {
+  carregandoNoPainel('contatos');
   let f;
-  try { f = await rpc('pc_lead_ficha', { p_lead: id }); } catch (e) { return trataErro(e, () => telaFicha(id, est)); }
+  try { f = await rpc('pc_lead_ficha', { p_lead: id }); } catch (e) { return trataErro(e, () => telaFicha(id)); }
   const l = f.lead;
   const ig = perfilIg(l.instagram);
-  const titulo = h('h1', { text: l.negocio });
 
-  const sugestoes = (f.sugestoes || []).map((s) => {
+  const sugestoes = pode('ver_sugestoes') ? (f.sugestoes || []).map((s) => {
     const b = h('button', { type: 'button', class: 'claro', text: 'Copiar texto' });
     b.addEventListener('click', () => copiar(s.texto, b));
     return h('div', { class: 'sugestao' }, h('p', { text: s.texto }), h('div', {}, b));
-  });
-  const eventos = (f.eventos || []).map((e) => h('li', {},
+  }) : [];
+  const eventos = pode('ver_historico') ? (f.eventos || []).map((e) => h('li', {},
     h('span', { class: 'quando', text: dataBr(e.data) + (e.canal ? ' · ' + e.canal : '') + (e.direcao ? ' · ' + e.direcao : '') }),
     h('strong', { text: ROT_EVENTO[e.tipo] || String(e.tipo).replace(/_/g, ' ') }),
     e.texto ? h('span', { text: e.texto }) : null,
-    linkSeguro(e.link) ? h('a', { href: e.link, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir a publicação ↗' }) : null));
+    linkSeguro(e.link) ? h('a', { href: e.link, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir a publicação ↗' }) : null)) : [];
   const registros = (f.registros || []).map((r) => h('li', {},
     h('span', { class: 'quando', text: dataHora(r.criado_em) }),
     h('strong', { text: r.tipo === 'status' ? 'Situação: ' + (ROT_STATUS[r.valor] || r.valor) : 'Contato por ' + (ROT_CANAL[r.valor] || r.valor) }),
     r.texto ? h('span', { text: r.texto }) : null));
 
-  // Marcar situação
-  const selSit = h('select', { id: 'sit' }, h('option', { value: '', text: 'Escolha…' }),
-    Object.entries(ROT_STATUS).map(([v, t]) => h('option', { value: v, text: t })));
-  const msgSit = h('p', { class: 'erro', role: 'alert' });
-  const btnSit = h('button', { type: 'submit', text: 'Salvar situação' });
-  const formSit = h('form', { class: 'bloco', novalidate: true }, h('h3', { text: 'Marcar a situação' }),
-    h('label', {}, 'Situação do contato', selSit), btnSit, msgSit);
-  formSit.addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    if (!selSit.value) { msgSit.textContent = 'Escolha a situação.'; return; }
-    salvar(btnSit, msgSit, () => rpc('pc_registrar', { p_lead: id, p_tipo: 'status', p_valor: selSit.value, p_texto: null }), id, est);
-  });
+  let formSit = null;
+  if (pode('registrar_situacao')) {
+    const selSit = h('select', { id: 'sit' }, h('option', { value: '', text: 'Escolha…' }),
+      Object.entries(ROT_STATUS).map(([v, t]) => h('option', { value: v, text: t })));
+    const msgSit = h('p', { class: 'erro', role: 'alert' });
+    const btnSit = h('button', { type: 'submit', text: 'Salvar situação' });
+    formSit = h('form', { class: 'bloco', novalidate: true }, h('h3', { text: 'Marcar a situação' }),
+      h('label', {}, 'Situação do contato', selSit), btnSit, msgSit);
+    formSit.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      if (!selSit.value) { msgSit.textContent = 'Escolha a situação.'; return; }
+      salvar(btnSit, msgSit, () => rpc('pc_registrar', { p_lead: id, p_tipo: 'status', p_valor: selSit.value, p_texto: null }), id);
+    });
+  }
 
-  // Registrar contato
-  const selCanal = h('select', { id: 'canal' }, CANAIS.map(([v, t]) => h('option', { value: v, text: t })));
-  const txt = h('textarea', { id: 'txt', maxlength: '1000', placeholder: 'O que foi dito ou combinado, em poucas palavras.' });
-  const msgCont = h('p', { class: 'erro', role: 'alert' });
-  const btnCont = h('button', { type: 'submit', text: 'Registrar contato' });
-  const formCont = h('form', { class: 'bloco', novalidate: true }, h('h3', { text: 'Registrar um contato' }),
-    h('label', {}, 'Por onde foi', selCanal), h('label', {}, 'Resumo', txt),
-    h('p', { class: 'aviso-pequeno', text: 'Não escreva telefone, e-mail, documento nem dado de saúde.' }), btnCont, msgCont);
-  formCont.addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    const texto = txt.value.trim();
-    if (!texto) { msgCont.textContent = 'Escreva um resumo curto do contato.'; return; }
-    if (PARECE_DADO_PESSOAL.test(texto)) { msgCont.textContent = 'Parece ter telefone ou e-mail. Tire e registre de novo.'; return; }
-    salvar(btnCont, msgCont, () => rpc('pc_registrar', { p_lead: id, p_tipo: 'contato', p_valor: selCanal.value, p_texto: texto }), id, est);
-  });
+  let formCont = null;
+  if (pode('registrar_contato')) {
+    const selCanal = h('select', { id: 'canal' }, CANAIS.map(([v, t]) => h('option', { value: v, text: t })));
+    const txt = h('textarea', { id: 'txt', maxlength: '1000', placeholder: 'O que foi dito ou combinado, em poucas palavras.' });
+    const msgCont = h('p', { class: 'erro', role: 'alert' });
+    const btnCont = h('button', { type: 'submit', text: 'Registrar contato' });
+    formCont = h('form', { class: 'bloco', novalidate: true }, h('h3', { text: 'Registrar um contato' }),
+      h('label', {}, 'Por onde foi', selCanal), h('label', {}, 'Resumo', txt),
+      h('p', { class: 'aviso-pequeno', text: 'Não escreva telefone, e-mail, documento nem dado de saúde.' }), btnCont, msgCont);
+    formCont.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const texto = txt.value.trim();
+      if (!texto) { msgCont.textContent = 'Escreva um resumo curto do contato.'; return; }
+      if (PARECE_DADO_PESSOAL.test(texto)) { msgCont.textContent = 'Parece ter telefone ou e-mail. Tire e registre de novo.'; return; }
+      salvar(btnCont, msgCont, () => rpc('pc_registrar', { p_lead: id, p_tipo: 'contato', p_valor: selCanal.value, p_texto: texto }), id);
+    });
+  }
 
-  raiz.replaceChildren(cabecalho(est && est.nome), cartao('',
-    h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'claro', text: '← Voltar', onclick: () => telaLista(est) })),
-    titulo,
-    h('p', { class: 'suave' },
-      ig ? h('a', { href: ig, target: '_blank', rel: 'noopener noreferrer', text: l.instagram + ' ↗' }) : (l.instagram || ''),
-      l.fase ? ' · Fase: ' + l.fase : ''),
-    l.proximo_passo ? h('p', {}, h('strong', { text: 'Próximo passo: ' }), l.proximo_passo) : null,
-    aviso ? h('p', { class: 'ok', role: 'status', text: aviso }) : null,
-    sugestoes.length ? h('div', { class: 'bloco' }, h('h3', { text: 'Textos sugeridos (já revisados)' }), sugestoes,
-      h('p', { class: 'aviso-pequeno', text: 'O painel não envia nada. Você copia e envia pelo seu perfil.' })) : null,
-    h('div', { class: 'bloco' }, h('h3', { text: 'A conversa até aqui' }),
-      eventos.length ? h('ul', { class: 'linha-tempo' }, eventos) : h('p', { class: 'suave', text: 'Ainda sem eventos.' })),
-    registros.length ? h('div', { class: 'bloco' }, h('h3', { text: 'O que você registrou' }), h('ul', { class: 'linha-tempo' }, registros)) : null,
-    formSit, formCont),
-    h('footer', { text: 'Painel interno · confidencial' }));
-  foco(titulo);
+  painel('contatos',
+    h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'claro', text: '← Voltar', onclick: telaLista })),
+    cab(l.negocio, null),
+    h('section', { class: 'nx-card' },
+      h('p', { class: 'suave' },
+        ig ? h('a', { href: ig, target: '_blank', rel: 'noopener noreferrer', text: l.instagram + ' ↗' }) : (l.instagram || ''),
+        l.fase ? ' · Fase: ' + l.fase : ''),
+      l.proximo_passo ? h('p', {}, h('strong', { text: 'Próximo passo: ' }), l.proximo_passo) : null,
+      aviso ? h('p', { class: 'ok', role: 'status', text: aviso }) : null,
+      sugestoes.length ? h('div', { class: 'bloco' }, h('h3', { text: 'Textos sugeridos (já revisados)' }), sugestoes,
+        h('p', { class: 'aviso-pequeno', text: 'O painel não envia nada. Você copia e envia pelo seu perfil.' })) : null,
+      pode('ver_historico') ? h('div', { class: 'bloco' }, h('h3', { text: 'A conversa até aqui' }),
+        eventos.length ? h('ul', { class: 'linha-tempo' }, eventos) : h('p', { class: 'suave', text: 'Ainda sem eventos.' })) : null,
+      registros.length ? h('div', { class: 'bloco' }, h('h3', { text: 'O que você registrou' }), h('ul', { class: 'linha-tempo' }, registros)) : null,
+      formSit, formCont));
 }
 
-async function salvar(botao, msgEl, fazer, id, est) {
+async function salvar(botao, msgEl, fazer, id) {
   const antes = botao.textContent;
   botao.disabled = true; botao.textContent = 'Salvando…'; msgEl.textContent = '';
   try { await fazer(); } catch (e) {
     if (sessaoVenceu(e)) return trataErro(e);
-    msgEl.textContent = 'Não foi possível salvar. Tente de novo.';
+    msgEl.textContent = e && e.code === '42501' ? 'Esta função não está liberada para você.' : 'Não foi possível salvar. Tente de novo.';
     botao.disabled = false; botao.textContent = antes; return;
   }
-  telaFicha(id, est, 'Salvo.');
+  telaFicha(id, 'Salvo.');
+}
+
+// ---------- Administração: Acessos ----------
+function chave(rotulo, descricao, ligada, onMudar, desligada) {
+  const campo = h('input', { type: 'checkbox', class: 'liga', role: 'switch', 'aria-label': rotulo, checked: ligada ? true : null, disabled: desligada ? true : null });
+  if (onMudar) campo.addEventListener('change', () => onMudar(campo));
+  return h('div', { class: 'nx-chave' }, h('div', { class: 't' }, h('strong', { text: rotulo }), descricao ? h('span', { text: descricao }) : null), h('span', { class: 'alvo' }, campo));
+}
+
+async function telaAcessos() {
+  carregandoNoPainel('acessos');
+  let d;
+  try { d = await rpc('pc_admin_acessos'); } catch (e) { return trataErro(e, telaAcessos); }
+  const perfis = (d.perfis || []).filter((p) => p.chave !== 'admin');
+  const livres = (d.recursos || []).filter((r) => !r.so_admin);
+  const marcado = (perfil, recurso) => (d.matriz || []).some((m) => m.perfil === perfil && m.recurso === recurso && m.ativo);
+  const aviso = h('p', { class: 'ok', role: 'status' });
+  const cartoes = perfis.map((p) => {
+    const bloco = (tipo, titulo) => h('div', { class: 'nx-chaves' }, h('h3', { text: titulo }),
+      livres.filter((r) => r.tipo === tipo).map((r) => chave(r.rotulo, r.descricao, marcado(p.chave, r.chave), async (campo) => {
+        const novo = campo.checked;
+        campo.disabled = true; aviso.className = 'ok'; aviso.textContent = '';
+        try {
+          await rpc('pc_admin_definir', { p_perfil: p.chave, p_recurso: r.chave, p_ativo: novo });
+          aviso.textContent = 'Salvo: ' + r.rotulo + (novo ? ' liberado' : ' escondido') + ' para ' + p.nome + '.';
+        } catch (e) {
+          if (sessaoVenceu(e)) return trataErro(e);
+          campo.checked = !novo; aviso.className = 'erro'; aviso.textContent = 'Não foi possível salvar. Nada mudou.';
+        }
+        campo.disabled = false;
+      })));
+    return h('section', { class: 'nx-card' }, h('h2', { text: 'Perfil: ' + p.nome }), p.descricao ? h('p', { class: 'suave', text: p.descricao }) : null,
+      bloco('tela', 'Telas que aparecem no menu'), bloco('funcao', 'O que a pessoa pode fazer'));
+  });
+  painel('acessos', cab('Acessos', 'Escolha o que cada perfil enxerga e pode fazer. A mudança vale na hora, no servidor, e não só na tela.'),
+    h('div', { class: 'nx-grid' }, cartoes), aviso,
+    h('p', { class: 'aviso-pequeno', text: 'O administrador sempre vê tudo. As telas Acessos e Equipe são só do administrador e não podem ser liberadas.' }));
+}
+
+// ---------- Administração: Equipe ----------
+async function telaEquipe() {
+  carregandoNoPainel('equipe');
+  let gente, acessos;
+  try { [gente, acessos] = await Promise.all([rpc('pc_admin_equipe'), rpc('pc_admin_acessos')]); } catch (e) { return trataErro(e, telaEquipe); }
+  const aviso = h('p', { class: 'ok', role: 'status' });
+  const cartoes = (gente || []).map((p) => {
+    const eu = p.user_id === EST.user_id;
+    const selPerfil = h('select', { 'aria-label': 'Perfil de ' + p.nome, disabled: eu ? true : null },
+      (acessos.perfis || []).map((x) => h('option', { value: x.chave, text: x.nome, selected: x.chave === p.perfil ? true : null })));
+    const ativo = chave(p.ativo ? 'Acesso ligado' : 'Acesso desligado', null, p.ativo, null, eu);
+    const campo = ativo.querySelector('input');
+    const gravar = async () => {
+      campo.disabled = true; selPerfil.disabled = true; aviso.className = 'ok'; aviso.textContent = '';
+      try {
+        await rpc('pc_admin_usuario', { p_user: p.user_id, p_ativo: campo.checked, p_perfil: selPerfil.value });
+        aviso.textContent = 'Salvo para ' + p.nome + '.';
+        ativo.querySelector('strong').textContent = campo.checked ? 'Acesso ligado' : 'Acesso desligado';
+      } catch (e) {
+        if (sessaoVenceu(e)) return trataErro(e);
+        aviso.className = 'erro'; aviso.textContent = 'Não foi possível salvar. Nada mudou.'; return telaEquipe();
+      }
+      campo.disabled = false; selPerfil.disabled = false;
+    };
+    campo.addEventListener('change', gravar);
+    selPerfil.addEventListener('change', gravar);
+    return h('div', { class: 'nx-pessoa' },
+      h('div', { class: 'cab' }, h('strong', { text: p.nome + (eu ? ' (você)' : '') }),
+        h('span', { class: p.ativo ? 'selo bom' : 'selo ruim', text: p.ativo ? 'Ativa' : 'Desligada' })),
+      h('div', { class: 'meta' }, h('span', { text: p.email }), h('span', { text: p.leads + ' contato(s) liberado(s)' }),
+        h('span', { text: p.aceite_versao ? 'Termo v' + p.aceite_versao + ' aceito em ' + dataHora(p.aceite_em) : 'Termo ainda não aceito' })),
+      h('div', { class: 'ctl' }, h('label', {}, 'Perfil', selPerfil), ativo));
+  });
+  painel('equipe', cab('Equipe', 'Quem tem acesso ao painel. Para incluir uma pessoa nova, o convite é feito por fora, com o seu e-mail de administrador.'),
+    h('section', { class: 'nx-card' }, cartoes.length ? cartoes : h('p', { class: 'suave', text: 'Ninguém cadastrado ainda.' })), aviso);
 }
 
 // ---------- Partida ----------
 let limpou = false;
+function primeiraTela() {
+  const t = TELAS.find((x) => pode(x.chave));
+  if (t) return t.abrir();
+  painel(null, cab('Sem telas liberadas', 'Seu acesso está ativo, mas nenhuma tela foi liberada para o seu perfil ainda. Fale com o Alexandre.'));
+}
 async function iniciar() {
   const { data: { session } } = await sb.auth.getSession();
   if (!limpou) { limpou = true; if (HASH) history.replaceState(null, '', location.pathname + location.search); }
-  if (!session) return telaLogin();
+  if (!session) { EST = null; return telaLogin(); }
   if (PRECISA_SENHA) return telaSenha();
   let est;
   try { est = await rpc('pc_estado'); } catch (e) { return trataErro(e, iniciar); }
-  if (!est || !est.ativo) return telaSemAcesso();
-  if (!est.aceite_em_dia) return telaTermo();
-  return telaLista(est);
+  if (!est || !est.ativo) { EST = null; return telaSemAcesso(); }
+  est.user_id = session.user && session.user.id;
+  EST = est;
+  if (!est.liberado) return telaTermo();
+  return primeiraTela();
 }
 
-sb.auth.onAuthStateChange((evento) => { if (evento === 'SIGNED_OUT') telaLogin(); });
+sb.auth.onAuthStateChange((evento) => { if (evento === 'SIGNED_OUT') { EST = null; telaLogin(); } });
 iniciar();
