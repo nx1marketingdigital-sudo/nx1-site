@@ -31,6 +31,10 @@ body.dentro{justify-content:center}
 #apps a small{font-weight:400;color:#5b667a;font-size:13px}
 #apps a:active small,#apps a:hover small{color:#fff}
 #apps .sair{background:none;color:#5b667a;font-weight:400;justify-content:center;min-height:44px}
+.campo-senha{position:relative}
+.campo-senha input{padding-right:52px}
+.ver-senha{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;margin:0;display:grid;place-items:center;border-radius:12px;background:none;color:#5b667a}
+.ver-senha:hover{background:#eef2f8;color:#162947}
 </style>
 </head>
 <body>
@@ -38,7 +42,7 @@ body.dentro{justify-content:center}
 <form id="f">
   <div><h1>Operação NX1</h1><p>Entre com seu usuário e senha.</p></div>
   <label>Usuário<input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
-  <label>Senha<input id="s" name="password" type="password" autocomplete="current-password" required></label>
+  <label>Senha<div class="campo-senha"><input id="s" name="password" type="password" autocomplete="current-password" required><button type="button" class="ver-senha" id="ver" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path id="corte" d="M3 3l18 18" hidden/></svg></button></div></label>
   <button id="b">Entrar</button>
   <p id="erro" role="alert"></p>
 </form>
@@ -53,6 +57,11 @@ body.dentro{justify-content:center}
 <script>
 const C = {"sal":"n1ln2quz9uyckgt/fmFIQg==","iv":"ZCAKY6Cqic5aSaV6","dado":"i1P4+6iu9B1nB5yS44rlVFuWi3ztfxzBacmxQbtt949uctLDM34WQzfmnWny2QR99wdUU0I2Z6MlFhAJ08Ytn4Y=","voltas":600000};
 const bin = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+document.getElementById('ver').addEventListener('click', () => {
+  const s = document.getElementById('s'), v = document.getElementById('ver'), ver = s.type === 'password';
+  s.type = ver ? 'text' : 'password'; v.setAttribute('aria-label', ver ? 'Ocultar senha' : 'Mostrar senha'); v.setAttribute('aria-pressed', String(ver));
+  document.getElementById('corte').hidden = !ver;
+});
 document.getElementById('f').addEventListener('submit', async e => {
   e.preventDefault();
   const b = document.getElementById('b'), erro = document.getElementById('erro');
