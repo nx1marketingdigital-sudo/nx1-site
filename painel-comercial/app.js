@@ -640,13 +640,29 @@ async function telaLeads() {
     return painel('leads', cab('Leads do site', 'Os pedidos de raio-x entregues a você ou que você conquistou.'),
       h('section', { class: 'nx-card' }, h('p', { text: 'Nenhum pedido entregue a você ainda. Quando o Alexandre entregar, eles aparecem aqui.' })));
   }
-  painel('leads', cab('Leads do site', 'Os pedidos de raio-x entregues a você ou que você conquistou. Sem nome, telefone nem e-mail: esses ficam na plataforma de leads.'),
+  const comContato = it.filter((x) => x.contato);
+  const soDigitos = (t) => String(t || '').replace(/\D/g, '');
+  const link = (rot, href) => h('a', { class: 'lc-link', href, target: '_blank', rel: 'noopener noreferrer', text: rot });
+  const cartaoContato = (x) => {
+    const c = x.contato, f = soDigitos(c.whatsapp), wa = f.length >= 10 && f.length <= 11 ? '55' + f : f;
+    const ig = String(c.instagram || '').replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, '');
+    const email = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(c.email || '') ? c.email : null;
+    return h('div', { class: 'lc-card' },
+      h('div', { class: 'lc-topo' }, h('strong', { text: c.nome || 'Sem nome' }), h('span', { class: 'suave', text: [c.empresa, c.cidade].filter(Boolean).join(' · ') })),
+      h('div', { class: 'lc-acoes' },
+        wa.length >= 12 ? link('WhatsApp ' + (c.whatsapp || ''), 'https://wa.me/' + wa) : null,
+        email ? link('E-mail ' + email, 'mailto:' + email) : null,
+        /^[A-Za-z0-9._]{1,30}$/.test(ig) ? link('Instagram @' + ig, 'https://www.instagram.com/' + ig + '/') : null),
+      h('p', { class: 'aviso-pequeno', text: 'Pedido ' + x.codigo + ' · ' + dm(x.data) + ' · ' + (ROT[x.etapa] || x.etapa || '—') + (c.consentimento_em ? ' · aceitou ser contatado em ' + dm(c.consentimento_em) : '') }));
+  };
+  painel('leads', cab('Leads do site', 'Os pedidos de raio-x entregues a você ou que você conquistou. Os dados de contato são só seus: use para falar com o lead e não repasse.'),
     d.atualizado_em ? h('p', { class: 'nx-asof', text: 'Dados de ' + dataHora(d.atualizado_em) + '.' }) : null,
     h('div', { class: 'nx-kpis' },
       kpiSimples('Meus pedidos', String(it.length), 'de raio-x'),
       kpiSimples('Respondidos', String(n((x) => x.etapa === 'entregue')), 'raio-x entregue'),
       kpiSimples('Não respondidos', String(n((x) => x.etapa !== 'entregue')), 'ainda sem o raio-x'),
       kpiSimples('Parados', String(n((x) => x.etapa === 'parado')), 'precisam de atenção')),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Falar com o lead' }), comContato.length ? comContato.slice(0, 60).map(cartaoContato) : h('p', { class: 'suave', text: 'Os contatos ainda não chegaram para estes pedidos. Eles entram na próxima atualização das 7h.' })),
     h('section', { class: 'nx-card' }, h('h2', { text: 'Caminho do raio-x' }), barras(conta((x) => ROT[x.etapa] || x.etapa))),
     h('section', { class: 'nx-card' }, h('h2', { text: 'Perfil do cliente (ideal)' }), barras(conta((x) => x.perfil), (r) => COR[r])),
     h('section', { class: 'nx-card' }, h('h2', { text: 'Momento do contato' }), barras(conta((x) => (x.etapa_kb || 'Novo') + (MOMENTO[x.etapa_kb] ? ' · ' + MOMENTO[x.etapa_kb] : '')))),

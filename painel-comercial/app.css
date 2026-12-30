@@ -325,3 +325,9 @@ button.mini{min-height:36px;padding:6px 12px;font-size:13px}
 .ss-msg{max-width:95%}.ss-falar{inset:auto 16px 16px auto}.ss-janela{inset:auto 0 0 0;width:100%;height:min(88vh,100%);border-radius:18px 18px 0 0}}
 
 #painel-social{display:flex;flex-direction:column;min-width:0}
+.lc-card{border:1px solid #E3E9F2;border-radius:12px;padding:14px 16px;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.lc-topo{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.lc-acoes{display:flex;flex-wrap:wrap;gap:8px}
+.lc-link{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:9px;background:#162947;color:#fff;text-decoration:none;font-weight:700;font-size:.9rem}
+.lc-link:hover,.lc-link:focus-visible{background:#1f3a63;outline:2px solid #17907F;outline-offset:2px}
+
