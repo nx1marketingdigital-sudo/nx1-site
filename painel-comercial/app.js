@@ -56,6 +56,7 @@ const ICONES = {
   sair: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9',
   atividade: 'M22 12h-4l-3 9L9 3l-3 9H2',
   desempenho: 'M3 3v18h18 M7 14l4-4 4 4 5-6',
+  jornada: 'M3 12h4l3-8 4 16 3-8h4',
   pendencias: 'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
 };
 function icone(nome) {
@@ -71,6 +72,7 @@ function icone(nome) {
 // Telas do menu. Só aparece o que o servidor liberou para o perfil (est.permissoes).
 const TELAS = [
   { chave: 'desempenho', rotulo: 'Desempenho', abrir: () => telaDesempenho() },
+  { chave: 'jornada', rotulo: 'Jornada', abrir: () => telaJornada() },
   { chave: 'pendencias', rotulo: 'Pendências', abrir: () => telaPendencias() },
   { chave: 'resumo', rotulo: 'Resumo comercial', abrir: () => telaResumo() },
   { chave: 'contatos', rotulo: 'Em conversa', abrir: () => telaLista() },
@@ -298,7 +300,7 @@ async function fotos(chaves) {
 function dataFoto(r, chave) { return r && r[chave] && r[chave].fonte_em ? dataHora(r[chave].fonte_em) : 'sem data'; }
 function falta(f, chaves) { return chaves.filter((c) => !f[c]); }
 function semFoto(ativa, nomes) {
-  painel(ativa, cab(ativa === 'desempenho' ? 'Desempenho' : 'Pendências', null),
+  painel(ativa, cab({ desempenho: 'Desempenho', pendencias: 'Pendências', jornada: 'Jornada' }[ativa], null),
     h('section', { class: 'nx-card' }, h('p', { text: 'Ainda não há fotografia de: ' + nomes.join(', ') + '. A rotina que gera os números precisa rodar.' })));
 }
 function barraEmpilhada(partes) {
@@ -414,6 +416,79 @@ function telaDesempenhoCom(f, r) {
     h('h2', { class: 'nx-sec', text: 'Saúde da operação' }),
     h('div', { class: 'nx-kpis' }, ind('operacao').map(cartaoIndicador)),
     h('p', { class: 'aviso-pequeno', text: 'Ainda não estão aqui, e seguem na Operação no claude.ai: formulários do site, visitas e buscas do Google, Pixel. Entram na etapa seguinte.' }));
+}
+
+
+// ---------- Jornada (só administrador) ----------
+const ETAPAS = [{ n: 1, t: 'Prospecção' }, { n: 2, t: 'Pré-venda' }, { n: 3, t: 'Onboarding' }, { n: 4, t: 'Entrega' }, { n: 5, t: 'Retenção e expansão' }];
+const COR_FAROL2 = { verde: '#178A5F', amarelo: '#A9700B', vermelho: '#C8373D', pausado: '#7A869A', 'pré-venda': '#5C7FB8' };
+async function telaJornada() {
+  carregandoNoPainel('jornada');
+  const CH = ['frentes', 'funil', 'oportunidades', 'indicadores'];
+  let f, r;
+  try { ({ f, r } = await fotos(CH)); } catch (e) { return trataErro(e, telaJornada); }
+  const ausentes = falta(f, CH);
+  if (ausentes.length) return semFoto('jornada', ausentes);
+  telaJornadaCom(f, r);
+}
+function telaJornadaCom(f, r) {
+  const redesenhar = () => telaJornadaCom(f, r);
+  const frentes = f.frentes;
+  const funil = f.funil.slice().sort((a, b) => a.ordem - b.ordem);
+  const verdes = f.indicadores.find((x) => x.id === 'verdes');
+  const colunas = ETAPAS.map((e) => {
+    const nesta = frentes.filter((x) => Number(x.etapa_n) === e.n);
+    const corpo = [];
+    if (e.n === 1) funil.filter((x) => x.ordem <= 3).forEach((x) => corpo.push(h('div', { class: 'nx-stat' }, h('b', { text: String(x.valor) }), ' ' + x.etapa)));
+    if (e.n === 5 && verdes) corpo.push(h('div', { class: 'nx-stat' }, h('b', { class: 'ruim', text: String(verdes.hoje) }), ' clientes em verde'));
+    nesta.forEach((x) => {
+      const ponto = h('span', { class: 'nx-dot', title: 'Farol: ' + x.farol }); ponto.style.background = COR_FAROL2[x.farol] || '#7A869A';
+      corpo.push(h('div', { class: 'nx-fc' },
+        h('div', { class: 't' }, ponto, h('strong', { text: x.frente })),
+        h('div', { class: 'm', text: mk('Bola: ' + x.bola + ' · ' + x.dias + ' dias na etapa' + (Number(x.fee) > 0 ? ' · ' + brl(x.fee) + '/mês' : '')) }),
+        h('div', { class: 'b', text: x.bloqueio }),
+        h('div', { class: 'n', text: mk(x.novidade) }),
+        explica(x.explica), x.estado_velho === 'sim' ? h('p', { class: 'aviso-pequeno', text: 'Bloco de estado velho: apurado em ' + dm(x.apurado) + '.' }) : null));
+    });
+    if (!corpo.length) corpo.push(h('p', { class: 'aviso-pequeno', text: 'Nenhuma frente aqui.' }));
+    return h('div', { class: 'nx-col' },
+      h('div', { class: 'nx-colh' }, h('span', { text: e.n + ' · ' + e.t }), h('span', { text: nesta.length + (nesta.length === 1 ? ' frente' : ' frentes') })), corpo);
+  });
+
+  const maxF = Math.max(1, ...funil.map((x) => Number(x.valor)));
+  const colsFunil = funil.map((x, i) => {
+    const b = h('i'); b.style.height = Math.max(2, Number(x.valor) / maxF * 100) + '%';
+    b.style.background = x.ordem === 4 ? '#C8373D' : CORES[i % 2];
+    return h('div', { class: 'nx-fcol' }, h('span', { text: x.etapa }), h('strong', { text: String(x.valor) }), h('div', { class: 'h' }, b), h('small', { text: x.janela }), explica(x.explica));
+  });
+
+  const maxD = Math.max(1, ...frentes.map((x) => Number(x.dias)));
+  const dias = frentes.slice().sort((a, b) => b.dias - a.dias).map((x) => {
+    const bi = h('i'); bi.style.width = Math.max(2, Number(x.dias) / maxD * 100) + '%';
+    bi.style.background = x.bola === 'NX1' || x.bola === 'Alexandre' ? '#2BB3A3' : '#B7C3D6';
+    return h('div', { class: 'nx-hbar' }, h('span', { text: x.frente }), h('div', { class: 'nx-prog' }, bi), h('strong', { text: x.dias + ' d' }));
+  });
+
+  const ops = f.oportunidades.map((o) => h('div', { class: 'nx-item-card' },
+    h('div', { class: 'cab' }, pilula(o.situacao, SIT[o.situacao] || 'vazio'), h('span', { class: 'aviso-pequeno', text: o.cliente + ' · ' + o.etapa })),
+    h('strong', { text: o.oportunidade }),
+    o.valor_mes != null ? h('p', { class: 'aviso-pequeno', text: mk(brl(o.valor_mes) + ' por mês') }) : null,
+    h('p', {}, h('strong', { text: 'Condição: ' }), mk(o.condicao)),
+    h('p', {}, h('strong', { text: 'Próximo passo: ' }), mk(o.proximo_passo)), explica(o.explica)));
+
+  painel('jornada',
+    h('header', {}, olho(redesenhar), h('h1', { class: 'nx-h1', text: 'Jornada' }),
+      h('p', { class: 'nx-sub', text: 'Onde cada frente está, de 1 a 5. O ponto mostra o farol; "bola" diz com quem está o próximo passo.' }),
+      h('p', { class: 'nx-asof', text: 'Fotografia: frentes de ' + dataFoto(r, 'frentes') + '; funil de ' + dataFoto(r, 'funil') + ' (cada número traz a própria data de medição).' })),
+    h('div', { class: 'nx-board' }, colunas),
+    h('div', { class: 'nx-grid' },
+      h('section', { class: 'nx-card' }, h('h2', { text: 'Funil comercial' }),
+        h('p', { class: 'aviso-pequeno', text: 'Prospecção ativa parada desde 01/12. A queda está na reunião.' }), h('div', { class: 'nx-funil' }, colsFunil)),
+      h('section', { class: 'nx-card' }, h('h2', { text: 'Dias na etapa atual' }),
+        h('p', { class: 'aviso-pequeno', text: 'Em verde-água: a bola é da NX1 ou sua. Cinza: está fora.' }), dias)),
+    h('h2', { class: 'nx-sec', text: 'Possibilidades na jornada' }),
+    h('p', { class: 'aviso-pequeno', text: 'Regra da casa: só cliente verde recebe oferta de expansão.' }),
+    h('div', { class: 'nx-itens' }, ops));
 }
 
 async function telaPendencias() {

@@ -174,3 +174,20 @@ footer{color:rgba(255,255,255,.6);font-size:13px;text-align:center;padding:8px}
 .campo-senha input{padding-right:52px}
 .campo-senha .ver-senha{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;min-height:44px;padding:0;margin:0;display:grid;place-items:center;border-radius:12px;background:none;color:var(--suave)}
 .campo-senha .ver-senha:hover{background:#eef2f8;color:var(--navy)}
+
+/* Jornada */
+.nx-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14.5rem),1fr));gap:14px;align-items:start}
+.nx-col{background:#fff;border-radius:16px;padding:14px;display:grid;gap:10px;align-content:start;min-width:0;box-shadow:0 1px 2px rgba(22,41,71,.04),0 8px 24px rgba(22,41,71,.06)}
+.nx-colh{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--linha);padding-bottom:8px}
+.nx-colh span:last-child{font-weight:400;color:var(--suave)}
+.nx-stat{font-size:13.5px}.nx-stat b{font-size:1.4rem;color:var(--navy)}.nx-stat b.ruim{color:var(--ruim)}
+.nx-fc{background:var(--fundo);border-radius:12px;padding:12px;display:grid;gap:6px;font-size:13px}
+.nx-fc .t{display:flex;align-items:center;gap:8px;font-size:14px}
+.nx-fc .m{color:var(--suave)}.nx-fc .b{color:var(--navy)}.nx-fc .n{color:var(--suave)}
+.nx-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.nx-funil{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:end}
+.nx-fcol{display:grid;gap:4px;justify-items:center;text-align:center;font-size:11.5px;color:var(--suave);align-content:end}
+.nx-fcol strong{font-size:1.1rem;color:var(--navy)}
+.nx-fcol .h{height:110px;width:100%;display:flex;align-items:flex-end}
+.nx-fcol .h i{display:block;width:100%;border-radius:6px 6px 0 0}
+@media (max-width:40rem){.nx-funil{grid-template-columns:repeat(3,1fr)}}
