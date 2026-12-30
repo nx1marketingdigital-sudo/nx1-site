@@ -563,81 +563,39 @@ function graficoDias(linhas) {
   return h('div', { class: 'nx-chart' }, svg);
 }
 
-// Social Selling no site: cada pessoa vê só os leads entregues a ela ou que ela conquistou (o servidor filtra em pc_social).
-// Mesmas quatro visões do painel Operação NX1: Hoje, Conversas, Leads, Resultados. Só leitura.
-let SOC = { visao: 'hoje', busca: '', etapa: '' };
-async function telaSocial(codigo) {
+// Social Selling no site: a mesma tela do Painel Operação NX1 (arquivo social-site.js, gerado dela), com os leads da pessoa.
+// O servidor entrega só os leads entregues a ela ou conquistados por ela (pc_social). Decisões e anotações são dela e só sobre os leads dela.
+let SOCIAL = null;
+async function carregarScript(src) {
+  await new Promise((ok, mal) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = () => mal(new Error('Não consegui carregar a tela.')); document.head.append(t); });
+}
+async function telaSocial() {
   carregandoNoPainel('social');
-  let d;
-  try { d = await rpc('pc_social'); } catch (e) { return trataErro(e, () => telaSocial(codigo)); }
-  const leads = (d && d.leads) || [], msgs = (d && d.msgs) || [];
-  const dm = (iso) => { const [a, m, dd] = String(iso || '').slice(0, 10).split('-'); return dd ? dd + '/' + m + '/' + a : '—'; };
-  const msgsDe = (c) => msgs.filter((m) => m.codigo === c).sort((a, b) => String(a.data).localeCompare(String(b.data)) || a.ordem - b.ordem);
-  const BOLA = { voce: 'Sua vez', lead: 'Esperando o lead', iris: 'Com a Íris', ninguem: 'Sem ação' };
-  const selo = (t, cls) => h('span', { class: 'selo ' + (cls || ''), text: t });
-  const sub = 'Os leads entregues a você ou que você conquistou. Só leitura: mexer na etapa é com o administrador.';
-  if (codigo) {
-    const l = leads.find((x) => x.codigo === codigo);
-    if (!l) return telaSocial();
-    const ms = msgsDe(codigo);
-    const linhaMsg = (m) => h('li', { class: 'msg ' + (m.quem === 'Lead' ? 'lead' : 'nx1') },
-      h('span', { class: 'linha' }, h('strong', { text: m.quem === 'Lead' ? 'Lead' : 'NX1' }), h('span', { text: m.tipo }), h('span', { text: dm(m.data) })),
-      m.texto ? h('p', { text: m.texto }) : null, m.nota ? h('p', { class: 'aviso-pequeno', text: m.nota }) : null,
-      m.link && /^https:\/\//.test(m.link) ? h('a', { href: m.link, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir a publicação' }) : null);
-    const par = (r, v) => v ? h('p', {}, h('strong', { text: r + ': ' }), String(v)) : null;
-    painel('social', cab(l.nome, [l.setor, l.cidade].filter(Boolean).join(' · ')),
-      h('p', {}, h('button', { type: 'button', class: 'claro mini', onclick: () => telaSocial(), text: '← Voltar' })),
-      h('section', { class: 'nx-card' }, h('h2', { text: 'Ficha' }),
-        h('p', {}, selo(l.etapa || 'Sem etapa'), ' ', selo(BOLA[l.bola] || '', 'vazio')),
-        par('Instagram', l.instagram), par('Responsável', l.dono), par('Porte', l.porte), par('Gancho', l.gancho),
-        par('Próximo passo', l.passo), par('Motivo', l.motivo), par('Lote', l.lote), par('Último contato', l.ultimo ? dm(l.ultimo) : ''),
-        l.perfil && /^https:\/\//.test(l.perfil) ? h('p', {}, h('a', { href: l.perfil, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir o perfil' })) : null,
-        l.site && /^https?:\/\//.test(l.site) ? h('p', {}, h('a', { href: l.site, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir o site' })) : null),
-      h('section', { class: 'nx-card' }, h('h2', { text: 'Conversa (' + ms.length + ')' }),
-        ms.length ? h('ul', { class: 'lista' }, ms.map(linhaMsg)) : h('p', { class: 'suave', text: 'Ainda sem mensagens.' })));
-    return;
-  }
-  const abre = (l) => h('li', {}, h('button', { type: 'button', class: 'lead', onclick: () => telaSocial(l.codigo) },
-    h('strong', { text: l.nome }),
-    h('span', { class: 'linha' }, selo(l.etapa || 'Sem etapa'), selo(BOLA[l.bola] || '', 'vazio'), l.setor ? h('span', { text: l.setor }) : null, l.ultimo ? h('span', { text: 'Último: ' + dm(l.ultimo) }) : null),
-    l.passo ? h('span', { class: 'linha', text: 'Próximo passo: ' + l.passo }) : null));
-  const lista = (itens, vazio) => itens.length ? h('ul', { class: 'lista' }, itens.slice(0, 60).map(abre)) : h('p', { class: 'suave', text: vazio });
-  const n = (f) => leads.filter(f).length;
-  const VIS = [['hoje', 'Hoje'], ['conversas', 'Conversas'], ['leads', 'Leads'], ['resultados', 'Resultados']];
-  const abas = h('div', { class: 'abas', role: 'tablist' }, VIS.map(([v, r]) => h('button', { type: 'button', role: 'tab', 'aria-selected': String(SOC.visao === v), class: SOC.visao === v ? 'mini' : 'claro mini', onclick: () => { SOC.visao = v; telaSocial(); }, text: r })));
-  let corpo;
-  if (!leads.length) corpo = h('section', { class: 'nx-card' }, h('p', { text: 'Nenhum lead entregue a você ainda. Quando o Alexandre entregar, eles aparecem aqui.' }));
-  else if (SOC.visao === 'hoje') {
-    const sua = leads.filter((l) => l.bola === 'voce'), conv = leads.filter((l) => l.etapa === 'Em conversa' || l.etapa === 'Convite enviado');
-    corpo = [h('section', { class: 'nx-card' }, h('h2', { text: 'Sua vez (' + sua.length + ')' }), lista(sua, 'Nada esperando por você agora.')),
-      h('section', { class: 'nx-card' }, h('h2', { text: 'Em conversa ou com convite (' + conv.length + ')' }), lista(conv, 'Nenhum lead em conversa.'))];
-  } else if (SOC.visao === 'conversas') {
-    const com = leads.filter((l) => msgsDe(l.codigo).some((m) => m.quem === 'Lead' || m.tipo === 'Mensagem no privado')).sort((a, b) => String(b.ultimo).localeCompare(String(a.ultimo)));
-    corpo = h('section', { class: 'nx-card' }, h('h2', { text: 'Conversas com resposta ou no privado (' + com.length + ')' }), lista(com, 'Nenhuma conversa ainda.'));
-  } else if (SOC.visao === 'leads') {
-    const q = SOC.busca.trim().toLowerCase();
-    const et = [...new Set(leads.map((l) => l.etapa).filter(Boolean))];
-    const campo = h('input', { type: 'search', placeholder: 'Buscar por nome ou código', 'aria-label': 'Buscar lead', value: SOC.busca });
-    const sel = h('select', { 'aria-label': 'Etapa' }, h('option', { value: '', text: 'Todas as etapas' }), et.map((e) => h('option', { value: e, text: e })));
-    sel.value = SOC.etapa;
-    const alvo = h('div', {});
-    const desenha = () => { const v = leads.filter((l) => (!SOC.etapa || l.etapa === SOC.etapa) && (!q && !SOC.busca ? true : (l.nome + ' ' + l.codigo).toLowerCase().includes(SOC.busca.trim().toLowerCase()))); alvo.replaceChildren(h('p', { class: 'aviso-pequeno', text: v.length + ' de ' + leads.length + ' leads' + (v.length > 60 ? ' (mostrando 60; use a busca)' : '') }), lista(v, 'Nenhum lead com esse filtro.')); };
-    campo.addEventListener('input', () => { SOC.busca = campo.value; desenha(); }); sel.addEventListener('change', () => { SOC.etapa = sel.value; desenha(); });
-    desenha();
-    corpo = h('section', { class: 'nx-card' }, h('div', { class: 'linha' }, campo, sel), alvo);
-  } else {
-    const et = ['Na fila', 'Abordado, sem resposta', 'Em conversa', 'Convite enviado', 'Saiu da fila', 'Pulado'], mx = Math.max(1, ...et.map((e) => n((l) => l.etapa === e)));
-    corpo = [h('div', { class: 'nx-kpis' },
-      h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: 'Meus leads' }), h('span', { class: 'num', text: String(leads.length) })),
-      h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: 'Responderam' }), h('span', { class: 'num', text: String(n((l) => l.respondeu)) })),
-      h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: 'Convites enviados' }), h('span', { class: 'num', text: String(n((l) => l.convidado)) })),
-      h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: 'Reuniões feitas' }), h('span', { class: 'num', text: String(n((l) => l.reuniao_feita)) }))),
-      h('section', { class: 'nx-card' }, h('h2', { text: 'Leads por etapa' }), et.map((e) => { const t = n((l) => l.etapa === e), bi = h('i'); bi.style.width = Math.max(2, t / mx * 100) + '%'; bi.style.background = '#2BB3A3'; return h('div', { class: 'nx-hbar' }, h('span', { text: e }), h('div', { class: 'nx-prog' }, bi), h('strong', { text: String(t) })); }))];
-  }
-  painel('social', cab('Social Selling', sub), abas, corpo, d && d.atualizado_em ? h('p', { class: 'nx-asof', text: 'Dados de ' + dataHora(d.atualizado_em) + '.' }) : null);
+  try {
+    if (!SOCIAL) {
+      if (!window.montaSocial) await carregarScript('social-site.js?v=1');
+      const secao = h('section', { id: 'painel-social', class: 'nx-panel' });
+      document.body.append(secao); // o script procura a seção pelo id enquanto monta
+      const loja = {}, avisos = [];
+      const guardar = (d) => { loja.social_leads = d.leads || []; loja.social_msgs = d.msgs || []; loja.social_busca = d.busca || []; loja.social_estado = d.estado || []; loja.social_decisoes = d.decisoes || []; loja.social_notas = d.notas || []; };
+      const recarregar = async () => { guardar(await rpc('pc_social')); avisos.forEach((f) => f()); };
+      const bancoDe = {
+        doc: (caminho) => { const [, , col, id] = caminho.split('/'); return {
+          set: async (o) => { if (col === 'social_decisoes') { await rpc('pc_social_decidir', { p_id: id, p_dados: o }); await recarregar(); } },
+          update: async (o) => { if (col === 'social_notas' && o && o.feito) { await rpc('pc_social_nota_feito', { p_id: id }); await recarregar(); } },
+          delete: async () => { await rpc(col === 'social_decisoes' ? 'pc_social_desfazer' : 'pc_social_nota_apagar', col === 'social_decisoes' ? { p_id: id } : { p_id: id }); await recarregar(); } }; },
+        collection: () => ({ add: async (o) => { await rpc('pc_social_nota_add', { p_codigo: o.codigo, p_texto: o.texto, p_lembrar: o.lembrar_em || null }); await recarregar(); } }) };
+      guardar(await rpc('pc_social'));
+      window.montaSocial({ data: (n) => ({ status: 'ok', data: loja[n] || [] }), onData: (f) => avisos.push(f), calc: () => {} }, { admin: !!(EST && EST.perfil === 'admin'), use: async (k) => (k === 'db' ? bancoDe : null) });
+      SOCIAL = { secao, guardar, avisos };
+    } else {
+      SOCIAL.guardar(await rpc('pc_social'));
+    }
+  } catch (e) { return trataErro(e, telaSocial); }
+  painel('social', SOCIAL.secao);
+  SOCIAL.avisos.forEach((f) => f());
 }
 
-// ---------- Leads do site (pedidos de raio-x, perfil, momento) ----------
 // Leads do site: cada pessoa vê só os pedidos de raio-x entregues a ela ou conquistados por ela (o servidor filtra em pc_leads_site).
 async function telaLeads() {
   carregandoNoPainel('leads');
