@@ -58,6 +58,7 @@ const ICONES = {
   desempenho: 'M3 3v18h18 M7 14l4-4 4 4 5-6',
   jornada: 'M3 12h4l3-8 4 16 3-8h4',
   social: 'M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z',
+  site: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M2 12h20 M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z',
   pendencias: 'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
 };
 function icone(nome) {
@@ -76,6 +77,7 @@ const TELAS = [
   { chave: 'jornada', rotulo: 'Jornada', abrir: () => telaJornada() },
   { chave: 'pendencias', rotulo: 'Pendências', abrir: () => telaPendencias() },
   { chave: 'social', rotulo: 'Social Selling', abrir: () => telaSocial() },
+  { chave: 'site', rotulo: 'Site', abrir: () => telaSite() },
   { chave: 'resumo', rotulo: 'Resumo comercial', abrir: () => telaResumo() },
   { chave: 'contatos', rotulo: 'Em conversa', abrir: () => telaLista() },
   { chave: 'acessos', rotulo: 'Acessos', abrir: () => telaAcessos() },
@@ -302,7 +304,7 @@ async function fotos(chaves) {
 function dataFoto(r, chave) { return r && r[chave] && r[chave].fonte_em ? dataHora(r[chave].fonte_em) : 'sem data'; }
 function falta(f, chaves) { return chaves.filter((c) => !f[c]); }
 function semFoto(ativa, nomes) {
-  painel(ativa, cab({ desempenho: 'Desempenho', pendencias: 'Pendências', jornada: 'Jornada', social: 'Social Selling' }[ativa], null),
+  painel(ativa, cab({ desempenho: 'Desempenho', pendencias: 'Pendências', jornada: 'Jornada', social: 'Social Selling', site: 'Site' }[ativa], null),
     h('section', { class: 'nx-card' }, h('p', { text: 'Ainda não há fotografia de: ' + nomes.join(', ') + '. A rotina que gera os números precisa rodar.' })));
 }
 function barraEmpilhada(partes) {
@@ -920,6 +922,145 @@ async function telaSocial() {
     h('section', { class: 'nx-card' }, h('h2', { text: 'Contas por etapa' }), linhas),
     h('section', { class: 'nx-card' }, h('h2', { text: 'Mensagens por semana' }),
       h('p', { class: 'aviso-pequeno', text: 'Azul-escuro: nossas. Verde-água: do lead. Semanas sem mensagem não aparecem.' }), h('div', { class: 'nx-funil nx-semanal' }, colunas)));
+}
+
+// ---------- Site (Google, visitas, Pixel) ----------
+function graficoDuplo(linhas, rotA, rotB, corA, corB, aria) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const W = 640, Hh = 190, mb = 26, mt = 12;
+  const max = Math.max(1, ...linhas.map((l) => Math.max(l.a, l.b)));
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', aria);
+  const bw = W / linhas.length;
+  const barra = (i, off, v, cor, tit) => {
+    const alt = (Hh - mb - mt) * (v / max); const al = Math.max(alt, v ? 3 : 1);
+    const r = document.createElementNS(ns, 'rect');
+    r.setAttribute('x', String(i * bw + bw * (0.08 + off))); r.setAttribute('width', String(bw * 0.4));
+    r.setAttribute('y', String(Hh - mb - al)); r.setAttribute('height', String(al)); r.setAttribute('rx', '2'); r.setAttribute('fill', v ? cor : '#E1E7F0');
+    const t = document.createElementNS(ns, 'title'); t.textContent = tit; r.append(t); svg.append(r);
+  };
+  linhas.forEach((l, i) => {
+    barra(i, 0, l.a, corA, dm(l.dia) + ': ' + l.a + ' ' + rotA);
+    barra(i, 0.42, l.b, corB, dm(l.dia) + ': ' + l.b + ' ' + rotB);
+    if (i % 7 === 0 || i === linhas.length - 1) {
+      const x = document.createElementNS(ns, 'text'); x.setAttribute('x', String(i * bw + bw / 2)); x.setAttribute('y', String(Hh - 8));
+      x.setAttribute('text-anchor', 'middle'); x.setAttribute('font-size', '10.5'); x.setAttribute('fill', '#68758C'); x.textContent = dm(l.dia); svg.append(x);
+    }
+  });
+  return h('div', { class: 'nx-chart' }, svg);
+}
+function tabelaSimples(cols, linhas) {
+  return h('div', { class: 'nx-rolagem' }, h('table', { class: 'nx-tab' },
+    h('thead', {}, h('tr', {}, cols.map((c, i) => h('th', { class: i ? 'n' : '', text: c })))),
+    h('tbody', {}, linhas.map((l) => h('tr', {}, l.map((v, i) => h('td', { class: i ? 'n' : '', text: String(v) })))))));
+}
+function kpiSimples(rot, num, nota) {
+  return h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: rot }), h('span', { class: 'num', text: num }), nota ? h('span', { class: 'nota', text: nota }) : null);
+}
+function grupoOrigem(canal, origem) {
+  const o = String(origem || '').toLowerCase();
+  if (o === '(direct)') return 'Direto';
+  if (o === 'google') return 'Google';
+  if (o.indexOf('facebook') >= 0) return 'Facebook';
+  if (o === 'ig' || o.indexOf('instagram') >= 0) return 'Instagram';
+  if (o === 'bio') return 'Link da bio';
+  if (o.indexOf('whatsapp') >= 0 || o === 'wa') return 'WhatsApp';
+  return 'Outros';
+}
+async function telaSite() {
+  carregandoNoPainel('site');
+  let f, r;
+  try { ({ f, r } = await fotos(['site'])); } catch (e) { return trataErro(e, telaSite); }
+  if (!f.site) return semFoto('site', ['site']);
+  const g = f.site.google, px = f.site.pixel, ga = f.site.ga;
+  const n0 = (v) => String(Math.round(Number(v)));
+  const n1 = (v) => Number(v).toFixed(1).replace('.', ',');
+  const pc = (v) => (Number(v) * 100).toFixed(1).replace('.', ',') + '%';
+  const soma = (arr, c) => arr.reduce((t, x) => t + Number(x[c]), 0);
+
+  // Google
+  const dia = g.diario;
+  const cl = soma(dia, 'clicks'), im = soma(dia, 'impressions');
+  const posMedia = im ? dia.reduce((t, x) => t + Number(x.position) * Number(x.impressions), 0) / im : 0;
+  const ult7 = dia.slice(-7), ant7 = dia.slice(-14, -7);
+  const v7 = (c) => soma(ult7, c), a7 = (c) => soma(ant7, c);
+  const delta = (c) => { const d = v7(c) - a7(c); return (d > 0 ? '+' : '') + d + ' contra os 7 dias antes'; };
+  const periodo7 = dm(ult7[0].date) + ' a ' + dm(ult7[ult7.length - 1].date);
+
+  // Pixel
+  const ev = (arr, nome) => soma(arr.filter((x) => x.evento === nome), 'eventos');
+  const dias = [...new Set(px.eventos.map((x) => x.data))].sort();
+  const cel = (arr, d, nome) => soma(arr.filter((x) => x.data === d && x.evento === nome), 'eventos');
+  const linhasPx = dias.map((d) => [dm(d),
+    cel(px.eventos, d, 'PageView') + ' (' + cel(px.servidor, d, 'PageView') + ')',
+    cel(px.eventos, d, 'Contact') + ' (' + cel(px.servidor, d, 'Contact') + ')',
+    cel(px.eventos, d, 'Lead') + ' (' + cel(px.servidor, d, 'Lead') + ')']);
+
+  // Visitas (GA4)
+  const org = ga.origens;
+  const vis = soma(org, 'sessoes'), eng = soma(org, 'engajadas');
+  const gr = {}; org.forEach((x) => { const k = grupoOrigem(x.canal, x.origem); gr[k] = (gr[k] || 0) + Number(x.sessoes); });
+  const grupos = Object.keys(gr).sort((a, b) => gr[b] - gr[a]);
+  const maxG = Math.max(1, ...grupos.map((k) => gr[k]));
+  const barrasOrigem = grupos.map((k) => {
+    const bi = h('i'); bi.style.width = Math.max(2, gr[k] / maxG * 100) + '%'; bi.style.background = k === 'Google' ? '#2BB3A3' : '#162947';
+    return h('div', { class: 'nx-hbar' }, h('span', { text: k }), h('div', { class: 'nx-prog' }, bi), h('strong', { text: String(gr[k]) }), h('small', { text: pc(gr[k] / vis) }));
+  });
+  const porDia = {}; org.forEach((x) => { const p = porDia[x.data] || (porDia[x.data] = { dia: x.data, a: 0, b: 0 }); p.a += Number(x.sessoes); p.b += Number(x.engajadas); });
+  const serieVis = Object.values(porDia).sort((a, b) => (a.dia < b.dia ? -1 : 1));
+  const foraGoogle = vis ? (vis - (gr.Google || 0)) / vis : 0;
+  const semAdequado = (t) => String(t).replace('State of ', '');
+  const cidadesTab = ga.cidades.slice(0, 12).map((c) => [c.cidade + ' (' + semAdequado(c.estado) + ')', c.sessoes, c.usuarios]);
+
+  const takeaway = h('p', { class: 'nx-sub' }, 'Nos últimos 90 dias o Google mostrou o site ', h('b', { text: n0(im) }), ' vezes e levou ', h('b', { text: n0(cl) }),
+    ' cliques. As visitas medidas pelo GA4 somam ', h('b', { text: n0(vis) }), ', e só ', h('b', { text: pc(1 - foraGoogle) }), ' vêm do Google.');
+
+  painel('site',
+    h('header', {}, h('h1', { class: 'nx-h1', text: 'Site' }), takeaway,
+      h('p', { class: 'nx-asof', text: 'Fotografia de ' + dataFoto(r, 'site') + '. O Google atrasa 2 a 3 dias; o GA4 mede desde 20/11/2026; o Pixel, só os últimos 7 dias. Só totais, sem dado de pessoa.' })),
+
+    h('h2', { class: 'nx-sec', text: 'Google (buscas), 90 dias' }),
+    h('div', { class: 'nx-kpis' },
+      kpiSimples('Aparições', n0(im), 'Últimos 7 dias com dado (' + periodo7 + '): ' + v7('impressions') + ' · ' + delta('impressions')),
+      kpiSimples('Cliques', n0(cl), 'Últimos 7: ' + v7('clicks') + ' · ' + delta('clicks')),
+      kpiSimples('Taxa de clique', im ? pc(cl / im) : '0%', 'Cliques divididos por aparições'),
+      kpiSimples('Posição média', n1(posMedia), 'Média ponderada. Até 10 é a 1ª página.')),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Aparições e cliques por dia' }),
+      h('p', { class: 'aviso-pequeno', text: 'Azul-escuro: aparições. Verde-água: cliques.' }),
+      graficoDuplo(dia.map((x) => ({ dia: x.date, a: Number(x.impressions), b: Number(x.clicks) })), 'aparição(ões)', 'clique(s)', '#162947', '#2BB3A3', 'Aparições e cliques por dia no Google, últimos 90 dias')),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'O que as pessoas buscam' }),
+      h('p', { class: 'aviso-pequeno', text: 'Quase tudo é busca pela marca (“nx”). Busca por serviço aparece, mas na posição 70 a 85.' }),
+      tabelaSimples(['Busca', 'Cliques', 'Aparições', 'Posição'], g.consultas.map((x) => [x.query, x.clicks, x.impressions, n1(x.position)]))),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Páginas que aparecem' }),
+      tabelaSimples(['Página', 'Cliques', 'Aparições', 'Posição'], g.paginas.map((x) => [x.page.replace('https://nx1digital.com.br', '') || '/', x.clicks, x.impressions, n1(x.position)]))),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Aparelho' }),
+      tabelaSimples(['Aparelho', 'Cliques', 'Aparições', 'Posição'], g.dispositivos.map((x) => [x.device === 'MOBILE' ? 'Celular' : (x.device === 'DESKTOP' ? 'Computador' : x.device), x.clicks, x.impressions, n1(x.position)]))),
+
+    h('h2', { class: 'nx-sec', text: 'Visitas (GA4), desde 20/11/2026' }),
+    h('div', { class: 'nx-kpis' },
+      kpiSimples('Visitas', n0(vis), 'Sessões medidas'),
+      kpiSimples('Visitas que engajaram', pc(vis ? eng / vis : 0), 'Ficaram tempo ou viram mais de uma página'),
+      kpiSimples('Fora do Google', pc(foraGoogle), 'Direto, redes sociais, link da bio e outros'),
+      kpiSimples('Fora do Brasil', n0(ga.fora_brasil_sessoes), 'Sessões; muita é robô ou servidor de rede social')),
+    h('div', { class: 'nx-grid' },
+      h('section', { class: 'nx-card' }, h('h2', { text: 'De onde vêm' }), barrasOrigem),
+      h('section', { class: 'nx-card' }, h('h2', { text: 'Visitas por dia' }),
+        h('p', { class: 'aviso-pequeno', text: 'Azul-escuro: visitas. Verde-água: as que engajaram.' }),
+        graficoDuplo(serieVis, 'visita(s)', 'engajada(s)', '#162947', '#2BB3A3', 'Visitas por dia no site'))),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Cidades no Brasil (12 maiores)' }),
+      h('p', { class: 'aviso-pequeno', text: 'Podem entrar acessos da própria equipe.' }),
+      tabelaSimples(['Cidade', 'Visitas', 'Pessoas'], cidadesTab)),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Por onde entram' }),
+      tabelaSimples(['Página', 'Visitas', 'Pessoas', 'Engajaram'], ga.entradas.slice(0, 12).map((x) => [x.pagina, x.sessoes, x.usuarios, x.engajadas]))),
+
+    h('h2', { class: 'nx-sec', text: 'Pixel da Meta, 7 dias' }),
+    h('div', { class: 'nx-kpis' },
+      kpiSimples('Páginas vistas', n0(ev(px.eventos, 'PageView')), n0(ev(px.servidor, 'PageView')) + ' chegaram também pelo servidor'),
+      kpiSimples('Cliques em contato', n0(ev(px.eventos, 'Contact')), n0(ev(px.servidor, 'Contact')) + ' pelo servidor'),
+      kpiSimples('Leads', n0(ev(px.eventos, 'Lead')), n0(ev(px.servidor, 'Lead')) + ' pelo servidor')),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Eventos por dia' }),
+      h('p', { class: 'aviso-pequeno', text: 'Cada célula traz o total e, entre parênteses, quantos vieram pelo servidor. Dias sem evento não aparecem. Pode haver teste da própria equipe.' }),
+      tabelaSimples(['Dia', 'Página vista', 'Contato', 'Lead'], linhasPx)));
 }
 
 // ---------- Partida ----------

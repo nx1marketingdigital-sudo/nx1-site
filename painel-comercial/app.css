@@ -168,6 +168,7 @@ footer{color:rgba(255,255,255,.6);font-size:13px;text-align:center;padding:8px}
 .nx-tab th{text-align:left;font-weight:600;color:var(--suave);padding:8px 10px;border-bottom:1px solid var(--linha);white-space:nowrap}
 .nx-tab td{padding:9px 10px;border-bottom:1px solid var(--linha);vertical-align:top}
 .nx-tab td.n{text-align:right;font-variant-numeric:tabular-nums}
+.nx-tab th.n{text-align:right}
 
 /* Olhinho da senha */
 .campo-senha{position:relative;display:block}
