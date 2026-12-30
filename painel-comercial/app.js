@@ -50,6 +50,7 @@ function modo(nome) { document.body.className = nome; }
 
 const ICONES = {
   resumo: 'M3 3h7v9H3z M14 3h7v5h-7z M14 12h7v9h-7z M3 16h7v5H3z',
+  marketing_intelligence: 'M3 3v18h18 M7 16l4-5 3 3 5-7',
   contatos: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
   acessos: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
   equipe: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
@@ -79,6 +80,7 @@ const TELAS = [
   { chave: 'contatos', grupo: 'comercial', rotulo: 'Em conversa', abrir: () => telaLista() },
   { chave: 'social', grupo: 'comercial', rotulo: 'Social Selling', abrir: () => telaSocial() },
   { chave: 'leads', grupo: 'comercial', rotulo: 'Leads do site', abrir: () => telaLeads() },
+  { chave: 'marketing_intelligence', grupo: 'comercial', rotulo: 'Marketing Intelligence', abrir: () => telaMI() },
 ];
 let EST = null;
 function pode(chave) { return !!(EST && EST.permissoes && EST.permissoes.includes(chave)); }
@@ -594,6 +596,31 @@ async function telaSocial() {
   } catch (e) { return trataErro(e, telaSocial); }
   painel('social', SOCIAL.secao);
   SOCIAL.avisos.forEach((f) => f());
+}
+
+// Marketing Intelligence no site: a mesma ferramenta do Painel Operação NX1 (arquivos mi-*.js, gerados dela).
+// Cada pessoa tem os seus diagnósticos e oportunidades (pc_mi_listar, pc_mi_gravar), que só ela vê.
+let MI = null;
+async function telaMI() {
+  carregandoNoPainel('marketing_intelligence');
+  try {
+    if (!MI) {
+      for (const f of ['mi-dados1.js', 'mi-dados2.js', 'mi-app.js']) await carregarScript(f + '?v=1');
+      const registros = await rpc('pc_mi_listar');
+      const uid = EST && EST.user_id;
+      const colecao = { get: async () => ({ docs: registros.map((d) => ({ data: () => d })) }),
+        doc: (id) => ({ set: async (o) => { await rpc('pc_mi_gravar', { p_id: id, p_dados: o }); }, delete: async () => { await rpc('pc_mi_apagar', { p_id: id }); } }) };
+      window.claude = { use: async (k) => {
+        if (k === 'db') return { collection: () => colecao };
+        if (k === 'user') return { id: async () => uid };
+        if (k === 'downloads') return { save: async ({ filename, data }) => { const u = URL.createObjectURL(data instanceof Blob ? data : new Blob([data])), a = document.createElement('a'); a.href = u; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(u), 9000); } };
+        return null; } };
+      const caixa = h('section', { id: 'painel-mi', class: 'nx-panel' });
+      MI = { caixa, montada: false };
+    }
+    painel('marketing_intelligence', MI.caixa);
+    if (!MI.montada) { MI.montada = true; window.nxMI(MI.caixa, { input: () => null, onInput: () => {} }); } // monta já dentro da página: a camada de avisos precisa dela
+  } catch (e) { return trataErro(e, telaMI); }
 }
 
 // Leads do site: cada pessoa vê só os pedidos de raio-x entregues a ela ou conquistados por ela (o servidor filtra em pc_leads_site).
