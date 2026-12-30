@@ -42,6 +42,7 @@ const ICONES = {
   contatos: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
   acessos: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
   equipe: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M23 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
+  ajuda: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3 M12 17h.01',
   sair: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9',
   atividade: 'M22 12h-4l-3 9L9 3l-3 9H2',
   desempenho: 'M3 3v18h18 M7 14l4-4 4 4 5-6',
@@ -85,6 +86,7 @@ function painel(ativa, ...conteudo) {
     }));
   const lateral = h('aside', { class: 'nx-side' },
     h('img', { class: 'logo', src: 'logo.svg', alt: 'NX1 Marketing Digital' }), menu,
+    TUTORIAIS[ativa] ? h('button', { type: 'button', class: 'nx-item tut-abre', onclick: () => iniciarTutorial(TUTORIAIS[ativa]) }, icone('ajuda'), h('span', { text: 'Tutorial desta tela' })) : null,
     h('div', { class: 'nx-pe' },
       h('div', { class: 'quem' }, h('strong', { text: (EST && EST.nome) || '' }), EST && EST.perfil === 'admin' ? 'Administrador' : 'Equipe comercial'),
       h('button', { type: 'button', class: 'nx-item', onclick: sair }, icone('sair'), h('span', { text: 'Sair' }))));
@@ -92,6 +94,70 @@ function painel(ativa, ...conteudo) {
   raiz.replaceChildren(h('div', { class: 'nx' }, lateral, principal));
   const t = principal.querySelector('h1');
   if (t) foco(t);
+}
+
+// Tutorial guiado (igual ao do Marketing Intelligence): anel em volta do que está sendo explicado e uma janela com o passo.
+const TUTORIAIS = {
+  resumo: [
+    { t: 'Resumo comercial', d: 'Esta tela mostra o que está com você hoje. Ela atualiza sozinha: quando o Alexandre entrega um lead ou você grava uma decisão ou anotação, os números mudam.' },
+    { alvo: '.nx-kpis', t: 'Os quatro números', d: 'Meus leads: quantos leads do Social Selling estão com você. Com você agora: leads em que a próxima jogada é sua. Lembretes: anotações com data de hoje ou atrasadas. Pedidos do site sem raio-x: quem pediu e ainda não recebeu. Número em vermelho pede ação.' },
+    { alvo: '.nx-grid', t: 'Etapas e lembretes', d: 'À esquerda, seus leads por etapa (na fila, abordado, em conversa, convite, reunião). À direita, seus lembretes por data. Para agir, abra o Social Selling.' },
+    { alvo: '.nx-main section.nx-card:last-of-type', t: 'Pedidos do site', d: 'Pedidos de raio-x entregues a você. Os dados de contato ficam em Leads do site.' }
+  ],
+  social: [
+    { t: 'Social Selling', d: 'Aqui estão só os leads entregues a você ou que você conquistou. Cada lead tem a conversa, o próximo passo e suas anotações. Nada daqui é enviado ao lead: você decide e age no Instagram.' },
+    { alvo: '#painel-social .ss-abas', t: 'As quatro visões', d: 'Hoje: o que só você resolve agora. Conversas: leads que já responderam, com a conversa inteira. Leads: todos os seus, em quadro ou lista, com filtros. Resultados: como a frente está indo.' },
+    { alvo: '#ss-busca', t: 'Busca', d: 'Procure por nome, cidade, assunto ou código. A tecla "/" leva você direto para cá.' },
+    { alvo: '#ss-corpo', t: 'O conteúdo da visão', d: 'Clique no nome de um lead para abrir a ficha na lateral. Na ficha você vê a conversa, decide (retomar ou deixar parado) e guarda anotações.' },
+    { t: 'Anotações e lembretes', d: 'Na ficha, escreva uma anotação e, se quiser, escolha uma data em "Lembrar em". No dia, ela aparece no seu Resumo. Anotações e decisões são só suas.' }
+  ],
+  leads: [
+    { t: 'Leads do site', d: 'Aqui ficam os pedidos de raio-x que o Alexandre entregou a você ou que você conquistou. Só você vê os seus.' },
+    { alvo: '.nx-kpis', t: 'Os números', d: 'Quantos pedidos você tem, quantos já receberam o raio-x, quantos ainda não e quantos estão parados e pedem atenção.' },
+    { alvo: '.lc-card', t: 'Falar com o lead', d: 'Cada pedido traz o nome, a empresa e os botões de WhatsApp, e-mail e Instagram. Só entra quem aceitou ser contatado. Use o contato para falar com a pessoa e não repasse a ninguém.' },
+    { alvo: '.nx-main section.nx-card:last-of-type', t: 'Seus pedidos', d: 'A lista com código, data, origem, perfil e a etapa do raio-x de cada pedido.' }
+  ]
+};
+
+function iniciarTutorial(passos) {
+  if (!passos || !passos.length || document.getElementById('tut-fundo')) return;
+  let i = 0;
+  const fundo = h('div', { id: 'tut-fundo', class: 'tut-fundo' });
+  const anel = h('div', { class: 'tut-anel', 'aria-hidden': 'true' });
+  const jan = h('div', { class: 'tut-janela', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'tut-t' });
+  const antes = document.activeElement;
+  const fim = () => { document.removeEventListener('keydown', teclas, true); window.removeEventListener('resize', pinta); fundo.remove(); anel.remove(); jan.remove(); if (antes && antes.focus) antes.focus(); };
+  const teclas = (e) => { if (e.key === 'Escape') { e.preventDefault(); fim(); } else if (e.key === 'ArrowRight') { e.preventDefault(); ir(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(-1); } };
+  const ir = (d) => { const n = i + d; if (n < 0) return; if (n >= passos.length) return fim(); i = n; desenha(); };
+  const pinta = () => {
+    const p = passos[i], alvo = p.alvo ? document.querySelector(p.alvo) : null;
+    if (!alvo) { anel.hidden = true; jan.style.left = '50%'; jan.style.top = '50%'; jan.style.transform = 'translate(-50%,-50%)'; return; }
+    const b = alvo.getBoundingClientRect(), m = 8;
+    anel.hidden = false;
+    anel.style.left = Math.max(4, b.left - m) + 'px'; anel.style.top = Math.max(4, b.top - m) + 'px';
+    anel.style.width = Math.min(innerWidth - 8, b.width + m * 2) + 'px'; anel.style.height = Math.min(innerHeight - 8, b.height + m * 2) + 'px';
+    jan.style.transform = 'none';
+    const w = jan.offsetWidth, hh = jan.offsetHeight, abaixo = b.bottom + m + 14 + hh <= innerHeight, acima = b.top - m - 14 - hh >= 0;
+    let y = abaixo ? b.bottom + m + 14 : acima ? b.top - m - 14 - hh : Math.max(12, innerHeight - hh - 12);
+    let x = Math.min(Math.max(12, b.left), Math.max(12, innerWidth - w - 12));
+    jan.style.left = x + 'px'; jan.style.top = Math.max(12, y) + 'px';
+  };
+  const desenha = () => {
+    const p = passos[i], ultimo = i === passos.length - 1;
+    const voltar = h('button', { type: 'button', class: 'tut-bt', text: 'Voltar', onclick: () => ir(-1) }); voltar.disabled = i === 0;
+    const prox = h('button', { type: 'button', class: 'tut-bt forte', text: ultimo ? 'Concluir' : 'Próximo', onclick: () => ir(1) });
+    jan.replaceChildren(
+      h('p', { class: 'tut-pg', text: 'Passo ' + (i + 1) + ' de ' + passos.length }),
+      h('h2', { id: 'tut-t', class: 'tut-t', text: p.t }), h('p', { class: 'tut-d', text: p.d }),
+      h('div', { class: 'tut-acoes' }, h('button', { type: 'button', class: 'tut-bt txt', text: 'Fechar', onclick: fim }), h('span', { class: 'tut-esp' }), voltar, prox));
+    const alvo = p.alvo ? document.querySelector(p.alvo) : null;
+    if (alvo && alvo.scrollIntoView) alvo.scrollIntoView({ block: 'center', behavior: 'instant' });
+    pinta(); prox.focus({ preventScroll: true });
+  };
+  document.body.append(fundo, anel, jan);
+  document.addEventListener('keydown', teclas, true); window.addEventListener('resize', pinta);
+  fundo.addEventListener('click', fim);
+  desenha();
 }
 
 function cab(titulo, sub) {

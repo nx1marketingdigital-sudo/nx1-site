@@ -334,3 +334,21 @@ button.mini{min-height:36px;padding:6px 12px;font-size:13px}
 .ss-form select{font:inherit;font-size:.86rem;min-height:44px;border:1px solid #CFD8E6;border-radius:11px;padding:0 10px;color:#162947;background:#fff;max-width:100%}
 .ss-form.nx-trazer input{min-height:44px;width:100%;font-size:16px}
 .ss-ficha details summary{cursor:pointer;min-height:40px;align-content:center}
+.tut-fundo{position:fixed;inset:0;z-index:900;background:transparent}
+.tut-anel{position:fixed;z-index:901;border-radius:14px;pointer-events:none;box-shadow:0 0 0 9999px rgba(10,20,40,.62),0 0 0 3px #17907F inset;transition:all .2s ease}
+.tut-anel[hidden]{display:none}
+.tut-fundo:has(~ .tut-anel[hidden]){background:rgba(10,20,40,.62)}
+.tut-janela{position:fixed;z-index:902;width:min(380px,calc(100vw - 24px));background:#fff;color:#14213a;border-radius:14px;padding:18px 20px;box-shadow:0 14px 40px rgba(10,20,40,.35);display:flex;flex-direction:column;gap:8px}
+.tut-pg{margin:0;font-size:.78rem;color:#5C6980;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.tut-t{margin:0;font-size:1.1rem}
+.tut-d{margin:0;font-size:.95rem;line-height:1.5}
+.tut-acoes{display:flex;gap:8px;align-items:center;margin-top:6px}
+.tut-esp{flex:1}
+.tut-bt{min-height:42px;padding:8px 16px;border-radius:9px;border:1px solid #C9D3E3;background:#fff;color:#162947;font:inherit;font-weight:700;cursor:pointer}
+.tut-bt.forte{background:#162947;border-color:#162947;color:#fff}
+.tut-bt.txt{border-color:transparent;background:transparent;color:#5C6980}
+.tut-bt:disabled{opacity:.45;cursor:default}
+.tut-bt:focus-visible{outline:2px solid #17907F;outline-offset:2px}
+.tut-abre{margin-top:auto}
+
+.tut-abre+.nx-pe{margin-top:0}
