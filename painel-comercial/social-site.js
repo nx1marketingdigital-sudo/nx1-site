@@ -17,7 +17,10 @@ const link = (rot, href) => { if (!/^https?:\/\//.test(String(href || ''))) retu
 const dados = n => { const d = dash.data(n); return d.status === 'ok' && d.data ? d.data : []; };
 const ETAPAS = [['Na fila',''],['Abordado, sem resposta','abordado'],['Em conversa','conversa'],['Convite enviado','convite'],['Reunião','reuniao'],['Pulado',''],['Saiu da fila','']];
 const tagEtapa = e => el('span', 'ss-tag ' + (ETAPAS.find(x => x[0] === e) || [0, ''])[1], e);
-const BOLA = {voce: 'Você decide', iris: 'Íris', lead: 'Esperando o lead responder', ninguem: 'Sem ação prevista'};
+const BOLA = {voce: 'Você decide', iris: 'Íris', lead: 'Esperando o lead responder', ninguem: 'Sem ação prevista', equipe: 'Com o vendedor'};
+// No painel do comercial, a pessoa vê só os leads dela: a bola "equipe" é dela, e quem fala com o lead é ela, não a Íris.
+const EQUIPE = typeof claude !== 'undefined' && claude.admin === false;
+const rotBola = l => l.bola === 'equipe' ? (EQUIPE ? 'Com você' : 'Com ' + (l.vendedor || 'o vendedor')) : BOLA[l.bola] || '';
 
 document.getElementById('painel-social').innerHTML = `
 <div class="ss-topo"><h2>Social Selling NX1</h2><div class="ss-estado"><span class="ss-chip" id="ss-chip" data-source="social_estado"></span><span id="ss-medido" data-source="social_estado" data-field="gerado_em" data-row="0"></span></div></div>
@@ -49,7 +52,7 @@ const lembrar = () => { try { sessionStorage.setItem(CHAVE, JSON.stringify({em: 
 const idDe = c => String(c).replace('#', 'n').replace(/[^\w.-]/g, '_');
 const chaveBusca = b => 'busca-' + idDe(String(b.perfil || b.nome).replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, ''));
 // Decisão sobre lead já cumprida vale só até a próxima leitura dos dados: se a vez voltar a ser dele, a pergunta reaparece.
-const decisao = id => { const lido = Date.parse((dados('social_estado')[0] || {}).gerado_em) || 0; return dados('social_decisoes').find(d => d.id === id && (d.estado !== 'feito' || id.startsWith('busca-') || Date.parse(d.fechado_em || d.em) >= lido)); };
+const decisao = id => { const lido = Date.parse((dados('social_estado')[0] || {}).gerado_em) || 0; return dados('social_decisoes').find(d => d.id === id && (!EQUIPE || d.decisao === 'parar') && (d.estado !== 'feito' || id.startsWith('busca-') || Date.parse(d.fechado_em || d.em) >= lido)); };
 const notasDe = c => dados('social_notas').filter(n => n.codigo === c).sort((a, b) => String(b.em).localeCompare(String(a.em)));
 const avisar = t => { const e = document.getElementById('ss-erro'); e.textContent = t || ''; e.hidden = !t; };
 const gravar = async (fn, botao) => {
@@ -61,7 +64,7 @@ const decidir = (lista, escolha, botao) => gravar(db => Promise.all(lista.map(p 
 const desfazer = (d, botao) => gravar(db => db.doc('data/team/social_decisoes/' + d.id).delete(), botao);
 const ROTULO = {retomar: 'Retomar', parar: 'Deixar parado', aprovar: 'Entrar na fila', recusar: 'Não usar'};
 const pendencias = () => [
-  ...dados('social_leads').filter(l => l.bola === 'voce').map(l => ({id: idDe(l.codigo), codigo: l.codigo, nome: l.nome, perfil: l.perfil, meta: [l.setor, 'último contato ' + faz(l.ultimo)].filter(Boolean).join(' · '), texto: l.passo, sim: 'retomar', nao: 'parar', lead: l})),
+  ...dados('social_leads').filter(l => l.bola === (EQUIPE ? 'equipe' : 'voce')).map(l => ({id: idDe(l.codigo), codigo: l.codigo, nome: l.nome, perfil: l.perfil, meta: [l.setor, l.ultimo ? 'último contato ' + faz(l.ultimo) : 'ainda sem contato'].filter(Boolean).join(' · '), texto: l.passo, sim: 'retomar', nao: 'parar', lead: l})),
   ...dados('social_busca').filter(b => /^PODE/.test(b.situacao) && !b.na_fila).map(b => ({id: chaveBusca(b), codigo: '', nome: b.nome, perfil: b.perfil, meta: [b.setor, b.cidade, 'achado no Google'].filter(Boolean).join(' · '), texto: b.sinal, sim: 'aprovar', nao: 'recusar', achado: b}))
 ];
 const abertas = () => pendencias().filter(p => !decisao(p.id));
@@ -71,7 +74,7 @@ const lembretes = () => dados('social_notas').filter(n => n.lembrar_em && !n.fei
 const leadDe = c => dados('social_leads').find(l => l.codigo === c);
 const msgsDe = c => dados('social_msgs').filter(m => m.codigo === c);
 const nomeBt = (l, txt) => { const b = bt('ss-nomebt', txt || l.nome, () => abrirFicha(l.codigo, b)); b.dataset.lead = l.codigo; return b; };
-const botoesDecisao = p => cx('div', 'ss-bts', ...[p.sim, p.nao].map((k, i) => { const b = bt('ss-bt' + (i ? '' : ' forte'), ROTULO[k], () => decidir([p], k, b)); b.setAttribute('aria-label', ROTULO[k] + ': ' + p.nome); return b; }));
+const botoesDecisao = (p, naFicha) => EQUIPE && p.lead ? (() => { const a = bt('ss-bt forte', 'Abrir e registrar', () => abrirFicha(p.codigo, a)), b = bt('ss-bt', ROTULO.parar, () => decidir([p], 'parar', b)); a.dataset.lead = p.codigo; b.setAttribute('aria-label', ROTULO.parar + ': ' + p.nome); return cx('div', 'ss-bts', naFicha ? null : a, b); })() : cx('div', 'ss-bts', ...[p.sim, p.nao].map((k, i) => { const b = bt('ss-bt' + (i ? '' : ' forte'), ROTULO[k], () => decidir([p], k, b)); b.setAttribute('aria-label', ROTULO[k] + ': ' + p.nome); return b; }));
 const decidido = d => { const b = bt('ss-bt txt', 'Desfazer', () => desfazer(d, b)); b.setAttribute('aria-label', 'Desfazer a decisão sobre ' + d.nome); return cx('div', 'ss-bts', el('span', 'ss-tag conversa', ROTULO[d.decisao] || d.decisao), d.estado === 'feito' ? el('span', 'ss-meta', 'Feito pela Íris' + (d.nota ? ': ' + d.nota : '')) : b); };
 const fio = ms => cx('div', 'ss-fio', ...ms.map(m => {
   const b = el('div', 'ss-msg ' + (m.quem === 'Lead' ? 'lead' : 'nossa'));
@@ -106,17 +109,18 @@ const formNota = codigo => {
 };
 const montarFicha = l => {
   const f = el('div', 'ss-ficha'), ms = msgsDe(l.codigo), p = pendencias().find(x => x.id === idDe(l.codigo)), d = p && decisao(p.id), nt = notasDe(l.codigo);
-  f.append(cx('div', 'ss-cab', tagEtapa(l.etapa), el('span', 'ss-tag', l.publico)), cx('div', '', el('h3', '', l.nome), el('p', 'ss-meta', [l.setor, l.cidade, l.ultimo ? 'último contato ' + dia(l.ultimo) + ' (' + faz(l.ultimo) + ')' : 'ainda sem contato'].filter(Boolean).join(' · '))));
-  const passo = cx('div', 'ss-passo' + (p && !d ? ' voce' : ''), el('b', '', 'Próximo passo · ' + (d ? 'Decidido por você' : BOLA[l.bola] || '')), l.passo);
-  if (p) passo.appendChild(d ? decidido(d) : botoesDecisao(p)); f.appendChild(passo);
+  f.append(cx('div', 'ss-cab', tagEtapa(l.etapa), el('span', 'ss-tag', l.publico), !EQUIPE && l.vendedor && el('span', 'ss-tag convite', 'Com ' + l.vendedor)), cx('div', '', el('h3', '', l.nome), el('p', 'ss-meta', [l.setor, l.cidade, l.ultimo ? 'último contato ' + dia(l.ultimo) + ' (' + faz(l.ultimo) + ')' : 'ainda sem contato'].filter(Boolean).join(' · '))));
+  const passo = cx('div', 'ss-passo' + (p && !d ? ' voce' : ''), el('b', '', 'Próximo passo · ' + (d ? 'Decidido por você' : rotBola(l))), l.passo);
+  if (p) passo.appendChild(d ? decidido(d) : botoesDecisao(p, true)); f.appendChild(passo);
   const falar = null;
   let op = null; if (['Convite enviado', 'Reunião'].includes(l.etapa) && window.nxOportunidade) { op = bt('ss-bt', 'Abrir oportunidade', () => { fecharFicha(false); window.nxOportunidade({empresa: l.nome, instagram: l.instagram || '', segmento: l.setor || '', cidade: l.cidade || ''}); }); op.title = 'Abre a ficha desta empresa no Marketing Intelligence'; }
   f.appendChild(cx('div', 'ss-bts', link('Instagram ' + (l.instagram || '') + ' ↗', l.perfil), link('Site ↗', l.site), falar, op));
   f.appendChild(el('h4', '', ms.length ? 'Conversa (' + plural(ms.length, 'mensagem', 'mensagens') + ')' : 'Conversa'));
   const curta = ms.length > 6 && !limites['fio' + l.codigo]; if (curta) f.appendChild(cx('div', '', bt('ss-bt', 'Ver as ' + (ms.length - 5) + ' mensagens anteriores', () => { limites['fio' + l.codigo] = 1; desenhar(); })));
   f.appendChild(ms.length ? fio(curta ? ms.slice(-5) : ms) : el('p', 'ss-vazio', 'Nada foi escrito para este lead ainda.'));
-  f.append(el('h4', '', 'Suas anotações'), ...nt.map(n => cartaoNota(n)), formNota(l.codigo));
-  f.append(el('h4', '', 'Dados'), ficha2([['Dono(a)', l.dono], ['Porte', l.porte], ['Assunto para puxar', l.gancho], ['Motivo', l.motivo], ['Lista', l.lote], ['Código no funil', l.codigo]]));
+  if (window.nxRegistro) f.append(...window.nxRegistro(l)); // só no painel do comercial: registrar o que enviou e o que o lead respondeu
+  f.append(el('h4', '', 'Suas anotações'), ...(EQUIPE ? [el('p', 'ss-meta', 'O Alexandre também lê estas anotações.')] : []), ...nt.map(n => cartaoNota(n)), formNota(l.codigo));
+  f.append(el('h4', '', 'Dados'), ficha2([['Dono(a)', l.dono], ['Porte', l.porte], ['Assunto para puxar', l.gancho], ['Motivo', l.motivo], ['Lista', l.lote], ['Vendedor', !EQUIPE && l.vendedor], ['Quem trouxe', l.trazido && l.trazido.por + (l.trazido.em ? ', em ' + dia(l.trazido.em) : '')], ['Código no funil', l.codigo]]));
   return f;
 };
 const montarAchado = b => {
@@ -156,25 +160,26 @@ const funil = () => {
   return c;
 };
 const verHoje = () => {
-  const E = dados('social_estado')[0] || {}, L = dados('social_leads'), ab = abertas(), feitas = dados('social_decisoes').filter(d => d.estado !== 'feito'), lem = lembretes(), vencidos = lem.filter(n => emDias(n.lembrar_em) <= 0), futuros = lem.filter(n => emDias(n.lembrar_em) > 0);
+  const E = dados('social_estado')[0] || {}, L = dados('social_leads'), ab = abertas(), feitas = dados('social_decisoes').filter(d => d.estado !== 'feito' && (!EQUIPE || (d.decisao === 'parar' && leadDe(d.codigo)))), lem = lembretes(), vencidos = lem.filter(n => emDias(n.lembrar_em) <= 0), futuros = lem.filter(n => emDias(n.lembrar_em) > 0);
   const A = el('div', 'ss-col'), B = el('div', 'ss-col');
-  const voce = cx('section', 'ss-bloco', cx('h3', '', 'Só você resolve'), el('p', 'ss-sub', 'Um clique grava a decisão. A Íris cumpre na primeira rodada em que estiver ligada.')); voce.id = 'ss-voce'; voce.dataset.source = 'social_leads social_busca social_decisoes';
+  const voce = cx('section', 'ss-bloco', cx('h3', '', EQUIPE ? 'Com você agora' : 'Só você resolve'), el('p', 'ss-sub', EQUIPE ? 'Fale com o lead pelo seu próprio perfil e registre aqui o que enviou e o que ele respondeu.' : 'Um clique grava a decisão. A Íris cumpre na primeira rodada em que estiver ligada.')); voce.id = 'ss-voce'; voce.dataset.source = 'social_leads social_busca social_decisoes';
   if (E.pausada && claude.admin) voce.appendChild(cx('div', 'ss-lin', cx('div', '', el('span', 'ss-nomebt', 'Religar a frente' + (E.volta_em ? ' na ' + semana(E.volta_em) + ', ' + dia(E.volta_em).slice(0, 5) : '')), el('p', '', 'As rotinas da Íris estão desligadas. Quem liga é você, no agendador do Mac mini. Sem isso nada sai, mesmo com tudo decidido aqui.'))));
   // Várias perguntas iguais viram uma só, com a opção de abrir nome por nome.
   const grupos = new Map(); ab.forEach(p => { const k = p.lead ? p.texto : p.id; grupos.set(k, [...(grupos.get(k) || []), p]); });
   [...grupos.values()].sort((a, b) => a.length - b.length).forEach(g => {
-    if (g.length < 3) { g.forEach(p => { const n = p.lead ? nomeBt(p.lead) : bt('ss-nomebt', p.nome, () => mostrar({achado: p.id}, n)); n.dataset.lead = p.id; voce.appendChild(cx('div', 'ss-lin', cx('div', '', n, el('p', 'ss-meta', p.meta), el('p', '', p.texto)), botoesDecisao(p))); }); return; }
+    if (EQUIPE || g.length < 3) { g.forEach(p => { const n = p.lead ? nomeBt(p.lead) : bt('ss-nomebt', p.nome, () => mostrar({achado: p.id}, n)); n.dataset.lead = p.id; voce.appendChild(cx('div', 'ss-lin', cx('div', '', n, el('p', 'ss-meta', p.meta), el('p', '', p.texto)), botoesDecisao(p))); }); return; }
     const todos = cx('div', 'ss-bts', ...['retomar', 'parar'].map((k, i) => { const b = bt('ss-bt' + (i ? '' : ' forte'), k === 'retomar' ? 'Retomar os ' + g.length : 'Deixar parados', () => decidir(g, k, b)); return b; }));
     const cada = el('details'); cada.open = !!limites.grupo; cada.addEventListener('toggle', () => { limites.grupo = cada.open; });
     cada.append(el('summary', 'ss-meta', 'Decidir um por um'), ...g.map(p => cx('div', 'ss-lin', cx('div', '', nomeBt(p.lead), el('p', 'ss-meta', p.meta)), botoesDecisao(p)))); cada.style.flexBasis = '100%';
     voce.appendChild(cx('div', 'ss-lin', cx('div', '', el('span', 'ss-nomebt', g.length + ' médicos já conversaram com você e estão sem plano'), el('p', '', 'O plano de janeiro não trata dos médicos. Retomar é, no máximo, um comentário em post novo de cada um.')), todos, cada));
   });
-  if (!ab.length && !E.pausada) voce.appendChild(el('p', 'ss-vazio', 'Nada esperando você agora.'));
+  if (!ab.length && (EQUIPE || !E.pausada)) voce.appendChild(el('p', 'ss-vazio', 'Nada esperando você agora.'));
   A.appendChild(voce);
   if (vencidos.length || futuros.length) { const s = cx('section', 'ss-bloco', cx('h3', '', 'Lembretes'), el('p', 'ss-sub', vencidos.length ? plural(vencidos.length, 'para hoje', 'para hoje') : 'Nenhum para hoje. Os próximos:'), cx('div', 'ss-fio', ...[...vencidos, ...futuros].map(n => cartaoNota(n, true)))); s.id = 'ss-lembretes'; s.dataset.source = 'social_notas'; A.appendChild(s); }
-  if (feitas.length) { const s = cx('section', 'ss-bloco', cx('h3', '', 'Decidido, esperando a Íris'), el('p', 'ss-sub', 'Dá para desfazer enquanto ela não cumpriu.'), ...feitas.map(d => cx('div', 'ss-lin', cx('div', '', el('b', 'ss-nomebt', d.nome), el('p', 'ss-meta', 'decidido em ' + dia(d.em))), decidido(d)))); s.id = 'ss-decididas'; s.dataset.source = 'social_decisoes'; A.appendChild(s); }
+  if (feitas.length) { const s = cx('section', 'ss-bloco', cx('h3', '', EQUIPE ? 'Você deixou parado' : 'Decidido, esperando a Íris'), el('p', 'ss-sub', EQUIPE ? 'Desfaça para o lead voltar à sua lista.' : 'Dá para desfazer enquanto ela não cumpriu.'), ...feitas.map(d => cx('div', 'ss-lin', cx('div', '', el('b', 'ss-nomebt', d.nome), el('p', 'ss-meta', 'decidido em ' + dia(d.em))), decidido(d)))); s.id = 'ss-decididas'; s.dataset.source = 'social_decisoes'; A.appendChild(s); }
   const ordemAcao = ['Conferir a caixa', '2º comentário', '1º comentário', 'Conferir o perfil de novo', 'Lote 2, depois do Lote 1', 'Achados aprovados, depois do Lote 2'], ac = [...new Set(L.filter(l => l.bola === 'iris').map(l => l.acao))].sort((a, b) => ordemAcao.indexOf(a) - ordemAcao.indexOf(b));
-  const iris = cx('section', 'ss-bloco', el('h3', '', 'A Íris faz' + (E.pausada && E.volta_em ? ', a partir de ' + dia(E.volta_em).slice(0, 5) : '')), el('p', 'ss-sub', 'Nesta ordem, até 6 comentários por dia. Clique para ver os nomes.'), ...ac.map(a => { const b = bt('ss-acao', null, () => irParaLeads({acao: a})); b.append(el('span', '', a), el('b', '', String(L.filter(l => l.acao === a && l.bola === 'iris').length))); return b; })); iris.id = 'ss-iris'; iris.dataset.source = 'social_leads'; B.appendChild(iris);
+  const iris = cx('section', 'ss-bloco', el('h3', '', 'A Íris faz' + (E.pausada && E.volta_em ? ', a partir de ' + dia(E.volta_em).slice(0, 5) : '')), el('p', 'ss-sub', 'Nesta ordem, até 6 comentários por dia. Clique para ver os nomes.'), ...ac.map(a => { const b = bt('ss-acao', null, () => irParaLeads({acao: a})); b.append(el('span', '', a), el('b', '', String(L.filter(l => l.acao === a && l.bola === 'iris').length))); return b; })); iris.id = 'ss-iris'; iris.dataset.source = 'social_leads'; if (!EQUIPE) B.appendChild(iris);
+  if (window.nxTrazer) B.append(window.nxTrazer());
   const esp = L.filter(l => l.bola === 'lead').sort((a, b) => String(b.ultimo).localeCompare(String(a.ultimo)));
   const s = cx('section', 'ss-bloco', el('h3', '', 'Esperando o lead'), el('p', 'ss-sub', 'Nada a fazer até a pessoa escrever.'), ...esp.map(l => cx('div', 'ss-lin', cx('div', '', nomeBt(l), el('p', 'ss-meta', l.etapa + ' · ' + faz(l.ultimo))))), !esp.length && el('p', 'ss-vazio', 'Ninguém nesta situação.')); s.id = 'ss-esperando'; s.dataset.source = 'social_leads'; B.appendChild(s);
   return [cx('div', 'ss-hoje', A, B)];
@@ -188,7 +193,7 @@ const verConversas = () => {
   const v = todos.filter(F[noConversas]); if (!v.some(l => l.codigo === escolhido)) escolhido = v[0] && v[0].codigo;
   const seg = segmento(Object.keys(F), noConversas, n => { noConversas = n; desenhar(); }, n => todos.filter(F[n]).length, 'conv');
   const largo = () => window.matchMedia('(min-width:64.01rem)').matches;
-  const lst = cx('div', 'ss-rolo', ...v.map(l => { const b = bt('ss-conv', null, () => { escolhido = l.codigo; if (largo()) { desenhar(); const r = corpo.querySelector('.ss-caixa>.ss-rolo'); if (r) r.scrollTop = 0; } else abrirFicha(l.codigo, b); }); b.dataset.foco = 'c-' + l.codigo; b.dataset.lead = l.codigo; b.setAttribute('aria-current', String(largo() && l.codigo === escolhido)); b.append(cx('span', '', el('b', '', l.nome), el('small', '', faz(l.ultimo))), el('em', '', ultimaFala(l)), cx('span', 'ss-cab', cx('span', 'ss-cab', tagEtapa(l.etapa), ab.has(l.codigo) && el('span', 'ss-tag voce', 'Você decide')))); return b; }), !v.length && el('p', 'ss-vazio', 'Nenhuma conversa neste filtro.'));
+  const lst = cx('div', 'ss-rolo', ...v.map(l => { const b = bt('ss-conv', null, () => { escolhido = l.codigo; if (largo()) { desenhar(); const r = corpo.querySelector('.ss-caixa>.ss-rolo'); if (r) r.scrollTop = 0; } else abrirFicha(l.codigo, b); }); b.dataset.foco = 'c-' + l.codigo; b.dataset.lead = l.codigo; b.setAttribute('aria-current', String(largo() && l.codigo === escolhido)); b.append(cx('span', '', el('b', '', l.nome), el('small', '', faz(l.ultimo))), el('em', '', ultimaFala(l)), cx('span', 'ss-cab', cx('span', 'ss-cab', tagEtapa(l.etapa), ab.has(l.codigo) && el('span', 'ss-tag voce', EQUIPE ? 'Com você' : 'Você decide')))); return b; }), !v.length && el('p', 'ss-vazio', 'Nenhuma conversa neste filtro.'));
   lst.id = 'ss-lista-conversas'; const l = leadDe(escolhido), dir = el('div', 'ss-rolo'); if (l) dir.appendChild(montarFicha(l));
   const c = cx('div', 'ss-caixa', cx('div', 'ss-lado', cx('div', 'ss-filtros', seg), lst), dir); c.id = 'ss-conversas'; c.dataset.source = 'social_leads social_msgs'; return [c];
 };
@@ -200,7 +205,7 @@ const setorDe = l => String(l.setor || '').split('(')[0].trim();
 const cidadeDe = l => String(l.cidade || '').split('/')[0].trim();
 const passa = (l, menos) => (menos === 'publico' || !filtro.publico || l.publico === filtro.publico) && (menos === 'etapa' || !filtro.etapa || l.etapa === filtro.etapa) && (menos === 'setor' || !filtro.setor || setorDe(l) === filtro.setor) && (menos === 'cidade' || !filtro.cidade || cidadeDe(l) === filtro.cidade) && (!filtro.acao || (l.acao === filtro.acao && l.bola === 'iris')) && (!filtro.bola || PASSOU[filtro.bola][1](l));
 const escolha = (k, titulo, valor) => { const s = el('select', 'dash-select'), L = dados('social_leads').filter(l => passa(l, k)), c = {}; L.forEach(l => { const x = valor(l); if (x) c[x] = (c[x] || 0) + 1; }); if (filtro[k] && !c[filtro[k]]) c[filtro[k]] = 0; const nomes = k === 'etapa' ? ETAPAS.map(e => e[0]).filter(e => e in c) : Object.keys(c).sort((a, b) => a.localeCompare(b, 'pt-BR')); s.append(new Option(titulo, ''), ...nomes.map(n => new Option(n + ' (' + c[n] + ')', n))); s.value = filtro[k]; s.setAttribute('aria-label', titulo); s.dataset.foco = 'f-' + k; s.addEventListener('change', () => { filtro[k] = s.value; limite = 40; desenhar(); }); return s; };
-const cartao = l => { const b = bt('ss-ct', null, () => abrirFicha(l.codigo, b)); b.dataset.lead = l.codigo; b.append(el('b', '', l.nome), el('small', '', [l.setor, cidadeDe(l)].filter(Boolean).join(' · ')), el('small', '', l.ultimo ? 'último contato ' + faz(l.ultimo) : 'ainda sem contato')); if (l.bola === 'voce' && !decisao(idDe(l.codigo))) b.appendChild(el('span', 'ss-tag voce', 'Você decide')); return b; };
+const cartao = l => { const b = bt('ss-ct', null, () => abrirFicha(l.codigo, b)); b.dataset.lead = l.codigo; b.append(el('b', '', l.nome), el('small', '', [l.setor, cidadeDe(l)].filter(Boolean).join(' · ')), el('small', '', l.ultimo ? 'último contato ' + faz(l.ultimo) : 'ainda sem contato')); if (l.bola === (EQUIPE ? 'equipe' : 'voce') && !decisao(idDe(l.codigo))) b.appendChild(el('span', 'ss-tag voce', EQUIPE ? 'Com você' : 'Você decide')); if (!EQUIPE && l.vendedor) b.appendChild(el('span', 'ss-tag convite', 'Com ' + l.vendedor)); return b; };
 const verLeads = () => {
   const L = dados('social_leads'), B = dados('social_busca'), v = L.filter(l => passa(l)), saida = [];
   const nomes = {quadro: 'Quadro', lista: 'Lista', achados: 'Achados'}, seg = segmento(Object.values(nomes), nomes[modo], n => { modo = Object.keys(nomes).find(k => nomes[k] === n); desenhar(); }, n => n === 'Achados' ? B.length : v.length, 'modo');
@@ -267,7 +272,8 @@ const verBusca = frase => {
 const VISOES = {hoje: verHoje, conversas: verConversas, leads: verLeads, resultados: verResultados};
 const desenhar = () => {
   const E = dados('social_estado')[0], S = dash.data('social_leads'), chip = document.getElementById('ss-chip');
-  if (E) {
+  if (EQUIPE) { chip.hidden = true; } // a pausa é da Íris; quem fala com estes leads é a própria pessoa
+  else if (E) {
     const n = E.volta_em ? emDias(E.volta_em) : null, passou = E.pausada && n != null && n < 0;
     chip.className = 'ss-chip' + (!E.pausada ? ' on' : passou ? ' mau' : ''); chip.title = E.estado;
     chip.textContent = !E.pausada ? 'Em andamento' : n == null ? 'Pausada' : passou ? 'Pausada: a volta era em ' + dia(E.volta_em).slice(0, 5) : n === 0 ? 'Pausada: volta hoje' : 'Pausada: volta em ' + plural(n, 'dia', 'dias') + ', ' + semana(E.volta_em) + ' ' + dia(E.volta_em).slice(0, 5);

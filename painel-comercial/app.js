@@ -15,18 +15,6 @@ const sb = window.supabase.createClient(SB_URL, SB_KEY, {
 });
 const raiz = document.getElementById('app');
 
-const ROT_STATUS = {
-  em_conversa: 'Em conversa', convite_enviado: 'Convite enviado', convite_aceito: 'Convite aceito',
-  reuniao_marcada: 'Reunião marcada', reuniao_feita: 'Reunião feita', sem_resposta: 'Sem resposta', recusou: 'Recusou',
-};
-const ROT_EVENTO = {
-  toque_1: 'Primeiro comentário', toque_2: 'Segundo comentário', pulado: 'Pulado', saiu_da_fila: 'Saiu da fila',
-  resposta_lead: 'O contato respondeu', resposta_nossa: 'Nossa resposta', convite: 'Convite',
-  convite_nao_lido: 'Convite não lido', convite_aceito: 'Convite aceito', reuniao_marcada: 'Reunião marcada',
-  reuniao_feita: 'Reunião feita', recusou: 'Recusou',
-};
-const CANAIS = [['instagram', 'Instagram'], ['whatsapp', 'WhatsApp'], ['facebook', 'Facebook'], ['outro', 'Outro']];
-const ROT_CANAL = Object.fromEntries(CANAIS);
 const SENHA_MIN = 12;
 
 function h(tag, props, ...filhos) {
@@ -269,11 +257,6 @@ async function telaTermo() {
 // ---------- Apoio ----------
 function dataBr(iso) { const [a, m, d] = String(iso).slice(0, 10).split('-'); return d + '/' + m + '/' + a; }
 function dataHora(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }); }
-function perfilIg(txt) {
-  const u = String(txt || '').replace(/^@/, '');
-  return /^[A-Za-z0-9._]{1,30}$/.test(u) ? 'https://instagram.com/' + u : null;
-}
-function linkSeguro(url) { return /^https?:\/\//i.test(String(url || '')) ? url : null; }
 function carregandoNoPainel(ativa) { painel(ativa, h('p', { class: 'suave', text: 'Carregando…' })); }
 
 // ---------- Operação NX1 (só administrador): fotografias lidas do banco ----------
@@ -374,7 +357,7 @@ async function telaResumo() {
   const leads = (soc && soc.leads) || [], decisoes = new Set(((soc && soc.decisoes) || []).map((d) => d.id)), notas = (soc && soc.notas) || [], pedidos = (ped && ped.itens) || [];
   const idDe = (c) => String(c).replace('#', 'n').replace(/[^\w.-]/g, '_');
   const hoje = new Date().toISOString().slice(0, 10);
-  const decidir = leads.filter((l) => l.bola === 'voce' && !decisoes.has(idDe(l.codigo)));
+  const decidir = leads.filter((l) => l.bola === (EST && EST.perfil === 'admin' ? 'voce' : 'equipe') && !decisoes.has(idDe(l.codigo)));
   const lembretes = notas.filter((n) => n.lembrar_em && !n.feito).sort((a, b) => String(a.lembrar_em).localeCompare(String(b.lembrar_em)));
   const venc = lembretes.filter((n) => String(n.lembrar_em) <= hoje);
   const ETAPAS = ['Na fila', 'Abordado, sem resposta', 'Em conversa', 'Convite enviado', 'Reunião', 'Saiu da fila', 'Pulado'];
@@ -391,7 +374,7 @@ async function telaResumo() {
     vazio ? h('section', { class: 'nx-card' }, h('p', { text: 'Nada entregue a você ainda. Quando o Alexandre entregar leads ou pedidos, o resumo aparece aqui.' })) : null,
     h('div', { class: 'nx-kpis' },
       pode('social') ? kpi('Meus leads', leads.length, 'nx-kpi destaque') : null,
-      pode('social') ? kpi('Esperando minha decisão', decidir.length, decidir.length ? 'nx-kpi alerta' : 'nx-kpi') : null,
+      pode('social') ? kpi('Com você agora', decidir.length, decidir.length ? 'nx-kpi alerta' : 'nx-kpi') : null,
       pode('social') ? kpi('Lembretes de hoje ou atrasados', venc.length, venc.length ? 'nx-kpi alerta' : 'nx-kpi') : null,
       pode('leads') ? kpi('Pedidos do site sem raio-x', semResposta, semResposta ? 'nx-kpi alerta' : 'nx-kpi') : null),
     h('div', { class: 'nx-grid' },
@@ -403,117 +386,79 @@ async function telaResumo() {
       h('p', { class: 'suave', text: pedidos.length ? pedidos.length + ' pedido(s) de raio-x com você; ' + (pedidos.length - semResposta) + ' com raio-x entregue.' : 'Nenhum pedido entregue a você ainda.' })) : null);
 }
 
-// ---------- Lista ----------
-async function telaLista() {
-  carregandoNoPainel('contatos');
-  let leads;
-  try { leads = await rpc('pc_leads'); } catch (e) { return trataErro(e, telaLista); }
-  const itens = (leads || []).map((l) => h('li', {},
-    h('button', { type: 'button', class: 'lead', onclick: () => telaFicha(l.id) },
-      h('strong', { text: l.negocio }),
-      h('span', { class: 'linha' },
-        l.instagram ? h('span', { text: l.instagram.startsWith('@') ? l.instagram : '@' + l.instagram }) : null,
-        h('span', { class: l.status ? 'selo' : 'selo vazio', text: l.status ? (ROT_STATUS[l.status] || l.status) : 'Sem situação' }),
-        l.fase ? h('span', { text: 'Fase: ' + l.fase }) : null,
-        l.ultimo_contato ? h('span', { text: 'Último contato: ' + dataHora(l.ultimo_contato) }) : null),
-      l.proximo_passo ? h('span', { class: 'linha', text: 'Próximo passo: ' + l.proximo_passo }) : null)));
-  painel('contatos', cab('Em conversa', 'Contatos liberados para você no social selling.'),
-    h('section', { class: 'nx-card' },
-      itens.length ? h('ul', { class: 'lista' }, itens) : h('p', { text: 'Nenhum contato liberado para você ainda. Quando o Alexandre liberar, eles aparecem aqui.' })));
+// ---------- Registro na ficha do lead (Social Selling) ----------
+// A pessoa fala com o lead pelo próprio perfil e escreve aqui o que enviou, o que ouviu e em que pé está.
+const REG_CANAIS = [['instagram_comentario', 'Comentário no Instagram'], ['instagram', 'Mensagem no Instagram'], ['facebook', 'Comentário no Facebook'], ['messenger', 'Messenger'], ['whatsapp', 'WhatsApp'], ['ligacao', 'Ligação'], ['outro', 'Outro']];
+const REG_SITUACAO = [['em_conversa', 'Em conversa'], ['convite_enviado', 'Convite enviado'], ['reuniao_marcada', 'Reunião marcada'], ['reuniao_feita', 'Reunião feita'], ['sem_resposta', 'Sem resposta'], ['recusou', 'Recusou']];
+const REG = {}; // o que está sendo escrito em cada ficha: a tela se redesenha a cada gravação
+const TRAZER = { nome: '', perfil: '', setor: '', cidade: '', como: '' };
+const hojeLocal = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+const opcoes = (lista, atual) => lista.map(([v, t]) => h('option', { value: v, text: t, selected: v === atual ? true : null }));
+function erroRegistro(e) {
+  if (e && e.code === '42501') return 'Esta função ou este lead não está liberado para você.';
+  if (e && /data inválida/.test(e.message || '')) return 'Confira a data: até hoje e no máximo 60 dias atrás.';
+  return 'Não foi possível salvar. Nada foi gravado; tente de novo.';
 }
-
-// ---------- Ficha ----------
-async function copiar(texto, botao) {
-  const antes = botao.textContent;
-  try { await navigator.clipboard.writeText(texto); botao.textContent = 'Copiado ✓'; }
-  catch (e) { botao.textContent = 'Não copiou: selecione e copie'; }
-  setTimeout(() => { botao.textContent = antes; }, 2500);
+async function gravarRegistro(botao, msg, fazer, depois) {
+  botao.disabled = true; msg.textContent = 'Salvando…';
+  try { const r = await fazer(); depois(r); await SOCIAL.recarregar(); }
+  catch (e) { if (sessaoVenceu(e)) return trataErro(e); msg.textContent = erroRegistro(e); botao.disabled = false; }
 }
-
-const PARECE_DADO_PESSOAL = /(\+?\d[\d\s().-]{7,}\d)|[\w.+-]+@[\w-]+\.[A-Za-z]{2,}/;
-
-async function telaFicha(id, aviso) {
-  carregandoNoPainel('contatos');
-  let f;
-  try { f = await rpc('pc_lead_ficha', { p_lead: id }); } catch (e) { return trataErro(e, () => telaFicha(id)); }
-  const l = f.lead;
-  const ig = perfilIg(l.instagram);
-
-  const sugestoes = pode('ver_sugestoes') ? (f.sugestoes || []).map((s) => {
-    const b = h('button', { type: 'button', class: 'claro', text: 'Copiar texto' });
-    b.addEventListener('click', () => copiar(s.texto, b));
-    return h('div', { class: 'sugestao' }, h('p', { text: s.texto }), h('div', {}, b));
-  }) : [];
-  const eventos = pode('ver_historico') ? (f.eventos || []).map((e) => h('li', {},
-    h('span', { class: 'quando', text: dataBr(e.data) + (e.canal ? ' · ' + e.canal : '') + (e.direcao ? ' · ' + e.direcao : '') }),
-    h('strong', { text: ROT_EVENTO[e.tipo] || String(e.tipo).replace(/_/g, ' ') }),
-    e.texto ? h('span', { text: e.texto }) : null,
-    linkSeguro(e.link) ? h('a', { href: e.link, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir a publicação ↗' }) : null)) : [];
-  const registros = (f.registros || []).map((r) => h('li', {},
-    h('span', { class: 'quando', text: dataHora(r.criado_em) }),
-    h('strong', { text: r.tipo === 'status' ? 'Situação: ' + (ROT_STATUS[r.valor] || r.valor) : 'Contato por ' + (ROT_CANAL[r.valor] || r.valor) }),
-    r.texto ? h('span', { text: r.texto }) : null));
-
-  let formSit = null;
-  if (pode('registrar_situacao')) {
-    const selSit = h('select', { id: 'sit' }, h('option', { value: '', text: 'Escolha…' }),
-      Object.entries(ROT_STATUS).map(([v, t]) => h('option', { value: v, text: t })));
-    const msgSit = h('p', { class: 'erro', role: 'alert' });
-    const btnSit = h('button', { type: 'submit', text: 'Salvar situação' });
-    formSit = h('form', { class: 'bloco', novalidate: true }, h('h3', { text: 'Marcar a situação' }),
-      h('label', {}, 'Situação do contato', selSit), btnSit, msgSit);
-    formSit.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      if (!selSit.value) { msgSit.textContent = 'Escolha a situação.'; return; }
-      salvar(btnSit, msgSit, () => rpc('pc_registrar', { p_lead: id, p_tipo: 'status', p_valor: selSit.value, p_texto: null }), id);
-    });
-  }
-
-  let formCont = null;
+window.nxRegistro = (l) => {
+  const g = REG[l.codigo] = REG[l.codigo] || { tipo: 'enviei', canal: 'instagram', texto: '', quando: '', aviso: '' }, saida = [];
+  const foco = (n, k) => { n.dataset.foco = k + '-' + l.codigo; return n; };
   if (pode('registrar_contato')) {
-    const selCanal = h('select', { id: 'canal' }, CANAIS.map(([v, t]) => h('option', { value: v, text: t })));
-    const txt = h('textarea', { id: 'txt', maxlength: '1000', placeholder: 'O que foi dito ou combinado, em poucas palavras.' });
-    const msgCont = h('p', { class: 'erro', role: 'alert' });
-    const btnCont = h('button', { type: 'submit', text: 'Registrar contato' });
-    formCont = h('form', { class: 'bloco', novalidate: true }, h('h3', { text: 'Registrar um contato' }),
-      h('label', {}, 'Por onde foi', selCanal), h('label', {}, 'Resumo', txt),
-      h('p', { class: 'aviso-pequeno', text: 'Não escreva telefone, e-mail, documento nem dado de saúde.' }), btnCont, msgCont);
-    formCont.addEventListener('submit', (ev) => {
-      ev.preventDefault();
-      const texto = txt.value.trim();
-      if (!texto) { msgCont.textContent = 'Escreva um resumo curto do contato.'; return; }
-      if (PARECE_DADO_PESSOAL.test(texto)) { msgCont.textContent = 'Parece ter telefone ou e-mail. Tire e registre de novo.'; return; }
-      salvar(btnCont, msgCont, () => rpc('pc_registrar', { p_lead: id, p_tipo: 'contato', p_valor: selCanal.value, p_texto: texto }), id);
+    const msg = h('p', { class: 'ss-meta', role: 'status', text: g.aviso }); g.aviso = '';
+    const tipo = foco(h('select', { 'aria-label': 'O que aconteceu' }, opcoes([['enviei', 'Eu enviei'], ['respondeu', 'O lead respondeu']], g.tipo)), 'rt');
+    const canal = foco(h('select', { 'aria-label': 'Por onde' }, opcoes(REG_CANAIS, g.canal)), 'rc');
+    const quando = foco(h('input', { type: 'date', max: hojeLocal(), 'aria-label': 'Quando' }), 'rq'); quando.value = g.quando || hojeLocal();
+    const texto = foco(h('textarea', { maxlength: '2000', 'aria-label': 'Texto da mensagem', placeholder: 'Cole aqui a mensagem que você enviou ou a resposta do lead' }), 'rx'); texto.value = g.texto;
+    tipo.addEventListener('change', () => { g.tipo = tipo.value; }); canal.addEventListener('change', () => { g.canal = canal.value; });
+    quando.addEventListener('change', () => { g.quando = quando.value; }); texto.addEventListener('input', () => { g.texto = texto.value; });
+    const b = h('button', { type: 'button', class: 'ss-bt forte', text: 'Registrar' });
+    b.addEventListener('click', () => {
+      if (!texto.value.trim()) { msg.textContent = 'Cole ou escreva o texto.'; texto.focus(); return; }
+      gravarRegistro(b, msg, () => rpc('pc_social_registrar', { p_codigo: l.codigo, p_tipo: tipo.value, p_canal: canal.value, p_texto: texto.value, p_quando: quando.value || null }), () => { g.texto = ''; g.quando = ''; g.aviso = 'Registrado. O Alexandre já vê.'; });
     });
+    saida.push(h('h4', { text: 'Registrar a conversa' }), h('div', { class: 'ss-form' }, h('div', {}, tipo, canal, quando), texto, h('div', {}, b, msg),
+      h('p', { class: 'ss-meta', text: 'O painel não envia nada. Telefone, e-mail e CPF são retirados sozinhos; não escreva dado de saúde.' })));
   }
-
-  painel('contatos',
-    h('div', { class: 'acoes' }, h('button', { type: 'button', class: 'claro', text: '← Voltar', onclick: telaLista })),
-    cab(l.negocio, null),
-    h('section', { class: 'nx-card' },
-      h('p', { class: 'suave' },
-        ig ? h('a', { href: ig, target: '_blank', rel: 'noopener noreferrer', text: l.instagram + ' ↗' }) : (l.instagram || ''),
-        l.fase ? ' · Fase: ' + l.fase : ''),
-      l.proximo_passo ? h('p', {}, h('strong', { text: 'Próximo passo: ' }), l.proximo_passo) : null,
-      aviso ? h('p', { class: 'ok', role: 'status', text: aviso }) : null,
-      sugestoes.length ? h('div', { class: 'bloco' }, h('h3', { text: 'Textos sugeridos (já revisados)' }), sugestoes,
-        h('p', { class: 'aviso-pequeno', text: 'O painel não envia nada. Você copia e envia pelo seu perfil.' })) : null,
-      pode('ver_historico') ? h('div', { class: 'bloco' }, h('h3', { text: 'A conversa até aqui' }),
-        eventos.length ? h('ul', { class: 'linha-tempo' }, eventos) : h('p', { class: 'suave', text: 'Ainda sem eventos.' })) : null,
-      registros.length ? h('div', { class: 'bloco' }, h('h3', { text: 'O que você registrou' }), h('ul', { class: 'linha-tempo' }, registros)) : null,
-      formSit, formCont));
-}
-
-async function salvar(botao, msgEl, fazer, id) {
-  const antes = botao.textContent;
-  botao.disabled = true; botao.textContent = 'Salvando…'; msgEl.textContent = '';
-  try { await fazer(); } catch (e) {
-    if (sessaoVenceu(e)) return trataErro(e);
-    msgEl.textContent = e && e.code === '42501' ? 'Esta função não está liberada para você.' : 'Não foi possível salvar. Tente de novo.';
-    botao.disabled = false; botao.textContent = antes; return;
+  if (pode('registrar_situacao')) {
+    const msg = h('p', { class: 'ss-meta', role: 'status' });
+    const sit = foco(h('select', { 'aria-label': 'Situação do lead' }, h('option', { value: '', text: 'Escolha…' }), opcoes(REG_SITUACAO)), 'rs');
+    const b = h('button', { type: 'button', class: 'ss-bt', text: 'Marcar' });
+    b.addEventListener('click', () => { if (!sit.value) { msg.textContent = 'Escolha a situação.'; return; } gravarRegistro(b, msg, () => rpc('pc_social_registrar', { p_codigo: l.codigo, p_tipo: 'situacao', p_situacao: sit.value }), () => {}); });
+    saida.push(h('div', { class: 'ss-form' }, h('div', {}, h('label', {}, 'Situação', sit), b, msg)));
   }
-  telaFicha(id, 'Salvo.');
-}
+  const meus = (l.registros || []).filter((r) => r.meu);
+  if (meus.length) {
+    const nome = (r) => (r.tipo === 'situacao' ? 'Situação: ' + (REG_SITUACAO.find((x) => x[0] === r.situacao) || ['', ''])[1] : (r.tipo === 'enviei' ? 'Enviei' : 'O lead respondeu') + ' · ' + (REG_CANAIS.find((x) => x[0] === r.canal) || ['', ''])[1]);
+    saida.push(h('details', {}, h('summary', { class: 'ss-meta', text: 'O que você registrou (' + meus.length + ')' }), meus.map((r) => {
+      const msg = h('span', { class: 'ss-meta' }), b = h('button', { type: 'button', class: 'ss-bt txt', text: 'Anular' });
+      b.addEventListener('click', () => { if (!b.dataset.certeza) { b.dataset.certeza = '1'; b.textContent = 'Anular mesmo?'; return; } gravarRegistro(b, msg, () => rpc('pc_social_anular', { p_id: r.id }), () => {}); });
+      return h('div', { class: 'ss-lin' }, h('div', {}, h('p', { text: dataBr(r.quando) + ' · ' + nome(r) + (r.anulado ? ' (anulado)' : '') })), r.anulado ? null : h('div', { class: 'ss-bts' }, b, msg));
+    })));
+  }
+  return saida;
+};
+window.nxTrazer = () => {
+  if (!pode('social_trazer') || (EST && EST.perfil === 'admin')) return '';
+  const campo = (k, rot, ph, max) => { const i = h('input', { type: 'text', maxlength: String(max), placeholder: ph, 'aria-label': rot, autocomplete: 'off' }); i.value = TRAZER[k]; i.dataset.foco = 'tz-' + k; i.addEventListener('input', () => { TRAZER[k] = i.value; }); return i; };
+  const msg = h('p', { class: 'ss-meta', role: 'status', text: TRAZER.aviso || '' }); TRAZER.aviso = '';
+  const nome = campo('nome', 'Nome do negócio', 'Nome do negócio', 120), perfil = campo('perfil', 'Perfil no Instagram ou no Facebook', '@perfil ou link do Facebook', 200);
+  const b = h('button', { type: 'button', class: 'ss-bt forte', text: 'Trazer este lead' });
+  b.addEventListener('click', async () => {
+    if (TRAZER.nome.trim().length < 2) { msg.textContent = 'Escreva o nome do negócio.'; nome.focus(); return; }
+    b.disabled = true; msg.textContent = 'Conferindo…';
+    try {
+      const r = await rpc('pc_social_trazer', { p_nome: TRAZER.nome, p_perfil: TRAZER.perfil, p_setor: TRAZER.setor, p_cidade: TRAZER.cidade, p_como: TRAZER.como });
+      if (!r.ok) { msg.textContent = r.motivo === 'limite' ? 'Você já trouxe 30 leads nas últimas 24 horas. Continue amanhã.' : 'Este perfil já está na base da NX1 e não foi cadastrado. Em caso de dúvida, fale com o Alexandre.'; b.disabled = false; return; }
+      ['nome', 'perfil', 'setor', 'cidade', 'como'].forEach((k) => { TRAZER[k] = ''; }); TRAZER.aviso = 'Lead cadastrado em seu nome, com a data de hoje.'; await SOCIAL.recarregar();
+    } catch (e) { if (sessaoVenceu(e)) return trataErro(e); msg.textContent = /perfil inválido/.test((e && e.message) || '') ? 'Escreva o @ do Instagram ou o link do Facebook.' : erroRegistro(e); b.disabled = false; }
+  });
+  return h('section', { class: 'ss-bloco' }, h('h3', { text: 'Trazer um lead' }), h('p', { class: 'ss-sub', text: 'Achou uma empresa por conta própria? Cadastre antes de falar com ela: fica guardado que foi você e quando.' }),
+    h('div', { class: 'ss-form nx-trazer' }, nome, perfil, campo('setor', 'Ramo', 'Ramo (opcional)', 80), campo('cidade', 'Cidade', 'Cidade (opcional)', 80), campo('como', 'Como chegou até ela', 'Como chegou até ela (opcional)', 500), h('div', {}, b, msg)));
+};
 
 // ---------- Administração: Acessos ----------
 function chave(rotulo, descricao, ligada, onMudar, desligada) {
@@ -584,7 +529,7 @@ async function telaSocial() {
   carregandoNoPainel('social');
   try {
     if (!SOCIAL) {
-      if (!window.montaSocial) await carregarScript('social-site.js?v=1');
+      if (!window.montaSocial) await carregarScript('social-site.js?v=2');
       const secao = h('section', { id: 'painel-social', class: 'nx-panel' });
       document.body.append(secao); // o script procura a seção pelo id enquanto monta
       const loja = {}, avisos = [];
@@ -598,7 +543,7 @@ async function telaSocial() {
         collection: () => ({ add: async (o) => { await rpc('pc_social_nota_add', { p_codigo: o.codigo, p_texto: o.texto, p_lembrar: o.lembrar_em || null }); await recarregar(); } }) };
       guardar(await rpc('pc_social'));
       window.montaSocial({ data: (n) => ({ status: 'ok', data: loja[n] || [] }), onData: (f) => avisos.push(f), calc: () => {} }, { admin: !!(EST && EST.perfil === 'admin'), use: async (k) => (k === 'db' ? bancoDe : null) });
-      SOCIAL = { secao, guardar, avisos };
+      SOCIAL = { secao, guardar, avisos, recarregar };
     } else {
       SOCIAL.guardar(await rpc('pc_social'));
     }
