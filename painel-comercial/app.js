@@ -83,9 +83,7 @@ const TELAS = [
   { chave: 'leads', grupo: 'operacao', rotulo: 'Leads do site', abrir: () => telaLeads() },
   { chave: 'resumo', grupo: 'comercial', rotulo: 'Resumo comercial', abrir: () => telaResumo() },
   { chave: 'contatos', grupo: 'comercial', rotulo: 'Em conversa', abrir: () => telaLista() },
-  { chave: 'atividade', grupo: 'comercial', rotulo: 'Atividade', abrir: () => telaAtividade() },
   { chave: 'equipe', grupo: 'comercial', rotulo: 'Equipe', abrir: () => telaEquipe() },
-  { chave: 'acessos', grupo: 'comercial', rotulo: 'Acessos', abrir: () => telaAcessos() },
 ];
 let EST = null;
 function pode(chave) { return !!(EST && EST.permissoes && EST.permissoes.includes(chave)); }
