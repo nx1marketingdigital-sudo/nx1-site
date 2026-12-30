@@ -57,6 +57,7 @@ const ICONES = {
   atividade: 'M22 12h-4l-3 9L9 3l-3 9H2',
   desempenho: 'M3 3v18h18 M7 14l4-4 4 4 5-6',
   jornada: 'M3 12h4l3-8 4 16 3-8h4',
+  social: 'M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z',
   pendencias: 'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
 };
 function icone(nome) {
@@ -74,6 +75,7 @@ const TELAS = [
   { chave: 'desempenho', rotulo: 'Desempenho', abrir: () => telaDesempenho() },
   { chave: 'jornada', rotulo: 'Jornada', abrir: () => telaJornada() },
   { chave: 'pendencias', rotulo: 'Pendências', abrir: () => telaPendencias() },
+  { chave: 'social', rotulo: 'Social Selling', abrir: () => telaSocial() },
   { chave: 'resumo', rotulo: 'Resumo comercial', abrir: () => telaResumo() },
   { chave: 'contatos', rotulo: 'Em conversa', abrir: () => telaLista() },
   { chave: 'acessos', rotulo: 'Acessos', abrir: () => telaAcessos() },
@@ -136,7 +138,7 @@ function sessaoVenceu(e) { return e && (e.status === 401 || e.code === 'PGRST301
 async function trataErro(e, tentarDeNovo) {
   if (sessaoVenceu(e)) { await sb.auth.signOut(); EST = null; return telaLogin('Sua sessão venceu. Entre de novo.'); }
   const titulo = h('h1', { class: 'nx-h1', text: 'Não deu certo' });
-  const msg = e && e.code === '42501' ? 'Você não tem acesso a isto.' : 'Não foi possível carregar agora. Confira a internet e tente de novo.';
+  const msg = e && e.code === '42501' ? 'Esta conta não tem acesso a esta tela. Se você entrou com outra conta em outra aba deste navegador, atualize a página (Cmd+Shift+R).' : 'Não foi possível carregar agora. Confira a internet e tente de novo.';
   const botoes = h('div', { class: 'acoes' }, tentarDeNovo ? h('button', { type: 'button', text: 'Tentar de novo', onclick: tentarDeNovo }) : null,
     EST ? null : h('button', { type: 'button', class: 'claro', text: 'Sair', onclick: sair }));
   if (EST) { painel(null, h('header', {}, titulo), h('section', { class: 'nx-card' }, h('p', { class: 'suave', text: msg }), botoes)); return; }
@@ -300,7 +302,7 @@ async function fotos(chaves) {
 function dataFoto(r, chave) { return r && r[chave] && r[chave].fonte_em ? dataHora(r[chave].fonte_em) : 'sem data'; }
 function falta(f, chaves) { return chaves.filter((c) => !f[c]); }
 function semFoto(ativa, nomes) {
-  painel(ativa, cab({ desempenho: 'Desempenho', pendencias: 'Pendências', jornada: 'Jornada' }[ativa], null),
+  painel(ativa, cab({ desempenho: 'Desempenho', pendencias: 'Pendências', jornada: 'Jornada', social: 'Social Selling' }[ativa], null),
     h('section', { class: 'nx-card' }, h('p', { text: 'Ainda não há fotografia de: ' + nomes.join(', ') + '. A rotina que gera os números precisa rodar.' })));
 }
 function barraEmpilhada(partes) {
@@ -881,6 +883,45 @@ async function telaAtividade(dias) {
     h('section', { class: 'nx-card' }, h('h2', { text: 'Últimos 60 eventos' }), tabela(['Quando', 'Pessoa', 'O que fez', 'IP', 'Aparelho'], lin, 'Nada registrado ainda.')));
 }
 
+async function telaSocial() {
+  carregandoNoPainel('social');
+  let f, r;
+  try { ({ f, r } = await fotos(['social'])); } catch (e) { return trataErro(e, telaSocial); }
+  if (!f.social) return semFoto('social', ['social']);
+  const d = f.social;
+  const etapas = ['Na fila', 'Abordado, sem resposta', 'Em conversa', 'Convite enviado', 'Saiu da fila', 'Pulado'];
+  const por = (pub, et) => d.etapas.filter((x) => x.publico === pub && x.etapa === et).reduce((s, x) => s + Number(x.n), 0);
+  const pubs = [...new Set(d.etapas.map((x) => x.publico))];
+  const maxE = Math.max(1, ...etapas.map((et) => pubs.reduce((s, p) => s + por(p, et), 0)));
+  const linhas = etapas.map((et) => {
+    const total = pubs.reduce((s, p) => s + por(p, et), 0);
+    const bi = h('i'); bi.style.width = Math.max(2, total / maxE * 100) + '%'; bi.style.background = '#2BB3A3';
+    return h('div', { class: 'nx-hbar' }, h('span', { text: et }), h('div', { class: 'nx-prog' }, bi),
+      h('strong', { text: String(total) }), h('small', { text: pubs.map((p) => p + ': ' + por(p, et)).join(' · ') }));
+  });
+  const maxS = Math.max(1, ...d.semanal.map((x) => x.nossa + x.lead));
+  const colunas = d.semanal.map((x) => {
+    const a = h('i'); a.style.height = (x.nossa / maxS * 100) + '%'; a.style.background = '#162947';
+    const b = h('i'); b.style.height = (x.lead / maxS * 100) + '%'; b.style.background = '#2BB3A3';
+    const [, m, dd] = x.semana.split('-');
+    return h('div', { class: 'nx-fcol', title: 'Semana de ' + dd + '/' + m + ': ' + x.nossa + ' nossas, ' + x.lead + ' do lead' },
+      h('span', { text: dd + '/' + m }), h('strong', { text: String(x.nossa + x.lead) }), h('div', { class: 'h' }, b, a));
+  });
+  painel('social',
+    h('header', {}, h('h1', { class: 'nx-h1', text: 'Social Selling' }),
+      h('p', { class: 'nx-sub', text: 'Resumo da prospecção pelo Instagram. Só totais: nomes, perfis e conversas ficam no funil oficial.' }),
+      h('p', { class: 'nx-asof', text: 'Fotografia de ' + dataFoto(r, 'social') + '.' })),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Situação' }), h('p', { text: d.estado })),
+    h('div', { class: 'nx-kpis' },
+      h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: 'Contas na lista' }), h('span', { class: 'num', text: String(d.total) })),
+      h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: 'Responderam' }), h('span', { class: 'num', text: String(d.respondeu) })),
+      h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: 'Convites enviados' }), h('span', { class: 'num', text: String(d.convidado) })),
+      h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: 'Reuniões feitas' }), h('span', { class: 'num', text: String(d.reuniao_feita) }))),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Contas por etapa' }), linhas),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Mensagens por semana' }),
+      h('p', { class: 'aviso-pequeno', text: 'Azul-escuro: nossas. Verde-água: do lead. Semanas sem mensagem não aparecem.' }), h('div', { class: 'nx-funil nx-semanal' }, colunas)));
+}
+
 // ---------- Partida ----------
 let limpou = false;
 function primeiraTela() {
@@ -902,5 +943,10 @@ async function iniciar() {
   return primeiraTela();
 }
 
-sb.auth.onAuthStateChange((evento) => { if (evento === 'SIGNED_OUT') { EST = null; telaLogin(); } });
+// Duas abas no mesmo navegador dividem a mesma sessão: se outra aba entrar com outra conta,
+// esta aba passa a falar como a conta nova. Quando isso acontece, recomeça com a conta certa.
+sb.auth.onAuthStateChange((evento, sessao) => {
+  if (evento === 'SIGNED_OUT') { EST = null; telaLogin(); return; }
+  if (sessao && sessao.user && EST && EST.user_id && sessao.user.id !== EST.user_id) { EST = null; setTimeout(iniciar, 0); }
+});
 iniciar();

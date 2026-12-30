@@ -190,4 +190,5 @@ footer{color:rgba(255,255,255,.6);font-size:13px;text-align:center;padding:8px}
 .nx-fcol strong{font-size:1.1rem;color:var(--navy)}
 .nx-fcol .h{height:110px;width:100%;display:flex;align-items:flex-end}
 .nx-fcol .h i{display:block;width:100%;border-radius:6px 6px 0 0}
-@media (max-width:40rem){.nx-funil{grid-template-columns:repeat(3,1fr)}}
+.nx-funil.nx-semanal{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+@media (max-width:40rem){.nx-funil{grid-template-columns:repeat(3,1fr)}.nx-funil.nx-semanal{grid-template-columns:repeat(auto-fit,minmax(40px,1fr))}}
