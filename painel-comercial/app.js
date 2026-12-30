@@ -638,53 +638,37 @@ async function telaSocial(codigo) {
 }
 
 // ---------- Leads do site (pedidos de raio-x, perfil, momento) ----------
+// Leads do site: cada pessoa vê só os pedidos de raio-x entregues a ela ou conquistados por ela (o servidor filtra em pc_leads_site).
 async function telaLeads() {
   carregandoNoPainel('leads');
-  let f, r;
-  try { ({ f, r } = await fotos(['leads'])); } catch (e) { return trataErro(e, telaLeads); }
-  if (!f.leads) return semFoto('leads', ['leads']);
-  const d = f.leads, p = d.pedidos;
-  const n = (v) => String(Number(v));
-  const barras = (itens, cor) => {
-    const max = Math.max(1, ...itens.map((x) => x.n));
-    return itens.map((x) => {
-      const bi = h('i'); bi.style.width = Math.max(x.n ? 2 : 0, x.n / max * 100) + '%'; bi.style.background = cor(x);
-      return h('div', { class: 'nx-hbar' }, h('span', { text: x.rot }), h('div', { class: 'nx-prog' }, bi), h('strong', { text: String(x.n) }), h('small', { text: x.nota || '' }));
-    });
-  };
-  const rotRaiox = { recebido: 'Pedido recebido · na fila da rotina', producao: 'Em produção · coleta e revisão', pronto: 'Pronto · esperando a sua aprovação', entregue: 'Entregue · enviado ao cliente', parado: 'Parado · precisa de você' };
-  const corPerfil = { Ideal: '#1F9D73', 'Intermediário': '#E39B22', 'A evitar': '#E0525C', 'Sem dados': '#8A94A8' };
-  const notaPerfil = { Ideal: 'nota 70 ou mais · buscar ativamente', 'Intermediário': '45 a 69 · caso a caso', 'A evitar': 'abaixo de 45 · não priorizar', 'Sem dados': 'sem ramo, faturamento nem urgência' };
-  const corMomento = { Frio: '#4C7BD9', Morno: '#E39B22', Quente: '#E0525C', Cliente: '#2BB3A3', Perdido: '#8A94A8' };
-  const ultimo = p.ultimo ? p.ultimo.split('-').reverse().slice(0, 2).join('/') : null;
-  const resumo = p.total
-    ? 'Chegaram ' + p.total + (p.total === 1 ? ' pedido' : ' pedidos') + ' de raio-x pelo site' + (ultimo ? ', o mais recente em ' + ultimo : '') + '. Respondidos: ' + p.respondidos + '. Sem resposta: ' + p.nao_respondidos + '.'
-    : 'Ainda não chegou pedido de cliente pelo formulário do site.';
-  painel('leads',
-    h('header', {}, h('h1', { class: 'nx-h1', text: 'Leads do site' }),
-      h('p', { class: 'nx-sub', text: resumo }),
-      h('p', { class: 'nx-asof', text: 'Fotografia de ' + dataFoto(r, 'leads') + '. Só totais: nome, empresa, telefone e e-mail ficam na planilha do formulário e na plataforma. Testes ficam de fora.' })),
+  let d;
+  try { d = await rpc('pc_leads_site'); } catch (e) { return trataErro(e, telaLeads); }
+  const it = (d && d.itens) || [];
+  const dm = (iso) => { const [a, m, dd] = String(iso || '').slice(0, 10).split('-'); return dd ? dd + '/' + m + '/' + a : '—'; };
+  const ROT = { recebido: 'Recebido · na fila da rotina', producao: 'Em produção', pronto: 'Pronto · esperando aprovação', entregue: 'Entregue', parado: 'Parado' };
+  const MOMENTO = { Novo: 'Frio', 'Em contato': 'Morno', 'Raio-x pedido': 'Frio', 'Raio-x em produção': 'Frio', 'Raio-x enviado': 'Morno', 'Reunião': 'Quente', Proposta: 'Quente', Ganho: 'Cliente', Perdido: 'Perdido' };
+  const COR = { Ideal: '#1F9D73', 'Intermediário': '#E39B22', 'A evitar': '#E0525C', 'Sem dados': '#8A94A8' };
+  const conta = (f) => { const m = new Map(); it.forEach((x) => { const k = f(x) || 'Sem informação'; m.set(k, (m.get(k) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[1] - a[1]); };
+  const barras = (pares, cor) => { const max = Math.max(1, ...pares.map((p) => p[1])); return pares.map(([r, n]) => { const bi = h('i'); bi.style.width = Math.max(n ? 2 : 0, n / max * 100) + '%'; bi.style.background = cor ? cor(r) : '#2BB3A3'; return h('div', { class: 'nx-hbar' }, h('span', { text: r }), h('div', { class: 'nx-prog' }, bi), h('strong', { text: String(n) })); }); };
+  const n = (f) => it.filter(f).length;
+  if (!it.length) {
+    return painel('leads', cab('Leads do site', 'Os pedidos de raio-x entregues a você ou que você conquistou.'),
+      h('section', { class: 'nx-card' }, h('p', { text: 'Nenhum pedido entregue a você ainda. Quando o Alexandre entregar, eles aparecem aqui.' })));
+  }
+  painel('leads', cab('Leads do site', 'Os pedidos de raio-x entregues a você ou que você conquistou. Sem nome, telefone nem e-mail: esses ficam na plataforma de leads.'),
+    d.atualizado_em ? h('p', { class: 'nx-asof', text: 'Dados de ' + dataHora(d.atualizado_em) + '.' }) : null,
     h('div', { class: 'nx-kpis' },
-      kpiSimples('Pedidos de raio-x', n(p.total), p.testes ? '+ ' + p.testes + (p.testes === 1 ? ' teste fora da conta' : ' testes fora da conta') : 'sem testes'),
-      kpiSimples('Não respondidos', n(p.nao_respondidos), 'ainda sem o raio-x'),
-      kpiSimples('Respondidos', n(p.respondidos), 'raio-x entregue'),
-      kpiSimples('Parados ou atrasados', n(p.parados + p.atrasados), 'atraso = passou de 12 h na hora da fotografia')),
-    h('section', { class: 'nx-card' }, h('h2', { text: 'Caminho do raio-x' }),
-      barras(d.etapas_raiox.map((x) => ({ rot: rotRaiox[x.etapa] || x.etapa, n: x.n })), (x) => (x.rot.indexOf('Parado') === 0 ? '#E0525C' : '#2BB3A3'))),
-    h('section', { class: 'nx-card' }, h('h2', { text: 'Perfil do cliente (ideal)' }),
-      h('p', { class: 'aviso-pequeno', text: 'O quanto a empresa se parece com o cliente que a NX1 busca, pelo que respondeu no formulário. Régua de 0 a 100: ideal 70 ou mais, intermediário 45 a 69, a evitar abaixo de 45.' }),
-      barras(d.perfil.map((x) => ({ rot: x.perfil, n: x.n, nota: notaPerfil[x.perfil] })), (x) => corPerfil[x.rot])),
-    h('section', { class: 'nx-card' }, h('h2', { text: 'Momento do contato (Kanban)' }),
-      h('p', { class: 'aviso-pequeno', text: 'Etapa de cada contato no quadro da plataforma. Frio: ainda sem conversa. Morno: em conversa. Quente: reunião ou proposta.' }),
-      barras(d.kanban.map((x) => ({ rot: x.etapa === x.momento ? x.etapa : x.etapa + ' · ' + x.momento, n: x.n, momento: x.momento })), (x) => corMomento[x.momento])),
-    h('section', { class: 'nx-card' }, h('h2', { text: 'De onde vieram' }),
-      h('p', { class: 'aviso-pequeno', text: 'Pela etiqueta do link ou pela página em que a pessoa entrou.' }),
-      d.origem.length ? barras(d.origem.map((x) => ({ rot: x.origem, n: x.n })), () => '#2BB3A3') : h('p', { text: 'Ainda sem formulários para separar por origem.' })),
-    h('section', { class: 'nx-card' }, h('h2', { text: 'Perguntas do formulário' }),
-      d.perguntas.base
-        ? [h('p', { class: 'aviso-pequeno', text: 'Quantos pedidos responderam cada pergunta, entre ' + d.perguntas.base + '. O formulário da página inicial não faz todas.' }),
-          tabelaSimples(['Pergunta', 'Respostas'], d.perguntas.campos.map((x) => [x.rotulo, x.n + ' de ' + d.perguntas.base]))]
-        : h('p', { text: 'Aparece quando chegar o primeiro pedido de cliente.' })));
+      kpiSimples('Meus pedidos', String(it.length), 'de raio-x'),
+      kpiSimples('Respondidos', String(n((x) => x.etapa === 'entregue')), 'raio-x entregue'),
+      kpiSimples('Não respondidos', String(n((x) => x.etapa !== 'entregue')), 'ainda sem o raio-x'),
+      kpiSimples('Parados', String(n((x) => x.etapa === 'parado')), 'precisam de atenção')),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Caminho do raio-x' }), barras(conta((x) => ROT[x.etapa] || x.etapa))),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Perfil do cliente (ideal)' }), barras(conta((x) => x.perfil), (r) => COR[r])),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Momento do contato' }), barras(conta((x) => (x.etapa_kb || 'Novo') + (MOMENTO[x.etapa_kb] ? ' · ' + MOMENTO[x.etapa_kb] : '')))),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'De onde vieram' }), barras(conta((x) => x.origem))),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Meus pedidos' }),
+      tabelaSimples(['Pedido', 'Data', 'Origem', 'Perfil', 'Etapa do raio-x'], it.slice(0, 60).map((x) => [x.codigo, dm(x.data), x.origem || '—', x.perfil || '—', ROT[x.etapa] || x.etapa || '—'])),
+      it.length > 60 ? h('p', { class: 'aviso-pequeno', text: 'Mostrando os 60 mais recentes de ' + it.length + '.' }) : null));
 }
 
 // ---------- Partida ----------
