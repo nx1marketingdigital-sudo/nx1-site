@@ -59,6 +59,7 @@ const ICONES = {
   jornada: 'M3 12h4l3-8 4 16 3-8h4',
   social: 'M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z',
   site: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M2 12h20 M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z',
+  leads: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M19 8v6 M16 11h6',
   pendencias: 'M9 11l3 3L22 4 M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
 };
 function icone(nome) {
@@ -78,6 +79,7 @@ const TELAS = [
   { chave: 'pendencias', rotulo: 'Pendências', abrir: () => telaPendencias() },
   { chave: 'social', rotulo: 'Social Selling', abrir: () => telaSocial() },
   { chave: 'site', rotulo: 'Site', abrir: () => telaSite() },
+  { chave: 'leads', rotulo: 'Leads do site', abrir: () => telaLeads() },
   { chave: 'resumo', rotulo: 'Resumo comercial', abrir: () => telaResumo() },
   { chave: 'contatos', rotulo: 'Em conversa', abrir: () => telaLista() },
   { chave: 'acessos', rotulo: 'Acessos', abrir: () => telaAcessos() },
@@ -304,7 +306,7 @@ async function fotos(chaves) {
 function dataFoto(r, chave) { return r && r[chave] && r[chave].fonte_em ? dataHora(r[chave].fonte_em) : 'sem data'; }
 function falta(f, chaves) { return chaves.filter((c) => !f[c]); }
 function semFoto(ativa, nomes) {
-  painel(ativa, cab({ desempenho: 'Desempenho', pendencias: 'Pendências', jornada: 'Jornada', social: 'Social Selling', site: 'Site' }[ativa], null),
+  painel(ativa, cab({ desempenho: 'Desempenho', pendencias: 'Pendências', jornada: 'Jornada', social: 'Social Selling', site: 'Site', leads: 'Leads do site' }[ativa], null),
     h('section', { class: 'nx-card' }, h('p', { text: 'Ainda não há fotografia de: ' + nomes.join(', ') + '. A rotina que gera os números precisa rodar.' })));
 }
 function barraEmpilhada(partes) {
@@ -1061,6 +1063,56 @@ async function telaSite() {
     h('section', { class: 'nx-card' }, h('h2', { text: 'Eventos por dia' }),
       h('p', { class: 'aviso-pequeno', text: 'Cada célula traz o total e, entre parênteses, quantos vieram pelo servidor. Dias sem evento não aparecem. Pode haver teste da própria equipe.' }),
       tabelaSimples(['Dia', 'Página vista', 'Contato', 'Lead'], linhasPx)));
+}
+
+// ---------- Leads do site (pedidos de raio-x, perfil, momento) ----------
+async function telaLeads() {
+  carregandoNoPainel('leads');
+  let f, r;
+  try { ({ f, r } = await fotos(['leads'])); } catch (e) { return trataErro(e, telaLeads); }
+  if (!f.leads) return semFoto('leads', ['leads']);
+  const d = f.leads, p = d.pedidos;
+  const n = (v) => String(Number(v));
+  const barras = (itens, cor) => {
+    const max = Math.max(1, ...itens.map((x) => x.n));
+    return itens.map((x) => {
+      const bi = h('i'); bi.style.width = Math.max(x.n ? 2 : 0, x.n / max * 100) + '%'; bi.style.background = cor(x);
+      return h('div', { class: 'nx-hbar' }, h('span', { text: x.rot }), h('div', { class: 'nx-prog' }, bi), h('strong', { text: String(x.n) }), h('small', { text: x.nota || '' }));
+    });
+  };
+  const rotRaiox = { recebido: 'Pedido recebido · na fila da rotina', producao: 'Em produção · coleta e revisão', pronto: 'Pronto · esperando a sua aprovação', entregue: 'Entregue · enviado ao cliente', parado: 'Parado · precisa de você' };
+  const corPerfil = { Ideal: '#1F9D73', 'Intermediário': '#E39B22', 'A evitar': '#E0525C', 'Sem dados': '#8A94A8' };
+  const notaPerfil = { Ideal: 'nota 70 ou mais · buscar ativamente', 'Intermediário': '45 a 69 · caso a caso', 'A evitar': 'abaixo de 45 · não priorizar', 'Sem dados': 'sem ramo, faturamento nem urgência' };
+  const corMomento = { Frio: '#4C7BD9', Morno: '#E39B22', Quente: '#E0525C', Cliente: '#2BB3A3', Perdido: '#8A94A8' };
+  const ultimo = p.ultimo ? p.ultimo.split('-').reverse().slice(0, 2).join('/') : null;
+  const resumo = p.total
+    ? 'Chegaram ' + p.total + (p.total === 1 ? ' pedido' : ' pedidos') + ' de raio-x pelo site' + (ultimo ? ', o mais recente em ' + ultimo : '') + '. Respondidos: ' + p.respondidos + '. Sem resposta: ' + p.nao_respondidos + '.'
+    : 'Ainda não chegou pedido de cliente pelo formulário do site.';
+  painel('leads',
+    h('header', {}, h('h1', { class: 'nx-h1', text: 'Leads do site' }),
+      h('p', { class: 'nx-sub', text: resumo }),
+      h('p', { class: 'nx-asof', text: 'Fotografia de ' + dataFoto(r, 'leads') + '. Só totais: nome, empresa, telefone e e-mail ficam na planilha do formulário e na plataforma. Testes ficam de fora.' })),
+    h('div', { class: 'nx-kpis' },
+      kpiSimples('Pedidos de raio-x', n(p.total), p.testes ? '+ ' + p.testes + (p.testes === 1 ? ' teste fora da conta' : ' testes fora da conta') : 'sem testes'),
+      kpiSimples('Não respondidos', n(p.nao_respondidos), 'ainda sem o raio-x'),
+      kpiSimples('Respondidos', n(p.respondidos), 'raio-x entregue'),
+      kpiSimples('Parados ou atrasados', n(p.parados + p.atrasados), 'atraso = passou de 12 h na hora da fotografia')),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Caminho do raio-x' }),
+      barras(d.etapas_raiox.map((x) => ({ rot: rotRaiox[x.etapa] || x.etapa, n: x.n })), (x) => (x.rot.indexOf('Parado') === 0 ? '#E0525C' : '#2BB3A3'))),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Perfil do cliente (ideal)' }),
+      h('p', { class: 'aviso-pequeno', text: 'O quanto a empresa se parece com o cliente que a NX1 busca, pelo que respondeu no formulário. Régua de 0 a 100: ideal 70 ou mais, intermediário 45 a 69, a evitar abaixo de 45.' }),
+      barras(d.perfil.map((x) => ({ rot: x.perfil, n: x.n, nota: notaPerfil[x.perfil] })), (x) => corPerfil[x.rot])),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Momento do contato (Kanban)' }),
+      h('p', { class: 'aviso-pequeno', text: 'Etapa de cada contato no quadro da plataforma. Frio: ainda sem conversa. Morno: em conversa. Quente: reunião ou proposta.' }),
+      barras(d.kanban.map((x) => ({ rot: x.etapa === x.momento ? x.etapa : x.etapa + ' · ' + x.momento, n: x.n, momento: x.momento })), (x) => corMomento[x.momento])),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'De onde vieram' }),
+      h('p', { class: 'aviso-pequeno', text: 'Pela etiqueta do link ou pela página em que a pessoa entrou.' }),
+      d.origem.length ? barras(d.origem.map((x) => ({ rot: x.origem, n: x.n })), () => '#2BB3A3') : h('p', { text: 'Ainda sem formulários para separar por origem.' })),
+    h('section', { class: 'nx-card' }, h('h2', { text: 'Perguntas do formulário' }),
+      d.perguntas.base
+        ? [h('p', { class: 'aviso-pequeno', text: 'Quantos pedidos responderam cada pergunta, entre ' + d.perguntas.base + '. O formulário da página inicial não faz todas.' }),
+          tabelaSimples(['Pergunta', 'Respostas'], d.perguntas.campos.map((x) => [x.rotulo, x.n + ' de ' + d.perguntas.base]))]
+        : h('p', { text: 'Aparece quando chegar o primeiro pedido de cliente.' })));
 }
 
 // ---------- Partida ----------
