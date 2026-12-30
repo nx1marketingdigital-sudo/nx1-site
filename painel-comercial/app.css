@@ -193,3 +193,19 @@ footer{color:rgba(255,255,255,.6);font-size:13px;text-align:center;padding:8px}
 .nx-fcol .h i{display:block;width:100%;border-radius:6px 6px 0 0}
 .nx-funil.nx-semanal{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
 @media (max-width:40rem){.nx-funil{grid-template-columns:repeat(3,1fr)}.nx-funil.nx-semanal{grid-template-columns:repeat(auto-fit,minmax(40px,1fr))}}
+
+/* Menu em grupos e tela de Acessos por aba (30/12/2026) */
+.nx-grupo{display:flex;flex-direction:column;gap:2px}.nx-grupo+.nx-grupo{margin-top:14px}
+.nx-grupo-t{margin:0 0 4px;padding:0 12px;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#8DA0BF}
+.nx-grid.um{grid-template-columns:minmax(0,1fr)}
+.nx-perfil-topo{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-start}
+.nx-perfil-topo .acoes{display:flex;gap:8px;flex-wrap:wrap}
+.contagem{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--navy)}
+.nx-aba{border-top:1px solid #E6ECF5;padding-top:6px}
+.nx-chave.filha{margin-left:22px}
+.nx-chave .etq{display:block;font-size:12.5px;margin-top:2px}
+.etq.atencao{color:#8A5A00}.etq.breve{color:#68758C;font-style:italic}
+.nx-funcoes{margin:2px 0 8px}.nx-funcoes summary{cursor:pointer;font-size:13px;color:#40506B;padding:6px 0;min-height:32px}
+.acoes-mini{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px 22px}
+button.mini{min-height:36px;padding:6px 12px;font-size:13px}
+@media (max-width:40rem){.nx-grupo-t{display:none}.nx-grupo{flex-direction:row;gap:4px}.nx-grupo+.nx-grupo{margin-top:0}}

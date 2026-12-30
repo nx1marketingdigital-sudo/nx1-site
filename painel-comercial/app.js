@@ -73,18 +73,19 @@ function icone(nome) {
 }
 
 // Telas do menu. Só aparece o que o servidor liberou para o perfil (est.permissoes).
+const GRUPOS = [['operacao', 'Operação NX1'], ['comercial', 'Comercial']];
 const TELAS = [
-  { chave: 'desempenho', rotulo: 'Desempenho', abrir: () => telaDesempenho() },
-  { chave: 'jornada', rotulo: 'Jornada', abrir: () => telaJornada() },
-  { chave: 'pendencias', rotulo: 'Pendências', abrir: () => telaPendencias() },
-  { chave: 'social', rotulo: 'Social Selling', abrir: () => telaSocial() },
-  { chave: 'site', rotulo: 'Site', abrir: () => telaSite() },
-  { chave: 'leads', rotulo: 'Leads do site', abrir: () => telaLeads() },
-  { chave: 'resumo', rotulo: 'Resumo comercial', abrir: () => telaResumo() },
-  { chave: 'contatos', rotulo: 'Em conversa', abrir: () => telaLista() },
-  { chave: 'acessos', rotulo: 'Acessos', abrir: () => telaAcessos() },
-  { chave: 'atividade', rotulo: 'Atividade', abrir: () => telaAtividade() },
-  { chave: 'equipe', rotulo: 'Equipe', abrir: () => telaEquipe() },
+  { chave: 'desempenho', grupo: 'operacao', rotulo: 'Desempenho', abrir: () => telaDesempenho() },
+  { chave: 'jornada', grupo: 'operacao', rotulo: 'Jornada', abrir: () => telaJornada() },
+  { chave: 'pendencias', grupo: 'operacao', rotulo: 'Pendências', abrir: () => telaPendencias() },
+  { chave: 'social', grupo: 'operacao', rotulo: 'Social Selling', abrir: () => telaSocial() },
+  { chave: 'site', grupo: 'operacao', rotulo: 'Painel do site', abrir: () => telaSite() },
+  { chave: 'leads', grupo: 'operacao', rotulo: 'Leads do site', abrir: () => telaLeads() },
+  { chave: 'resumo', grupo: 'comercial', rotulo: 'Resumo comercial', abrir: () => telaResumo() },
+  { chave: 'contatos', grupo: 'comercial', rotulo: 'Em conversa', abrir: () => telaLista() },
+  { chave: 'atividade', grupo: 'comercial', rotulo: 'Atividade', abrir: () => telaAtividade() },
+  { chave: 'equipe', grupo: 'comercial', rotulo: 'Equipe', abrir: () => telaEquipe() },
+  { chave: 'acessos', grupo: 'comercial', rotulo: 'Acessos', abrir: () => telaAcessos() },
 ];
 let EST = null;
 function pode(chave) { return !!(EST && EST.permissoes && EST.permissoes.includes(chave)); }
@@ -93,9 +94,13 @@ function pode(chave) { return !!(EST && EST.permissoes && EST.permissoes.include
 function painel(ativa, ...conteudo) {
   modo('painel');
   const menu = h('nav', { class: 'nx-menu', 'aria-label': 'Menu do painel' },
-    TELAS.filter((t) => pode(t.chave)).map((t) => h('button', {
-      type: 'button', class: 'nx-item', 'aria-current': t.chave === ativa ? 'page' : null, onclick: t.abrir,
-    }, icone(t.chave), h('span', { text: t.rotulo }))));
+    GRUPOS.map(([g, nomeGrupo]) => {
+      const itens = TELAS.filter((t) => t.grupo === g && pode(t.chave));
+      if (!itens.length) return null;
+      return h('div', { class: 'nx-grupo', role: 'group', 'aria-label': nomeGrupo },
+        h('p', { class: 'nx-grupo-t', text: nomeGrupo }),
+        itens.map((t) => h('button', { type: 'button', class: 'nx-item', 'aria-current': t.chave === ativa ? 'page' : null, onclick: t.abrir }, icone(t.chave), h('span', { text: t.rotulo }))));
+    }));
   const lateral = h('aside', { class: 'nx-side' },
     h('img', { class: 'logo', src: 'logo.svg', alt: 'NX1 Marketing Digital' }), menu,
     h('div', { class: 'nx-pe' },
@@ -299,14 +304,14 @@ function explica(txt) {
 }
 function pilula(txt, cls) { return h('span', { class: 'selo ' + cls, text: txt }); }
 async function fotos(chaves) {
-  const r = await rpc('pc_admin_foto', { p_chaves: chaves });
+  const r = await rpc('pc_foto', { p_chaves: chaves });
   const f = {}; for (const c of chaves) f[c] = r && r[c] ? r[c].dados : null;
   return { f, r };
 }
 function dataFoto(r, chave) { return r && r[chave] && r[chave].fonte_em ? dataHora(r[chave].fonte_em) : 'sem data'; }
 function falta(f, chaves) { return chaves.filter((c) => !f[c]); }
 function semFoto(ativa, nomes) {
-  painel(ativa, cab({ desempenho: 'Desempenho', pendencias: 'Pendências', jornada: 'Jornada', social: 'Social Selling', site: 'Site', leads: 'Leads do site' }[ativa], null),
+  painel(ativa, cab({ desempenho: 'Desempenho', pendencias: 'Pendências', jornada: 'Jornada', social: 'Social Selling', site: 'Painel do site', leads: 'Leads do site' }[ativa], null),
     h('section', { class: 'nx-card' }, h('p', { text: 'Ainda não há fotografia de: ' + nomes.join(', ') + '. A rotina que gera os números precisa rodar.' })));
 }
 function barraEmpilhada(partes) {
@@ -692,28 +697,71 @@ async function telaAcessos() {
   try { d = await rpc('pc_admin_acessos'); } catch (e) { return trataErro(e, telaAcessos); }
   const perfis = (d.perfis || []).filter((p) => p.chave !== 'admin');
   const livres = (d.recursos || []).filter((r) => !r.so_admin);
-  const marcado = (perfil, recurso) => (d.matriz || []).some((m) => m.perfil === perfil && m.recurso === recurso && m.ativo);
+  const ligados = new Set((d.matriz || []).filter((m) => m.ativo).map((m) => m.perfil + '|' + m.recurso));
+  const abertas = new Set();
   const aviso = h('p', { class: 'ok', role: 'status' });
-  const cartoes = perfis.map((p) => {
-    const bloco = (tipo, titulo) => h('div', { class: 'nx-chaves' }, h('h3', { text: titulo }),
-      livres.filter((r) => r.tipo === tipo).map((r) => chave(r.rotulo, r.descricao, marcado(p.chave, r.chave), async (campo) => {
-        const novo = campo.checked;
-        campo.disabled = true; aviso.className = 'ok'; aviso.textContent = '';
-        try {
-          await rpc('pc_admin_definir', { p_perfil: p.chave, p_recurso: r.chave, p_ativo: novo });
-          aviso.textContent = 'Salvo: ' + r.rotulo + (novo ? ' liberado' : ' escondido') + ' para ' + p.nome + '.';
-        } catch (e) {
-          if (sessaoVenceu(e)) return trataErro(e);
-          campo.checked = !novo; aviso.className = 'erro'; aviso.textContent = 'Não foi possível salvar. Nada mudou.';
-        }
-        campo.disabled = false;
-      })));
-    return h('section', { class: 'nx-card' }, h('h2', { text: 'Perfil: ' + p.nome }), p.descricao ? h('p', { class: 'suave', text: p.descricao }) : null,
-      bloco('tela', 'Telas que aparecem no menu'), bloco('funcao', 'O que a pessoa pode fazer'));
-  });
-  painel('acessos', cab('Acessos', 'Escolha o que cada perfil enxerga e pode fazer. A mudança vale na hora, no servidor, e não só na tela.'),
-    h('div', { class: 'nx-grid' }, cartoes), aviso,
-    h('p', { class: 'aviso-pequeno', text: 'O administrador sempre vê tudo. As telas Acessos e Equipe são só do administrador e não podem ser liberadas.' }));
+  const msg = (txt, erro) => { aviso.className = erro ? 'erro' : 'ok'; aviso.textContent = txt; };
+  const telasDe = (g) => livres.filter((r) => r.tipo === 'tela' && r.grupo === g);
+  const funcoesDe = (t) => livres.filter((r) => r.tipo === 'funcao' && r.pai === t.chave);
+  const soltas = livres.filter((r) => r.tipo === 'funcao' && !livres.some((t) => t.chave === r.pai));
+  const cartoes = new Map();
+
+  async function aplicar(p, lista, ativo, texto) {
+    const sensiveis = ativo ? lista.filter((r) => r.aviso && !ligados.has(p.chave + '|' + r.chave)) : [];
+    if (sensiveis.length && !window.confirm('Atenção: ' + sensiveis.map((r) => r.rotulo + ' (' + r.aviso.toLowerCase().replace(/\.$/, '') + ')').join('; ') + '.\n\nLiberar para ' + p.nome + ' mesmo assim?')) { redesenha(p); return; }
+    msg('Salvando…');
+    try {
+      await rpc('pc_admin_definir_varios', { p_perfil: p.chave, p_recursos: lista.map((r) => r.chave), p_ativo: ativo });
+      lista.forEach((r) => { const k = p.chave + '|' + r.chave; if (ativo) ligados.add(k); else ligados.delete(k); });
+      msg('Salvo: ' + texto + (ativo ? ' liberado' : ' escondido') + ' para ' + p.nome + '.');
+    } catch (e) {
+      if (sessaoVenceu(e)) return trataErro(e);
+      msg('Não foi possível salvar. Nada mudou.', true);
+    }
+    redesenha(p);
+  }
+  function linha(p, r, nivel) {
+    const ligada = ligados.has(p.chave + '|' + r.chave);
+    const rot = h('div', { class: 't' }, h('strong', { text: r.rotulo }),
+      r.descricao ? h('span', { text: r.descricao }) : null,
+      r.aviso ? h('span', { class: 'etq atencao', text: '⚠ ' + r.aviso }) : null,
+      !r.pronto ? h('span', { class: 'etq breve', text: 'Ainda não está no painel online: fica pronto quando a tela chegar' }) : null);
+    const campo = h('input', { type: 'checkbox', class: 'liga', role: 'switch', 'aria-label': r.rotulo + ' para ' + p.nome, checked: ligada ? true : null });
+    campo.addEventListener('change', () => { campo.disabled = true; aplicar(p, [r], campo.checked, r.rotulo); });
+    return h('div', { class: 'nx-chave' + (nivel ? ' filha' : '') }, rot, h('span', { class: 'alvo' }, campo));
+  }
+  function desenhaPerfil(p) {
+    const todos = livres;
+    const nLig = todos.filter((r) => ligados.has(p.chave + '|' + r.chave)).length;
+    const grupos = GRUPOS.map(([g, nomeG]) => {
+      const ts = telasDe(g); if (!ts.length) return null;
+      return h('div', { class: 'nx-chaves' }, h('h3', { text: nomeG }),
+        ts.map((t) => {
+          const fs = funcoesDe(t), tudo = [t, ...fs], nT = tudo.filter((r) => ligados.has(p.chave + '|' + r.chave)).length, k = p.chave + '|' + t.chave;
+          const corpo = h('div', { class: 'nx-aba' }, linha(p, t, 0), fs.length ? h('details', { class: 'nx-funcoes', open: abertas.has(k) ? true : null, ontoggle: (ev) => { if (ev.target.open) abertas.add(k); else abertas.delete(k); } },
+            h('summary', { text: 'O que a pessoa pode fazer nesta aba (' + fs.filter((f) => ligados.has(p.chave + '|' + f.chave)).length + ' de ' + fs.length + ')' }),
+            fs.map((f) => linha(p, f, 1)),
+            h('div', { class: 'acoes-mini' },
+              h('button', { type: 'button', class: 'claro mini', text: 'Marcar tudo desta aba', onclick: () => aplicar(p, tudo, true, t.rotulo + ' e as funções dela') }),
+              h('button', { type: 'button', class: 'claro mini', text: 'Tirar tudo desta aba', onclick: () => aplicar(p, tudo, false, t.rotulo + ' e as funções dela') }))) : null);
+          return corpo;
+        }));
+    });
+    const avulsas = soltas.length ? h('div', { class: 'nx-chaves' }, h('h3', { text: 'Outras funções' }), soltas.map((f) => linha(p, f, 0))) : null;
+    return h('section', { class: 'nx-card', 'data-perfil': p.chave },
+      h('div', { class: 'nx-perfil-topo' },
+        h('div', {}, h('h2', { text: 'Perfil: ' + p.nome }), p.descricao ? h('p', { class: 'suave', text: p.descricao }) : null,
+          h('p', { class: 'contagem', text: nLig + ' de ' + todos.length + ' itens liberados' })),
+        h('div', { class: 'acoes' },
+          h('button', { type: 'button', text: 'Liberar tudo', onclick: () => aplicar(p, todos, true, 'tudo') }),
+          h('button', { type: 'button', class: 'claro', text: 'Tirar tudo', onclick: () => { if (window.confirm('Esconder todas as abas e funções de ' + p.nome + '?')) aplicar(p, todos, false, 'tudo'); } }))),
+      grupos, avulsas);
+  }
+  function redesenha(p) { const novo = desenhaPerfil(p); cartoes.get(p.chave).replaceWith(novo); cartoes.set(p.chave, novo); }
+  perfis.forEach((p) => cartoes.set(p.chave, desenhaPerfil(p)));
+  painel('acessos', cab('Acessos', 'Escolha, para cada perfil, quais abas aparecem e o que a pessoa pode fazer dentro de cada uma. A mudança vale na hora, no servidor, e não só na tela.'),
+    h('div', { class: 'nx-grid um' }, [...cartoes.values()]), aviso,
+    h('p', { class: 'aviso-pequeno', text: 'O administrador sempre vê tudo. As telas Acessos, Atividade e Equipe são só do administrador e não podem ser liberadas. Abas marcadas como "ainda não está no painel online" já guardam a escolha e passam a valer quando a tela chegar.' }));
 }
 
 // ---------- Administração: Equipe ----------
