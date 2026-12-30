@@ -77,7 +77,6 @@ function icone(nome) {
 const GRUPOS = [['comercial', 'Comercial']];
 const TELAS = [
   { chave: 'resumo', grupo: 'comercial', rotulo: 'Resumo comercial', abrir: () => telaResumo() },
-  { chave: 'contatos', grupo: 'comercial', rotulo: 'Em conversa', abrir: () => telaLista() },
   { chave: 'social', grupo: 'comercial', rotulo: 'Social Selling', abrir: () => telaSocial() },
   { chave: 'leads', grupo: 'comercial', rotulo: 'Leads do site', abrir: () => telaLeads() },
   { chave: 'marketing_intelligence', grupo: 'comercial', rotulo: 'Marketing Intelligence', abrir: () => telaMI() },
@@ -367,31 +366,41 @@ function graficoConversas(linhas) {
 // ---------- Resumo ----------
 async function telaResumo() {
   carregandoNoPainel('resumo');
-  let r;
-  try { r = await rpc('pc_resumo'); } catch (e) { return trataErro(e, telaResumo); }
-  const por = r.por_status || {};
-  const maximo = Math.max(1, ...Object.values(por).map(Number));
-  const ordem = [...Object.keys(ROT_STATUS), 'sem_situacao'];
-  const barras = ordem.filter((k) => por[k]).map((k) => h('div', { class: 'nx-bar' },
-    h('span', { text: k === 'sem_situacao' ? 'Sem situação' : ROT_STATUS[k] }),
-    h('span', { class: 'tr' }, h('i')),
-    h('span', { class: 'v', text: String(por[k]) })));
-  // largura pela API de estilo do navegador (permitida pela política de segurança; o atributo style no HTML não é)
-  barras.forEach((b, n) => { b.querySelector('i').style.width = Math.max(3, Math.round((Number(por[ordem.filter((k) => por[k])[n]]) / maximo) * 100)) + '%'; });
-  const recentes = (r.recentes || []).map((x) => h('li', {},
-    h('span', { class: 'quando', text: dataHora(x.criado_em) }),
-    h('strong', { text: x.negocio }),
-    h('span', { text: x.tipo === 'status' ? 'Situação: ' + (ROT_STATUS[x.valor] || x.valor) : 'Contato por ' + (ROT_CANAL[x.valor] || x.valor) })));
-  painel('resumo', cab('Resumo', 'O que está liberado para você hoje.'),
+  let soc = null, ped = null;
+  try {
+    if (pode('social')) soc = await rpc('pc_social');
+    if (pode('leads')) ped = await rpc('pc_leads_site');
+  } catch (e) { return trataErro(e, telaResumo); }
+  const leads = (soc && soc.leads) || [], decisoes = new Set(((soc && soc.decisoes) || []).map((d) => d.id)), notas = (soc && soc.notas) || [], pedidos = (ped && ped.itens) || [];
+  const idDe = (c) => String(c).replace('#', 'n').replace(/[^\w.-]/g, '_');
+  const hoje = new Date().toISOString().slice(0, 10);
+  const decidir = leads.filter((l) => l.bola === 'voce' && !decisoes.has(idDe(l.codigo)));
+  const lembretes = notas.filter((n) => n.lembrar_em && !n.feito).sort((a, b) => String(a.lembrar_em).localeCompare(String(b.lembrar_em)));
+  const venc = lembretes.filter((n) => String(n.lembrar_em) <= hoje);
+  const ETAPAS = ['Na fila', 'Abordado, sem resposta', 'Em conversa', 'Convite enviado', 'Reunião', 'Saiu da fila', 'Pulado'];
+  const por = {}; leads.forEach((l) => { por[l.etapa] = (por[l.etapa] || 0) + 1; });
+  const maximo = Math.max(1, ...Object.values(por));
+  const barras = ETAPAS.filter((e) => por[e]).map((e) => { const b = h('div', { class: 'nx-bar' }, h('span', { text: e }), h('span', { class: 'tr' }, h('i')), h('span', { class: 'v', text: String(por[e]) })); b.querySelector('i').style.width = Math.max(3, Math.round(por[e] / maximo * 100)) + '%'; return b; });
+  const dm = (iso) => { const [a, m, d] = String(iso || '').slice(0, 10).split('-'); return d ? d + '/' + m + '/' + a : '—'; };
+  const nomeDe = (c) => { const l = leads.find((x) => x.codigo === c); return l ? l.nome : c; };
+  const semResposta = pedidos.filter((x) => x.etapa !== 'entregue').length;
+  const kpi = (rot, num, cls) => h('div', { class: cls || 'nx-kpi' }, h('span', { class: 'rot', text: rot }), h('span', { class: 'num', text: String(num) }));
+  const vazio = !leads.length && !pedidos.length;
+  painel('resumo', cab('Resumo', 'O que está com você hoje: leads do Social Selling e pedidos do site.'),
+    soc && soc.atualizado_em ? h('p', { class: 'nx-asof', text: 'Dados de ' + dataHora(soc.atualizado_em) + '. Entregas, decisões e anotações aparecem na hora.' }) : null,
+    vazio ? h('section', { class: 'nx-card' }, h('p', { text: 'Nada entregue a você ainda. Quando o Alexandre entregar leads ou pedidos, o resumo aparece aqui.' })) : null,
     h('div', { class: 'nx-kpis' },
-      h('div', { class: 'nx-kpi destaque' }, h('span', { class: 'rot', text: 'Contatos liberados' }), h('span', { class: 'num', text: String(r.total) })),
-      h('div', { class: Number(r.sem_contato) ? 'nx-kpi alerta' : 'nx-kpi' }, h('span', { class: 'rot', text: 'Ainda sem contato seu' }), h('span', { class: 'num', text: String(r.sem_contato) })),
-      h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: 'Reunião marcada' }), h('span', { class: 'num', text: String(por.reuniao_marcada || 0) }))),
+      pode('social') ? kpi('Meus leads', leads.length, 'nx-kpi destaque') : null,
+      pode('social') ? kpi('Esperando minha decisão', decidir.length, decidir.length ? 'nx-kpi alerta' : 'nx-kpi') : null,
+      pode('social') ? kpi('Lembretes de hoje ou atrasados', venc.length, venc.length ? 'nx-kpi alerta' : 'nx-kpi') : null,
+      pode('leads') ? kpi('Pedidos do site sem raio-x', semResposta, semResposta ? 'nx-kpi alerta' : 'nx-kpi') : null),
     h('div', { class: 'nx-grid' },
-      h('section', { class: 'nx-card' }, h('h2', { text: 'Contatos por situação' }),
-        barras.length ? h('div', { class: 'nx-bars' }, barras) : h('p', { class: 'suave', text: 'Nenhum contato liberado ainda.' })),
-      h('section', { class: 'nx-card' }, h('h2', { text: 'O que você registrou por último' }),
-        recentes.length ? h('ul', { class: 'linha-tempo' }, recentes) : h('p', { class: 'suave', text: 'Você ainda não registrou nada.' }))));
+      pode('social') ? h('section', { class: 'nx-card' }, h('h2', { text: 'Meus leads por etapa' }),
+        barras.length ? h('div', { class: 'nx-bars' }, barras) : h('p', { class: 'suave', text: 'Nenhum lead entregue a você ainda.' })) : null,
+      pode('social') ? h('section', { class: 'nx-card' }, h('h2', { text: 'Meus lembretes' }),
+        lembretes.length ? h('ul', { class: 'linha-tempo' }, lembretes.slice(0, 8).map((n) => h('li', {}, h('span', { class: 'quando', text: dm(n.lembrar_em) }), h('strong', { text: nomeDe(n.codigo) }), h('span', { text: n.texto })))) : h('p', { class: 'suave', text: 'Nenhum lembrete aberto.' })) : null),
+    pode('leads') ? h('section', { class: 'nx-card' }, h('h2', { text: 'Pedidos do site' }),
+      h('p', { class: 'suave', text: pedidos.length ? pedidos.length + ' pedido(s) de raio-x com você; ' + (pedidos.length - semResposta) + ' com raio-x entregue.' : 'Nenhum pedido entregue a você ainda.' })) : null);
 }
 
 // ---------- Lista ----------
