@@ -307,6 +307,14 @@ function semFoto(ativa, nomes) {
   painel(ativa, cab({ resumo: 'Resumo comercial', contatos: 'Em conversa', social: 'Social Selling', leads: 'Leads do site' }[ativa], null),
     h('section', { class: 'nx-card' }, h('p', { text: 'Ainda não há fotografia de: ' + nomes.join(', ') + '. A rotina que gera os números precisa rodar.' })));
 }
+function kpiSimples(rot, num, nota) {
+  return h('div', { class: 'nx-kpi' }, h('span', { class: 'rot', text: rot }), h('span', { class: 'num', text: num }), nota ? h('span', { class: 'nota', text: nota }) : null);
+}
+function tabelaSimples(cols, linhas) {
+  return h('div', { class: 'nx-rolagem' }, h('table', { class: 'nx-tab' },
+    h('thead', {}, h('tr', {}, cols.map((c, i) => h('th', { class: i ? 'n' : '', text: c })))),
+    h('tbody', {}, linhas.map((l) => h('tr', {}, l.map((v, i) => h('td', { class: i ? 'n' : '', text: String(v) })))))));
+}
 function barraEmpilhada(partes) {
   const total = partes.reduce((s, p) => s + p.valor, 0) || 1;
   const caixa = h('div', { class: 'nx-stack', role: 'img', 'aria-label': 'Divisão: ' + partes.map((p) => mk(p.rotulo + ' ' + pct(p.valor / total))).join('; ') });
